@@ -17,7 +17,8 @@ Chuyển dữ liệu giữa các bản: trang **Sao lưu tiến độ** → tả
 
 - `index.html`, `styles.css`, `app.js`, `labs.js`: giao diện và logic
 - `data/`: nội dung bài học, chuyên ngành, xưởng, thể loại, kỹ năng nghề, đi làm, sơ đồ, tham khảo, công cụ
-- `templates/`: mẫu tài liệu tải về
+- `templates/`: mẫu tài liệu tải về (`templates/en/`: bản tiếng Anh)
+- `i18n.js`, `data/en/`, `data/glossary-en.js`: chuyển ngôn ngữ VI/EN (nút trên thanh trên cùng). Nội dung tiếng Anh nằm trong `data/en/` và được trộn đè lên dữ liệu tiếng Việt; chữ giao diện dịch bằng từ điển `data/en/ui*.en.js`. Chạy `node tools/check-en.js` để tìm chữ tiếng Việt còn sót trong chế độ tiếng Anh. Tiến độ dùng chung cho cả hai ngôn ngữ.
 - `desktop/`: mã nguồn app Windows (.NET + WebView2)
 - `tests/run.js`: kiểm thử dữ liệu (`node tests/run.js`); `tests/cloud-mock.html`: thử cơ chế lưu tài khoản bằng kho giả lập
 

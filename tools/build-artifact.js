@@ -9,7 +9,11 @@ const html = read("index.html");
 const body = html.split("<body>")[1].split("</body>")[0];
 const css = read("styles.css");
 const templates = {};
-fs.readdirSync(path.join(ROOT, "templates")).forEach((f) => (templates[f] = read("templates/" + f)));
+const addTemplates = (dir) => fs.readdirSync(path.join(ROOT, "templates", dir), { withFileTypes: true }).forEach((e) => {
+  const rel = dir ? dir + "/" + e.name : e.name;
+  if (e.isDirectory()) addTemplates(rel); else templates[rel] = read("templates/" + rel);
+});
+addTemplates("");
 
 let out = body.replace(/<script src="([^"]+)"><\/script>/g, (m, src) => {
   const js = read(src);

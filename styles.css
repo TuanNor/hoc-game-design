@@ -331,6 +331,11 @@ a.card:hover { transform: translateY(-2px); border-color: var(--accent); }
 .gloss { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
 .gloss div { display: grid; grid-template-columns: 220px 1fr; gap: 14px; padding: 12px 18px; border-bottom: 1px solid var(--border); }
 .gloss div:last-child { border-bottom: none; }
+.gloss p { margin: 0; }
+.gloss-term em { display: block; font-style: normal; font-size: .85rem; color: var(--muted); margin-top: 2px; }
+.gloss-def small { display: block; color: var(--muted); font-size: .85rem; margin-top: 4px; }
+.gloss div.flash { background: var(--accent-soft, rgba(99,102,241,.12)); }
+.lang-btn { font-size: .78rem; font-weight: 700; letter-spacing: .02em; }
 
 /* ── Responsive ── */
 @media (max-width: 1180px) {
