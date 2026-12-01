@@ -382,7 +382,7 @@ a.card:hover { transform: translateY(-2px); border-color: var(--accent); }
 .steps li::before { content: counter(s); width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: .78rem; font-weight: 800; background: var(--accent-soft); color: var(--accent-ink); }
 .workspace { display: grid; gap: 14px; }
 .field { display: grid; gap: 6px; }
-.field > span { font-weight: 600; font-size: .92rem; }
+.field > span, .field > label > span { font-weight: 600; font-size: .92rem; }
 .field textarea { width: 100%; resize: vertical; font: inherit; font-size: .93rem; line-height: 1.55; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
 .field textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
 .work-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
@@ -672,3 +672,23 @@ abbr.term:hover::after, abbr.term:focus::after {
 .src-list.big { font-size: .92rem; }
 .src-ok { font-size: .74rem; font-weight: 600; color: var(--ok); white-space: nowrap; }
 .trust-note { margin: 8px 0 0; padding: 8px 10px; border-radius: 8px; background: var(--surface-2); }
+
+/* Bài tập dẫn dắt (giai đoạn 1–2) */
+.box.guided { border-color: var(--accent); }
+.gq { padding: 14px 0; border-top: 1px solid var(--border); }
+.gq:first-child { border-top: none; padding-top: 4px; }
+.gq-head { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
+.gq-head b { font-weight: 600; line-height: 1.5; }
+.gq-n { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: .78rem; font-weight: 700; background: var(--accent-soft); color: var(--accent); flex: none; }
+.gq-right .gq-n { background: var(--ok); color: #fff; }
+.gq-wrong .gq-n { background: var(--bad); color: #fff; }
+.optional-work { margin-top: 18px; border: 1px dashed var(--border); border-radius: var(--radius); padding: 4px 16px 14px; }
+.optional-work > summary { cursor: pointer; font-weight: 600; padding: 10px 0; color: var(--text); }
+.optional-work[open] > summary { margin-bottom: 6px; }
+
+/* Gợi ý và câu trả lời mẫu cho từng ô bài làm */
+.field-hint { margin: 2px 0 6px; font-size: .86rem; color: var(--muted); }
+.field-hint::before { content: "💡 "; }
+.sample { margin-top: 6px; font-size: .88rem; }
+.sample > summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.sample-body { margin-top: 6px; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); line-height: 1.55; }

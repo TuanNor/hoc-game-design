@@ -28,7 +28,7 @@
 
   // ═════════ Trạng thái người học (lưu trong trình duyệt) ═════════
   const KEY = "gd-learn-v2";
-  const DEFAULT_STATE = () => ({ done: [], quiz: {}, track: null, tried: [], niche: {}, projects: {}, fit: {}, work: {}, checks: {}, exams: {}, notes: {}, marks: [], review: {}, tests: {}, name: "", lastBackup: null, updatedAt: 0 });
+  const DEFAULT_STATE = () => ({ done: [], quiz: {}, track: null, tried: [], niche: {}, projects: {}, fit: {}, work: {}, checks: {}, exams: {}, notes: {}, marks: [], review: {}, tests: {}, guided: {}, name: "", lastBackup: null, updatedAt: 0 });
 
   // ═════════ Lưu trữ: trình duyệt · file trên máy (app .exe) · tài khoản (bản online) ═════════
   // App .exe (WebView2) chèn sẵn window.GD_DESKTOP = { state, dataPath } trước khi trang chạy.
@@ -88,8 +88,8 @@
   const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej({ code: "timeout" }), ms))]);
   function splitState(s) {
     const c = JSON.parse(JSON.stringify(s));
-    const parts = { work: { work: c.work || {}, checks: c.checks || {} }, extra: { notes: c.notes || {}, tests: c.tests || {} } };
-    delete c.work; delete c.checks; delete c.notes; delete c.tests;
+    const parts = { work: { work: c.work || {}, checks: c.checks || {}, guided: c.guided || {} }, extra: { notes: c.notes || {}, tests: c.tests || {} } };
+    delete c.work; delete c.checks; delete c.guided; delete c.notes; delete c.tests;
     parts.core = c;
     return parts;
   }
@@ -197,8 +197,29 @@
     if (!pr) return null;
     const w = state.work[id] || {}, filled = pr.fields.filter((f, i) => (w[i] || "").trim()).length;
     const checked = (state.checks[id] || []).length;
+    const gd = GUIDED[id];
+    if (gd) {
+      const ans = (state.guided || {})[id] || {}, answered = Object.keys(ans).length, right = gd.qs.filter((q, i) => ans[i] === q.a).length;
+      return { filled, fields: pr.fields.length, checked, criteria: pr.check.length, guided: true, answered, total: gd.qs.length, right, started: answered > 0 || filled > 0 || checked > 0, complete: answered === gd.qs.length };
+    }
     return { filled, fields: pr.fields.length, checked, criteria: pr.check.length, started: filled > 0 || checked > 0, complete: checked === pr.check.length };
   }
+  const GUIDED = G.guided || {};
+  // Thứ tự lựa chọn xáo cố định theo bài + câu, để đáp án đúng không luôn nằm cùng một chỗ
+  function shuffleOrder(n, seed) {
+    let h = 2166136261; for (const ch of seed) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+    const idx = [...Array(n).keys()];
+    for (let i = n - 1; i > 0; i--) { h = Math.imul(h ^ (h >>> 13), 1274126177); const j = (h >>> 0) % (i + 1); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+    return idx;
+  }
+  function guidedQ(id, q, i) {
+    const ans = ((state.guided || {})[id] || {})[i], done = ans != null;
+    return `<div class="gq ${done ? (ans === q.a ? "gq-right" : "gq-wrong") : ""}" data-gq="${i}">
+      <div class="gq-head"><span class="gq-n">${i + 1}</span><b>${esc(q.q)}</b></div>
+      <div class="opts">${shuffleOrder(q.o.length, id + ":" + i).map((oi, k) => `<button class="opt ${done && oi === q.a ? "right" : ""} ${done && oi === ans && ans !== q.a ? "wrong" : ""}" data-go="${oi}" ${done ? "disabled" : ""}><span class="opt-key">${"ABCD"[k]}</span>${esc(q.o[oi])}</button>`).join("")}</div>
+      <div class="explain" ${done ? "" : "hidden"}>${done ? `<b>${ans === q.a ? "Chính xác." : "Chưa đúng."}</b> ${esc(q.e)}` : ""}</div></div>`;
+  }
+  const guidedScore = (pi) => pi.answered < pi.total ? `Đã trả lời ${pi.answered}/${pi.total} câu` : `Đúng ${pi.right}/${pi.total}. ${pi.right === pi.total ? "Bạn đã làm xong phần thực hành." : "Đọc lại giải thích ở các câu sai, hoặc bấm Làm lại."}`;
   const EN = window.GD_LANG === "en", V = (vi, en) => (EN ? en : vi);
   function workBody(id) {
     const pr = PR(id), w = state.work[id] || {};
@@ -727,8 +748,9 @@
     </div>`;
   }
 
+  const checklist = (pr, c) => pr.check.map((x, i) => `<label class="check"><input type="checkbox" data-check="${i}" ${c.includes(i) ? "checked" : ""}><span>${esc(x)}</span></label>`).join("");
   function practiceSections(l) {
-    const pr = PR(l.id), w = state.work[l.id] || {}, c = state.checks[l.id] || [], pi = practiceInfo(l.id);
+    const pr = PR(l.id), w = state.work[l.id] || {}, c = state.checks[l.id] || [], pi = practiceInfo(l.id), gd = GUIDED[l.id], help = (G.fieldHelp || {})[l.id];
     const lab = pr.lab && labs[pr.lab];
     return `
         <section id="s-example" class="sec"><h2 class="sec-title"><span>3</span>Ví dụ mẫu</h2>
@@ -737,6 +759,11 @@
 
         <div class="part-label practice">Phần B · Thực hành</div>
         <section id="s-ex" class="sec"><h2 class="sec-title"><span>4</span>Thực hành</h2>
+          ${gd ? `<div class="box guided"><b>Bài tập dẫn dắt</b><p class="muted small" style="margin:4px 0 8px">Trả lời từng câu dựa trên ví dụ có sẵn. Chọn xong sẽ thấy giải thích ngay. Không cần tự chọn game hay tự viết.</p>
+            <div class="box example" style="margin:0 0 12px"><div class="article"><p>${esc(gd.ctx)}</p></div></div>
+            <div id="guidedList">${gd.qs.map((q, i) => guidedQ(l.id, q, i)).join("")}</div>
+            <div class="work-bar"><span class="quiz-score ${pi.complete && pi.right === pi.total ? "good" : ""}" id="guidedState" style="margin:0">${guidedScore(pi)}</span><button class="btn ghost sm" id="guidedReset" ${pi.answered ? "" : "hidden"}>Làm lại</button></div></div>
+          <details class="optional-work" ${pi.filled || pi.checked ? "open" : ""}><summary>Tự làm thêm (tuỳ chọn): áp dụng vào một game bạn chọn</summary>` : ""}
           <div class="box exercise"><b>Đề bài</b><p style="margin:6px 0 0">${esc(l.exercise)}</p></div>
           <h3>Các bước làm</h3>
           <ol class="steps">${pr.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
@@ -744,9 +771,11 @@
           ${lab ? `<div class="lab" id="lab"><div class="lab-head"><span class="pill pill-accent">Công cụ thực hành</span><b>${lab.title}</b></div>${lab.render()}</div>` : ""}
           <h3>Bài làm của bạn</h3>
           <p class="muted small">Tự lưu trong trình duyệt khi bạn gõ. Có thể tải về dạng Markdown để nộp hoặc đưa vào portfolio.</p>
-          <div class="workspace">${pr.fields.map(([label, ph, rows], i) => `
-            <label class="field"><span>${esc(label)}</span>
-              <textarea data-field="${i}" rows="${rows || 3}" placeholder="${esc(ph || "")}">${esc(w[i] || "")}</textarea></label>`).join("")}
+          <div class="workspace">${pr.fields.map(([label, ph, rows], i) => { const h = (help && help[i]) || []; return `
+            <div class="field"><label for="f-${i}"><span>${esc(label)}</span></label>
+              ${h[0] ? `<p class="field-hint">${esc(h[0])}</p>` : ""}
+              <textarea id="f-${i}" data-field="${i}" rows="${rows || 3}" placeholder="${esc(ph || "")}">${esc(w[i] || "")}</textarea>
+              ${h[1] ? `<details class="sample"><summary>Xem câu trả lời mẫu</summary><div class="sample-body">${esc(h[1]).replace(/\n/g, "<br>")}</div></details>` : ""}</div>`; }).join("")}
           </div>
           <div class="work-bar"><span class="muted small" id="saveState">${pi.filled}/${pi.fields} ô đã viết</span>
             <button class="btn ghost sm" id="exportWork">Tải bài làm (.md)</button></div>
@@ -762,12 +791,14 @@
             </div>
             <small class="muted" id="fbState">Lời nhờ AI gồm đề bài, tiêu chí và bài làm của bạn. Bạn tự dán vào công cụ AI mình dùng; web không gửi dữ liệu đi đâu.</small>
           </div>
+          ${gd ? `<h3>Tự đánh giá phần tự làm</h3><div class="checklist">${checklist(pr, c)}</div></details>` : ""}
         </section>
 
         <section id="s-check" class="sec"><h2 class="sec-title"><span>5</span>Tự đánh giá</h2>
-          <p class="muted small">Đọc lại bài làm (và góp ý nếu có), rồi đánh dấu tiêu chí bạn đã đạt. Chưa đạt thì sửa trước khi học tiếp.</p>
-          <div class="checklist">${pr.check.map((x, i) => `<label class="check"><input type="checkbox" data-check="${i}" ${c.includes(i) ? "checked" : ""}><span>${esc(x)}</span></label>`).join("")}</div>
-          <div class="quiz-score ${pi.complete ? "good" : ""}" id="checkState">${pi.complete ? "Bài thực hành đạt đủ tiêu chí." : `Đạt ${pi.checked}/${pi.criteria} tiêu chí.`}</div>
+          ${gd ? `<p class="muted small">Phần dẫn dắt được chấm tự động. Phần tự làm thêm (nếu có) tự đánh giá ngay trong khung tuỳ chọn ở trên.</p>
+          <div class="quiz-score ${pi.complete && pi.right === pi.total ? "good" : ""}" id="checkState">${guidedScore(pi)}</div>` : `<p class="muted small">Đọc lại bài làm (và góp ý nếu có), rồi đánh dấu tiêu chí bạn đã đạt. Chưa đạt thì sửa trước khi học tiếp.</p>
+          <div class="checklist">${checklist(pr, c)}</div>
+          <div class="quiz-score ${pi.complete ? "good" : ""}" id="checkState">${pi.complete ? "Bài thực hành đạt đủ tiêu chí." : `Đạt ${pi.checked}/${pi.criteria} tiêu chí.`}</div>`}
         </section>`;
   }
 
@@ -877,11 +908,30 @@
       fb.textContent = (await copyText(aiPrompt(id))) ? "Đã sao chép. Dán vào công cụ AI bạn dùng (Claude, ChatGPT…) để nhận góp ý." : "Trình duyệt chặn sao chép. Hãy dùng nút tải phiếu thay thế.";
     };
     document.getElementById("peerSheet").onclick = () => download(V(`nho-gop-y-${id}.md`, `feedback-request-${id}.md`), peerSheet(id));
+    const gd = GUIDED[id];
+    const finishNote = (pi) => { const note = document.getElementById("finishNote"); if (note) note.textContent = pi.complete ? "Bạn đã làm xong phần thực hành. Đánh dấu hoàn thành và chuyển tới bước tiếp theo." : "Nên làm phần Thực hành và Tự đánh giá trước khi học tiếp: thiết kế học bằng tay."; };
+    if (gd) {
+      const list = document.getElementById("guidedList");
+      list.onclick = (e) => {
+        const b = e.target.closest("[data-go]"); if (!b || b.disabled) return;
+        const box = b.closest("[data-gq]"), qi = +box.dataset.gq, q = gd.qs[qi], oi = +b.dataset.go;
+        state.guided = state.guided || {};
+        state.guided[id] = Object.assign({}, state.guided[id], { [qi]: oi }); save();
+        box.outerHTML = guidedQ(id, q, qi);
+        const pi = practiceInfo(id), good = pi.complete && pi.right === pi.total;
+        ["guidedState", "checkState"].forEach((k) => { const el = document.getElementById(k); el.className = "quiz-score " + (good ? "good" : ""); el.textContent = guidedScore(pi); });
+        document.getElementById("guidedReset").hidden = false;
+        finishNote(pi);
+        if (!pi.complete) { const next = list.querySelector(`[data-gq="${qi + 1}"]`); if (next && !next.classList.contains("gq-right") && !next.classList.contains("gq-wrong")) next.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+      };
+      document.getElementById("guidedReset").onclick = () => { delete state.guided[id]; save(); const y = scrollY; route(true); window.scrollTo(0, y); };
+    }
     app.querySelectorAll("[data-check]").forEach((cb) => cb.onchange = () => {
       const set = new Set(state.checks[id] || []);
       cb.checked ? set.add(+cb.dataset.check) : set.delete(+cb.dataset.check);
       state.checks[id] = [...set]; save();
       const pi = practiceInfo(id), el = document.getElementById("checkState");
+      if (gd) return;
       el.className = "quiz-score " + (pi.complete ? "good" : "");
       el.textContent = pi.complete ? "Bài thực hành đạt đủ tiêu chí." : `Đạt ${pi.checked}/${pi.criteria} tiêu chí.`;
       const note = document.getElementById("finishNote");
@@ -1322,7 +1372,7 @@
         <a class="row ${pi.complete ? "row-done" : ""}" href="#/bai/${l.id}#s-ex" style="--tc:${tierColor(l.tier)}">
           <span class="row-mark">${pi.complete ? "✓" : i + 1}</span>
           <span class="row-body"><b>${esc(l.title)}</b><small>${esc(PR(l.id).ex.title)}${PR(l.id).lab ? " · có công cụ tương tác" : ""}</small></span>
-          <span class="row-side"><small>${pi.filled}/${pi.fields} ô · ${pi.checked}/${pi.criteria} tiêu chí</small></span></a>`).join("")}</div>` : "";
+          <span class="row-side"><small>${pi.guided ? `Dẫn dắt ${pi.answered}/${pi.total} · đúng ${pi.right}` : `${pi.filled}/${pi.fields} ô · ${pi.checked}/${pi.criteria} tiêu chí`}</small></span></a>`).join("")}</div>` : "";
     const testsDone = TESTS.filter((t) => testState(t.id));
     return `<div class="wrap">
       <div class="eyebrow">Bài làm của tôi</div>
@@ -1659,7 +1709,8 @@
   const langBtn = document.getElementById("langBtn");
   if (langBtn) {
     langBtn.textContent = window.GD_LANG === "en" ? "VI" : "EN";
-    langBtn.title = window.GD_LANG === "en" ? "Chuyển sang tiếng Việt" : "Switch to English";
+    langBtn.title = window.GD_LANG === "en" ? "Switch to Vietnamese" : "Chuyển sang tiếng Anh";
+    langBtn.setAttribute("aria-label", window.GD_LANG === "en" ? "Change language" : "Đổi ngôn ngữ");
     langBtn.onclick = () => window.setLang && window.setLang(window.GD_LANG === "en" ? "vi" : "en");
   }
   document.getElementById("themeBtn").onclick = () => {

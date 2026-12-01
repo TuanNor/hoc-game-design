@@ -163,6 +163,21 @@ test("Mọi ngành có ít nhất một app gợi ý", () => {
   assert(!bad.length, bad.map((t) => t.id).join(", "));
 });
 
+console.log("\nBài tập dẫn dắt & gợi ý");
+test("Bài giai đoạn 1–2 đều có bài tập dẫn dắt hợp lệ", () => {
+  const core12 = G.lessons.filter((l) => l.tier <= 2);
+  const bad = core12.filter((l) => { const g = G.guided[l.id]; return !g || !g.ctx || g.qs.length < 4 || g.qs.some((q) => !q.q || !q.e || q.o.length < 3 || !(q.a >= 0 && q.a < q.o.length)); });
+  assert(!bad.length, bad.map((l) => l.id).join(", "));
+});
+test("Mọi bài không có dẫn dắt đều có gợi ý và câu trả lời mẫu cho từng ô", () => {
+  const bad = [];
+  ALL.filter((l) => !G.guided[l.id]).forEach((l) => {
+    const f = (G.practice[l.id] || l.practice).fields, h = G.fieldHelp[l.id];
+    if (!h || h.length !== f.length || h.some((x) => !x || !x[0] || !x[1])) bad.push(l.id + (h ? ` (${h.length}/${f.length})` : ""));
+  });
+  assert(!bad.length, bad.join(", "));
+});
+
 console.log("\nTiếng Anh");
 test("Chế độ tiếng Anh không còn chữ tiếng Việt trong dữ liệu", () => {
   const out = require("child_process").execFileSync(process.execPath, [path.join(ROOT, "tools", "check-en.js")], { encoding: "utf8" });

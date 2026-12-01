@@ -65,6 +65,14 @@ Object.assign(GD_EN.ui, {
   "Danh sách sản phẩm portfolio của ngành bạn đang học.": "The portfolio pieces for the specialisation you're studying.",
   "đã xong": "done",
 
+  // Guided practice and field hints
+  "Bài tập dẫn dắt": "Guided exercise",
+  "Trả lời từng câu dựa trên ví dụ có sẵn. Chọn xong sẽ thấy giải thích ngay. Không cần tự chọn game hay tự viết.": "Answer each question based on a ready-made example. You'll see the explanation as soon as you choose. No need to pick a game or write anything yourself.",
+  "Tự làm thêm (tuỳ chọn): áp dụng vào một game bạn chọn": "Extra practice (optional): apply it to a game of your choice",
+  "Tự đánh giá phần tự làm": "Self-assess your own work",
+  "Phần dẫn dắt được chấm tự động. Phần tự làm thêm (nếu có) tự đánh giá ngay trong khung tuỳ chọn ở trên.": "The guided part is graded automatically. Assess any extra practice yourself in the optional box above.",
+  "Xem câu trả lời mẫu": "Show a sample answer",
+
   // Quiz / exam
   "Chính xác.": "Correct.",
   "Đúng.": "Correct.",
@@ -245,6 +253,10 @@ GD_EN.uiRe.push(
   ["Tổng: (\\d+)/(\\d+) · bài tốt, có thể đưa vào portfolio", "Total: $1/$2 · good work, portfolio-worthy"],
   ["Tổng: (\\d+)/(\\d+)(.*)", "Total: $1/$2$3"],
   ["(.+) · của bạn", "$1 · yours"],
+  ["Đã trả lời (\\d+)/(\\d+) câu", "Answered $1/$2 questions"],
+  ["Đúng (\\d+)/(\\d+)\\. Bạn đã làm xong phần thực hành\\.", "$1/$2 correct. You've finished the practice."],
+  ["Đúng (\\d+)/(\\d+)\\. Đọc lại giải thích ở các câu sai, hoặc bấm Làm lại\\.", "$1/$2 correct. Reread the explanations for the wrong answers, or press Retake."],
+  ["Dẫn dắt (\\d+)/(\\d+) · đúng (\\d+)", "Guided $1/$2 · $3 correct"],
   ["Giai đoạn (\\d) · (.+)", "Stage $1 · $2"],
   ["Giai đoạn (\\d): (.+)", "Stage $1: $2"],
   ["(.+) \\(học song song\\)", "$1 (learn alongside)"],
