@@ -234,6 +234,9 @@ sealed class MainForm : Form
             result["fileHasProgress"] = fileOk;
             result["dataFile"] = dataFile;
             result["pageTitle"] = await core.ExecuteScriptAsync("document.querySelector('#app h1') ? document.querySelector('#app h1').textContent : ''");
+            // Bản tiếng Anh có được nhúng đủ không
+            result["englishLessons"] = await core.ExecuteScriptAsync("window.GD_EN && GD_EN.lessons ? Object.keys(GD_EN.lessons).length + '/' + Object.keys(GD_EN.trackLessons || {}).length : 'missing'");
+            result["englishTemplate"] = await core.ExecuteScriptAsync("fetch('templates/en/gdd-template.md').then(r => r.ok)");
         }
         catch (Exception ex) { result["error"] = ex.ToString(); }
         File.WriteAllText(selfTestOut, JsonSerializer.Serialize(result, new JsonSerializerOptions { WriteIndented = true }), new UTF8Encoding(false));
