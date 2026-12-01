@@ -654,3 +654,16 @@ abbr.term:hover::after, abbr.term:focus::after {
 .welcome > div:first-child { flex: 1 1 340px; min-width: 0; }
 .welcome p { margin: 4px 0 0; font-size: .92rem; color: var(--muted); }
 .welcome a { color: var(--accent-ink); }
+
+/* Nguồn & mức độ tin cậy */
+.box.trust { margin-top: 14px; border-left: 4px solid var(--t2); }
+.box.trust > b { display: block; margin-bottom: 8px; }
+.trust-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill.trust-ok { background: var(--ok-soft); color: var(--ok); }
+.pill.trust-warn { background: var(--accent-soft); color: var(--accent-ink); }
+.src-list { margin: 10px 0 0; padding-left: 20px; font-size: .9rem; }
+.src-list li { margin-bottom: 4px; }
+.src-list a { color: var(--accent-ink); }
+.src-list.big { font-size: .92rem; }
+.src-ok { font-size: .74rem; font-weight: 600; color: var(--ok); white-space: nowrap; }
+.trust-note { margin: 8px 0 0; padding: 8px 10px; border-radius: 8px; background: var(--surface-2); }

@@ -57,7 +57,7 @@ GD.trackLessons.push(
       { q: "Vì sao nên thiết kế tiến trình theo thời gian chơi?", o: ["Vì XP không quan trọng", "Vì người chơi cảm nhận thời gian, không cảm nhận con số XP", "Để code dễ hơn", "Vì quy định"], a: 1, e: "Thời gian là thứ người chơi thực sự trải nghiệm." }
     ],
     practice: {
-      ex: { title: "Tiến trình 30 cấp, mục tiêu 20 giờ", html: `<p>Chọn XP cần = 100 × cấp<sup>1,5</sup>. Người chơi kiếm ~1.500 XP/giờ đầu game, ~4.000 XP/giờ cuối game. Tổng XP tới cấp 30 ≈ 64.000 → khoảng 20 giờ.</p><p>Mở khoá: cấp 2 kỹ năng 2 · cấp 5 khu rừng · cấp 8 chế tạo · cấp 10 thú cưỡi · … · cấp 30 hầm ngục cuối.</p>` },
+      ex: { title: "Tiến trình 30 cấp, mục tiêu 20 giờ", html: `<p>Chọn XP cần để lên cấp tiếp = 35 × cấp<sup>1,5</sup> (cấp 10 cần ~1.100 XP, cấp 29 cần ~5.500 XP). Người chơi kiếm ~1.500 XP/giờ đầu game, tăng dần tới ~4.000 XP/giờ cuối game. Tổng XP từ cấp 1 tới cấp 30 ≈ 66.000 → khoảng 21 giờ chơi.</p><p class="muted small">Lưu ý: nếu dùng hệ số 100 (100 × cấp<sup>1,5</sup>), tổng là ≈ 189.000 XP, tức khoảng 60 giờ với cùng tốc độ kiếm XP. Hệ số nhân thay đổi tổng thời gian rất nhiều, nên luôn tính lại bằng bảng tính.</p><p>Mở khoá: cấp 2 kỹ năng 2 · cấp 5 khu rừng · cấp 8 chế tạo · cấp 10 thú cưỡi · … · cấp 30 hầm ngục cuối.</p>` },
       steps: ["Chọn công thức và giải thích lý do", "Ước lượng XP/giờ ở đầu, giữa, cuối game", "Tính tổng giờ chơi tới cấp 30", "Lập bảng mở khoá và kiểm tra khoảng trống"],
       fields: [["Công thức và lý do", "", 2], ["XP/giờ theo giai đoạn và tổng giờ chơi", "", 3], ["Bảng cấp → mở khoá", "Cấp 2: … / Cấp 5: …", 6]],
       check: ["Có con số giờ chơi cụ thể", "Không khoảng trống nào quá 3 cấp", "Phần thưởng lớn rải đều, không dồn cuối"]
@@ -349,7 +349,7 @@ GD.trackLessons.push(
 <h3>Minh bạch</h3>
 <ul><li>Hiển thị giá bằng tiền thật bên cạnh tiền ảo.</li><li>Gói tiền ảo không để lại số dư lẻ “buộc” phải mua thêm.</li><li>Công bố tỉ lệ vật phẩm ngẫu nhiên.</li></ul>
 <h3>Quy định cần biết</h3>
-<p>Nhiều quốc gia và cửa hàng ứng dụng yêu cầu công bố tỉ lệ loot box; một số nơi hạn chế hoặc cấm loot box trả phí; có quy định riêng cho người chơi chưa thành niên. Luôn kiểm tra quy định của thị trường phát hành cùng bộ phận pháp lý.</p>`,
+<p>Một vài mốc đã được ghi nhận: Apple bắt buộc ứng dụng trên App Store công bố tỉ lệ vật phẩm trong hộp ngẫu nhiên từ năm 2017, Google Play từ năm 2019. Trung Quốc yêu cầu công bố tỉ lệ từ khoảng 2016–2017. Ủy ban Trò chơi Bỉ năm 2018 kết luận loot box trả phí là trò chơi may rủi trái phép. Quy định ở mỗi nước khác nhau và vẫn đang thay đổi, nhiều nơi có quy định riêng cho người chưa thành niên. Luôn kiểm tra quy định hiện hành của thị trường phát hành cùng bộ phận pháp lý.</p>`,
     takeaways: ["Gói khởi đầu: rẻ, rõ, một lần", "Không tạo số dư lẻ ép mua thêm", "Kiểm tra quy định loot box theo thị trường"],
     exercise: "Thiết kế cửa hàng cho một game mobile: 5 mức gói tiền ảo, 1 gói khởi đầu, 3 mục nổi bật. Kiểm tra theo danh sách minh bạch và ghi những quy định cần hỏi pháp lý.",
     quiz: [

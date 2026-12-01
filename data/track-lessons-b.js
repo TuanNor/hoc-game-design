@@ -67,7 +67,8 @@ GD.trackLessons.push(
     goals: ["Chạy kiểm thử khả dụng 5 người", "Đánh giá giao diện theo nguyên tắc", "Lập danh sách tuỳ chọn tiếp cận"],
     body: `
 <h3>Kiểm thử khả dụng</h3>
-<p>Giao cho người chơi một nhiệm vụ cụ thể (“hãy trang bị chiếc mũ mới”), yêu cầu họ nói to suy nghĩ, ghi lại: thời gian hoàn thành, chỗ do dự, lỗi bấm. Năm người thường đủ để phát hiện phần lớn vấn đề lớn.</p>
+<p>Giao cho người chơi một nhiệm vụ cụ thể (“hãy trang bị chiếc mũ mới”), yêu cầu họ nói to suy nghĩ, ghi lại: thời gian hoàn thành, chỗ do dự, lỗi bấm.</p>
+<p>Bao nhiêu người là đủ? Mô hình của Jakob Nielsen (2000) cho rằng khoảng 5 người cùng kiểu người dùng phát hiện được khoảng 85% vấn đề, với giả định mỗi người gặp trung bình khoảng 31% số vấn đề. Các phân tích sau chỉ ra: vấn đề hiếm (chỉ 10% người gặp) cần khoảng 18 người mới có 85% cơ hội thấy một lần, và nhóm người chơi khác nhau cần thử riêng. Cách dùng thực tế: nhiều vòng nhỏ 5 người, sửa giữa các vòng, thay vì một vòng lớn.</p>
 <h3>Đánh giá theo nguyên tắc (heuristic)</h3>
 <ul><li>Trạng thái hệ thống luôn hiển thị.</li><li>Nhất quán: cùng nút, cùng chức năng ở mọi màn.</li>
 <li>Cho phép hoàn tác (huỷ bán đồ).</li><li>Ngăn lỗi trước khi xảy ra (hỏi lại khi bán món hiếm).</li><li>Nhận ra thay vì phải nhớ (hiện biểu tượng phím).</li></ul>
