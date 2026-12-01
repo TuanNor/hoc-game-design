@@ -1,0 +1,49 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Thử lưu tài khoản (giả lập)</title><link rel="stylesheet" href="../styles.css"></head><body>
+  <header class="topbar">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Mở menu">☰</button>
+    <a class="brand" href="#/"><span class="brand-mark">GD</span><span class="brand-name">Học Game Design</span></a>
+    <div class="search">
+      <input id="search" type="search" placeholder="Tìm bài học, chuyên ngành, thuật ngữ…" autocomplete="off">
+      <div class="search-results" id="searchResults" hidden></div>
+    </div>
+    <button class="icon-btn" id="themeBtn" aria-label="Đổi giao diện sáng/tối">◐</button>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" aria-label="Điều hướng"></nav>
+    <div class="scrim" id="scrim"></div>
+    <main id="app" tabindex="-1"></main>
+  </div>
+
+  <script>
+// Kho dữ liệu giả lập giống API db/user của claude.ai; lưu trong sessionStorage để giả "tài khoản" qua các lần tải lại
+(function(){
+  // ?mode=view (chỉ xem, không ghi được) · noid (không có danh tính) · nodb (không có kho)
+  const MODE=new URLSearchParams(location.search).get('mode')||'write';
+  const K='mock-cloud'; const load=()=>JSON.parse(sessionStorage.getItem(K)||'{}'); const store=(d)=>sessionStorage.setItem(K,JSON.stringify(d));
+  window.__mockWrites=0;
+  const ref=(path)=>({ path,
+    get: async()=>{ const d=load()[path]; return {id:path.split('/').pop(), exists:!!d, data:()=>d&&JSON.parse(JSON.stringify(d)), metadata:{fromCache:false,hasPendingWrites:false}}; },
+    set: async(body)=>{ if(MODE==='view') throw {code:'invalid_argument'}; if(JSON.stringify(body).length>256*1024) throw {code:'invalid_argument'}; const d=load(); d[path]=body; store(d); window.__mockWrites++; },
+    onSnapshot:(next)=>{ setTimeout(async()=>next(await ref(path).get()),50); return ()=>{}; } });
+  const db={ doc: ref };
+  const user={ id: async()=> MODE==='noid' ? null : 'u_mockuser123', isOwner: async()=>true };
+  const dl={ save: async({filename,data})=>{ window.__lastDownload={filename, size:String(data).length}; return {status:'saved'}; } };
+  window.claude={ use: async(n)=> n==='db'?(MODE==='nodb'?null:db) : n==='user'?user : n==='downloads'?dl : null };
+})();
+</script>
+<script src="../data/lessons.js"></script>
+<script src="../data/tracks.js"></script>
+<script src="../data/practice.js"></script>
+<script src="../data/track-lessons-a.js"></script>
+<script src="../data/track-lessons-b.js"></script>
+<script src="../data/workshop.js"></script>
+<script src="../data/soft-skills.js"></script>
+<script src="../data/genres.js"></script>
+<script src="../data/career.js"></script>
+<script src="../data/references.js"></script>
+<script src="../data/diagrams.js"></script>
+<script src="../data/tools.js"></script>
+<script src="../labs.js"></script>
+<script src="../app.js"></script>
+</body></html>
