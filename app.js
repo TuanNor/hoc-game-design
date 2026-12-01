@@ -456,7 +456,7 @@
       </div>
       <div class="side-label">Nghề nghiệp</div>
       <div class="side-nav">
-        ${link("#/di-lam", "career", "Chuẩn bị đi làm")}${link("#/cong-cu", "tools", "Công cụ thực hành")}${link("#/mau-tai-lieu", "templates", "Mẫu tài liệu")}${link("#/thuat-ngu", "glossary", "Thuật ngữ")}
+        ${link("#/di-lam", "career", "Chuẩn bị đi làm")}${link("#/cong-cu", "tools", "Công cụ thực hành")}${link("#/mau-tai-lieu", "templates", "Mẫu tài liệu")}${link("#/thuat-ngu", "glossary", "Thuật ngữ")}${link("#/nguon", "sources", "Nguồn & kiểm chứng")}
       </div>
       <div class="side-label">Các giai đoạn</div>
       <div class="side-stages">${STAGES.map((s) => {
@@ -569,7 +569,7 @@
 
       <section class="section about">
         <h3>Về nội dung</h3>
-        <p class="muted small">Bài học được biên soạn để tự học, chưa được một hội đồng chuyên môn duyệt. Các con số trong ví dụ (khung hình, tỉ lệ rơi đồ, thời gian…) là số minh hoạ, không phải chuẩn ngành. Nếu dùng để giảng dạy, nên nhờ một game designer có kinh nghiệm đọc lại. Tiến độ và bài làm chỉ lưu trong trình duyệt của bạn; hãy <a href="#/sao-luu">sao lưu</a> định kỳ.</p>
+        <p class="muted small">Bài học được biên soạn để tự học từ sách, bài báo, bài nói chuyên ngành và cách làm phổ biến ở các studio. Tên tài liệu, con số và điều khoản đã được rà soát bằng tìm kiếm web${SRC_META ? ` ngày ${fmtDate(SRC_META.checkedOn)}` : ""}, nhưng chưa có chuyên gia trong ngành duyệt. Các con số trong ví dụ là số minh hoạ, không phải chuẩn ngành. Mỗi bài có hộp “Nguồn & mức độ tin cậy”; xem <a href="#/nguon">cách rà soát và các chỗ đã sửa</a>. Tiến độ và bài làm tự lưu; nên <a href="#/sao-luu">tải bản sao lưu</a> định kỳ.</p>
       </section>
     </div>`;
   }
@@ -680,6 +680,7 @@
           ${refs && (refs.play.length || refs.read.length) ? `<div class="box refs"><b>Chơi và đọc thêm</b><div class="refs-cols">
             ${refs.play.length ? `<div><span class="refs-h">Game nên chơi để thấy bài học này</span>${ul(refs.play)}</div>` : ""}
             ${refs.read.length ? `<div><span class="refs-h">Đọc / xem thêm</span>${ul(refs.read)}</div>` : ""}</div></div>` : ""}
+          ${trustBox(l)}
         </section>
         ${practiceSections(l)}
         <section id="s-quiz" class="sec"><h2 class="sec-title"><span>6</span>Kiểm tra</h2>
@@ -763,6 +764,44 @@
           <div class="checklist">${pr.check.map((x, i) => `<label class="check"><input type="checkbox" data-check="${i}" ${c.includes(i) ? "checked" : ""}><span>${esc(x)}</span></label>`).join("")}</div>
           <div class="quiz-score ${pi.complete ? "good" : ""}" id="checkState">${pi.complete ? "Bài thực hành đạt đủ tiêu chí." : `Đạt ${pi.checked}/${pi.criteria} tiêu chí.`}</div>
         </section>`;
+  }
+
+  // ═════════ Nguồn & mức độ tin cậy ═════════
+  const SRC_META = G.sourcesMeta || null, TRUST = G.trustTags || {};
+  const fmtDate = (iso) => { const [y, m, d] = String(iso).split("-"); return `${d}/${m}/${y}`; };
+  function trustOf(l) {
+    const info = (G.sourceInfo || {})[l.id];
+    const def = G.defaultTrust || {};
+    const tags = info ? info.tags : l.track ? def.track : l.lane ? def[l.lane] : def.core;
+    return { tags: tags || [], src: info ? info.src : [], note: info && info.note };
+  }
+  const srcItem = (s) => `<li>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.t)}</a>` : esc(s.t)} <span class="muted">· ${esc(s.by)}${s.y ? `, ${s.y}` : ""}</span>${s.checked ? ' <span class="src-ok" title="Đã đối chiếu trong lần rà soát">✓ đã đối chiếu</span>' : ""}</li>`;
+  function trustBox(l) {
+    if (!SRC_META) return "";
+    const tr = trustOf(l);
+    return `<div class="box trust"><b>Nguồn & mức độ tin cậy</b>
+      <div class="trust-tags">${tr.tags.map((k) => TRUST[k] ? `<span class="pill trust-${TRUST[k].cls || "plain"}" title="${esc(TRUST[k].desc)}">${esc(TRUST[k].name)}</span>` : "").join("")}</div>
+      ${tr.src.length ? `<ul class="src-list">${tr.src.map(srcItem).join("")}</ul>` : `<p class="muted small" style="margin:6px 0 0">Bài này tổng hợp cách làm phổ biến trong ngành, chưa gắn với một tài liệu gốc cụ thể.</p>`}
+      ${tr.note ? `<p class="small trust-note">${esc(tr.note)}</p>` : ""}
+      <p class="muted small" style="margin:8px 0 0">Rà soát ngày ${fmtDate(SRC_META.checkedOn)} · chưa có chuyên gia trong ngành duyệt · <a href="#/nguon">cách rà soát và các chỗ đã sửa</a></p></div>`;
+  }
+  function pageSources() {
+    if (!SRC_META) return pageNotFound();
+    const cat = Object.values(G.sourceCatalog || {}).sort((a, b) => a.t.localeCompare(b.t));
+    const nChecked = cat.filter((s) => s.checked).length;
+    return `<div class="wrap">
+      <div class="eyebrow">Nguồn & kiểm chứng</div>
+      <h1>Nội dung lấy từ đâu, chuẩn tới đâu</h1>
+      <p class="lead muted">Bài học được biên soạn từ sách, bài báo, bài nói chuyên ngành và cách làm phổ biến ở các studio. Trang này ghi lại cách đã rà soát, những chỗ đã sửa, và danh sách nguồn để bạn tự kiểm chứng.</p>
+      <div class="store-box"><b>Lần rà soát gần nhất: ${fmtDate(SRC_META.checkedOn)}</b><p>${esc(SRC_META.method)}</p>
+        <p class="muted small">${nChecked}/${cat.length} nguồn trong danh mục đã được đối chiếu trực tiếp; phần còn lại là sách kinh điển hoặc trang chính thức được nhắc tên nhưng chưa mở lại trong lần rà soát này.</p></div>
+      <section class="section"><h2>Mức độ tin cậy</h2><p class="muted">Mỗi bài có nhãn ở hộp “Nguồn & mức độ tin cậy”, cuối phần Lý thuyết.</p>
+        <div class="grid">${Object.values(TRUST).map((t) => `<div class="card"><span class="pill trust-${t.cls || "plain"}" style="align-self:flex-start">${esc(t.name)}</span><p>${esc(t.desc)}</p></div>`).join("")}</div></section>
+      <section class="section"><h2>Đã sửa trong lần rà soát</h2>
+        <div class="rows">${SRC_META.corrections.map(([w, d], i) => `<div class="row"><span class="row-mark">${i + 1}</span><span class="row-body"><b>${esc(w)}</b><small>${esc(d)}</small></span><span></span></div>`).join("")}</div></section>
+      <section class="section"><h2>Danh mục nguồn (${cat.length})</h2><ul class="src-list big">${cat.map(srcItem).join("")}</ul></section>
+      <section class="section about"><h3>Giới hạn</h3><p class="muted small">Rà soát bằng tìm kiếm web giúp kiểm tra tên, năm, tác giả, con số và điều khoản, nhưng không thay được một game designer có kinh nghiệm đọc lại. Giá app, điều khoản engine và luật về loot box có thể đổi sau ngày rà soát. Nếu thấy chỗ sai, hãy báo qua trang GitHub của dự án.</p></section>
+    </div>`;
   }
 
   // ═════════ Công cụ thực hành ═════════
@@ -1569,6 +1608,7 @@
       case "bai-thu": html = pageTest(p[1]); nav = "career"; bind = () => bindTest(p[1]); break;
       case "mau-tai-lieu": html = pageTemplates(); nav = "templates"; bind = bindTemplates; break;
       case "cong-cu": html = pageTools(); nav = "tools"; bind = bindTools; break;
+      case "nguon": html = pageSources(); nav = "sources"; break;
       case "thuat-ngu":
         html = pageGlossary(); nav = "glossary";
         bind = () => document.getElementById("glossFilter").oninput = (e) => {

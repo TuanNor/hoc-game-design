@@ -120,6 +120,30 @@ test("Soát lỗi đặc tả: dòng có số thì không cảnh báo từ mơ h
   assert(!r.issues.length, JSON.stringify(r.issues));
 });
 
+console.log("\nNguồn & mức độ tin cậy");
+test("Mọi bài lộ trình chính có thông tin nguồn và nhãn tin cậy", () => {
+  const bad = G.lessons.filter((l) => !G.sourceInfo[l.id] || !G.sourceInfo[l.id].tags.length);
+  assert(!bad.length, bad.map((l) => l.id).join(", "));
+});
+test("Thông tin nguồn chỉ gắn với bài có thật, nhãn có thật, nguồn có tiêu đề", () => {
+  const bad = [];
+  Object.entries(G.sourceInfo).forEach(([id, v]) => {
+    if (!ids.has(id)) bad.push("bài " + id);
+    v.tags.forEach((t) => { if (!G.trustTags[t]) bad.push(id + ": nhãn " + t); });
+    v.src.forEach((s, i) => { if (!s || !s.t || !s.by) bad.push(id + ": nguồn #" + i); });
+  });
+  assert(!bad.length, bad.join(", "));
+});
+test("Link nguồn đều là https", () => {
+  const bad = Object.values(G.sourceCatalog).filter((s) => s.url && !/^https:\/\//.test(s.url));
+  assert(!bad.length, bad.map((s) => s.t).join(", "));
+});
+test("Ví dụ tiến trình đã sửa: tổng XP 35 × cấp^1,5 tới cấp 30 ≈ 66.000", () => {
+  const tot = Array.from({ length: 29 }, (_, i) => 35 * Math.pow(i + 1, 1.5)).reduce((a, b) => a + b, 0);
+  assert(Math.abs(tot - 66000) < 1000, String(tot));
+  assert(G.trackLessons.find((l) => l.id === "sy2").practice.ex.html.includes("66.000"), "Ví dụ chưa cập nhật");
+});
+
 console.log("\nApp dùng kèm khi thực hành");
 test("Mỗi app có đủ thông tin và link https", () => {
   const bad = G.tools.filter((t) => !t.name || !t.use || !t.price || !t.platform || !/^https:\/\//.test(t.url) || !G.toolCats.find((c) => c.id === t.cat));

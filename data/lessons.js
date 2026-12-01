@@ -390,6 +390,7 @@ GD.lessons = [
     goals: ["Phân biệt ngẫu nhiên đầu vào và đầu ra", "Tính kỳ vọng và xác suất cơ bản", "Dùng pity, bag random để kiểm soát chuỗi xui"],
     body: `
 <h3>Ngẫu nhiên đầu vào và đầu ra</h3>
+<p class="muted small">Hai thuật ngữ này được nhà thiết kế Geoff Engelstein phổ biến, và nay được dùng rộng rãi trong giới thiết kế game.</p>
 <ul>
 <li><b>Đầu vào (input randomness)</b>: ngẫu nhiên <i>trước</i> khi người chơi quyết định (bài rút được, bản đồ sinh ngẫu nhiên). Người chơi phải thích nghi → tạo kỹ năng.</li>
 <li><b>Đầu ra (output randomness)</b>: ngẫu nhiên <i>sau</i> quyết định (đánh trượt 30%). Tạo hồi hộp nhưng dễ gây cảm giác bất công.</li>
@@ -577,7 +578,7 @@ GD.lessons = [
 <li><b>Mỹ phẩm</b>: trang phục, hiệu ứng, không đổi sức mạnh.</li>
 <li><b>Battle pass</b>: trả phí để mở thêm phần thưởng khi chơi.</li>
 <li><b>Tiện lợi</b>: tăng tốc, thêm ô chứa đồ.</li>
-<li><b>Gacha / hộp ngẫu nhiên</b>: rủi ro cao về đạo đức và pháp lý; nhiều nước yêu cầu công bố tỉ lệ.</li>
+<li><b>Gacha / hộp ngẫu nhiên</b>: rủi ro cao về đạo đức và pháp lý; App Store và Google Play bắt công bố tỉ lệ, một số nước (ví dụ Bỉ) coi loot box trả phí là cờ bạc.</li>
 </ul>
 <h3>Dark pattern cần tránh</h3>
 <ul>
