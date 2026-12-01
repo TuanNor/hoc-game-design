@@ -102,6 +102,10 @@ test("Mẫu tài liệu được liệt kê đều có file", () => {
   assert(files.length >= 6, "Không đọc được danh sách mẫu");
   const missing = files.filter((f) => !fs.existsSync(path.join(ROOT, "templates", f)));
   assert(!missing.length, missing.join(", "));
+  const en = [...app.matchAll(/"([\w-]+-template\.(?:md|csv))"/g)].map((m) => m[1]);
+  assert(en.length === files.length, "Thiếu bản tiếng Anh của mẫu");
+  const missingEn = en.filter((f) => !fs.existsSync(path.join(ROOT, "templates", "en", f)));
+  assert(!missingEn.length, missingEn.join(", "));
 });
 
 console.log("\nCông cụ");
@@ -157,6 +161,16 @@ test("App chỉ gắn với bài, nhóm, ngành có thật", () => {
 test("Mọi ngành có ít nhất một app gợi ý", () => {
   const bad = G.tracks.filter((t) => !G.tools.some((x) => x.for.includes("track:" + t.id) || [...t.lessons, ...G.trackLessons.filter((l) => l.track === t.id).map((l) => l.id)].some((id) => x.for.includes(id))));
   assert(!bad.length, bad.map((t) => t.id).join(", "));
+});
+
+console.log("\nTiếng Anh");
+test("Chế độ tiếng Anh không còn chữ tiếng Việt trong dữ liệu", () => {
+  const out = require("child_process").execFileSync(process.execPath, [path.join(ROOT, "tools", "check-en.js")], { encoding: "utf8" });
+  assert(out.includes("Không còn chữ tiếng Việt"), out.split("\n").slice(0, 6).join(" | "));
+});
+test("Mọi thuật ngữ có bản dịch hai chiều", () => {
+  const bad = G.glossary.filter(([k]) => !G.glossaryBi[k] || !G.glossaryBi[k][0] || !G.glossaryBi[k][1]);
+  assert(!bad.length, bad.map(([k]) => k).join(", "));
 });
 
 console.log(`\n${pass} đạt, ${fail} lỗi\n`);

@@ -199,21 +199,26 @@
     const checked = (state.checks[id] || []).length;
     return { filled, fields: pr.fields.length, checked, criteria: pr.check.length, started: filled > 0 || checked > 0, complete: checked === pr.check.length };
   }
+  const EN = window.GD_LANG === "en", V = (vi, en) => (EN ? en : vi);
   function workBody(id) {
     const pr = PR(id), w = state.work[id] || {};
-    return pr.fields.map((f, i) => `## ${f[0]}\n${(w[i] || "").trim() || "_(chưa làm)_"}\n`).join("\n");
+    return pr.fields.map((f, i) => `## ${f[0]}\n${(w[i] || "").trim() || V("_(chưa làm)_", "_(not done yet)_")}\n`).join("\n");
   }
   function workMarkdown(id) {
     const l = L(id), pr = PR(id), c = state.checks[id] || [];
-    return `# ${l.title}\n\n## Đề bài\n${l.exercise}\n\n` + workBody(id) +
-      `\n## Tự đánh giá\n` + pr.check.map((x, i) => `- [${c.includes(i) ? "x" : " "}] ${x}`).join("\n") + "\n";
+    return `# ${l.title}\n\n## ${V("Đề bài", "Exercise")}\n${l.exercise}\n\n` + workBody(id) +
+      `\n## ${V("Tự đánh giá", "Self-assessment")}\n` + pr.check.map((x, i) => `- [${c.includes(i) ? "x" : " "}] ${x}`).join("\n") + "\n";
   }
   function aiPrompt(id) {
     const l = L(id), pr = PR(id);
+    if (EN) return `You are an experienced game designer who gives frank but constructive feedback.\n\nExercise: ${l.title}\nBrief: ${l.exercise}\n\nAssessment criteria:\n${pr.check.map((x) => "- " + x).join("\n")}\n\nMy work:\n\n${workBody(id)}\n\nPlease:\n1. Grade each criterion: met / not met, with a short reason.\n2. Point out the 3 most important things to fix, each with a concrete example fix.\n3. Ask 3 questions a lead designer would ask me.\nAnswer in English, concisely.`;
     return `Bạn là một game designer nhiều kinh nghiệm, góp ý thẳng thắn nhưng mang tính xây dựng.\n\nBài tập: ${l.title}\nĐề bài: ${l.exercise}\n\nTiêu chí đánh giá:\n${pr.check.map((x) => "- " + x).join("\n")}\n\nBài làm của tôi:\n\n${workBody(id)}\n\nHãy:\n1. Chấm từng tiêu chí: đạt / chưa đạt, kèm lý do ngắn.\n2. Chỉ ra 3 điểm cần sửa quan trọng nhất, mỗi điểm kèm một ví dụ sửa cụ thể.\n3. Đặt 3 câu hỏi mà một lead designer sẽ hỏi lại tôi.\nTrả lời bằng tiếng Việt, ngắn gọn.`;
   }
   function peerSheet(id) {
     const l = L(id), pr = PR(id);
+    if (EN) return `# Feedback request: ${l.title}\n\nThanks for reading this! The exercise: ${l.exercise}\n\n---\n\n${workBody(id)}\n---\n\n# Feedback sheet (for the reviewer)\n\n` +
+      pr.check.map((x) => `- [ ] Met · ${x}\n  Comments: ______________________`).join("\n") +
+      `\n\n**The best thing about this work:**\n\n**3 things to fix:**\n1.\n2.\n3.\n\n**Places you had to reread or found hard to follow:**\n\n**Questions you'd like to ask the writer:**\n`;
     return `# Nhờ góp ý: ${l.title}\n\nCảm ơn bạn đã đọc giúp! Đề bài: ${l.exercise}\n\n---\n\n${workBody(id)}\n---\n\n# Phiếu nhận xét (người góp ý điền)\n\n` +
       pr.check.map((x) => `- [ ] Đạt · ${x}\n  Nhận xét: ______________________`).join("\n") +
       `\n\n**Điều tốt nhất trong bài:**\n\n**3 điểm nên sửa:**\n1.\n2.\n3.\n\n**Chỗ bạn phải đọc lại hoặc thấy khó hiểu:**\n\n**Câu hỏi bạn muốn hỏi người viết:**\n`;
@@ -621,7 +626,7 @@
       ${state.niche[t.id] !== undefined ? `<p class="muted small">${esc(t.niches[state.niche[t.id]].desc)}</p>` : ""}
       <h4>Bước 2 · Làm các sản phẩm portfolio</h4>
       <div class="checklist">${t.portfolio.map((p, i) => `<label class="check"><input type="checkbox" data-proj="${i}" ${done.includes(i) ? "checked" : ""}><span>${esc(p)}</span></label>`).join("")}</div>
-      <p class="muted small">Mẹo: làm nhỏ nhưng hoàn chỉnh, ghi lại quá trình theo <a href="templates/case-study-mau.md" download>mẫu case study</a>.</p>`;
+      <p class="muted small">Mẹo: làm nhỏ nhưng hoàn chỉnh, ghi lại quá trình theo <a href="#/mau-tai-lieu">mẫu case study</a>.</p>`;
   }
   function bindProjects(t = myTrack()) {
     if (!t) return;
@@ -807,7 +812,7 @@
   // ═════════ Công cụ thực hành ═════════
   const TOOLS = G.tools || [], TOOL_CATS = G.toolCats || [];
   const toolsFor = (l) => TOOLS.filter((t) => t.for.includes(l.id) || (l.lane && t.for.includes("lane:" + l.lane)) || (l.track && t.for.includes("track:" + l.track)));
-  const isFree = (t) => /^miễn phí/i.test(t.price);
+  const isFree = (t) => /^(miễn phí|free)/i.test(t.price);
   const extLink = (t, label) => `<a href="${t.url}" target="_blank" rel="noopener noreferrer">${label}</a>`;
   function toolBox(list) {
     if (!list.length) return "";
@@ -859,7 +864,7 @@
       clearTimeout(timer);
       timer = setTimeout(() => { save(); const pi = practiceInfo(id); saveState.textContent = `Đã lưu · ${pi.filled}/${pi.fields} ô đã viết`; }, 400);
     });
-    document.getElementById("exportWork").onclick = () => download(`bai-lam-${id}.md`, workMarkdown(id));
+    document.getElementById("exportWork").onclick = () => download(V(`bai-lam-${id}.md`, `my-work-${id}.md`), workMarkdown(id));
     const lintBtn = document.getElementById("lintBtn");
     if (lintBtn) lintBtn.onclick = () => {
       const values = {};
@@ -871,7 +876,7 @@
       if (!practiceInfo(id).filled) { fb.textContent = "Hãy viết bài làm trước, rồi mới nhờ nhận xét."; return; }
       fb.textContent = (await copyText(aiPrompt(id))) ? "Đã sao chép. Dán vào công cụ AI bạn dùng (Claude, ChatGPT…) để nhận góp ý." : "Trình duyệt chặn sao chép. Hãy dùng nút tải phiếu thay thế.";
     };
-    document.getElementById("peerSheet").onclick = () => download(`nho-gop-y-${id}.md`, peerSheet(id));
+    document.getElementById("peerSheet").onclick = () => download(V(`nho-gop-y-${id}.md`, `feedback-request-${id}.md`), peerSheet(id));
     app.querySelectorAll("[data-check]").forEach((cb) => cb.onchange = () => {
       const set = new Set(state.checks[id] || []);
       cb.checked ? set.add(+cb.dataset.check) : set.delete(+cb.dataset.check);
@@ -1105,7 +1110,7 @@
       c.querySelector("[data-again]").onclick = () => rate(false);
     });
     const ex = document.getElementById("exportNotes");
-    if (ex) ex.onclick = () => download("ghi-chu-game-design.md", Object.keys(state.notes).filter(L).map((id) => `## ${L(id).title}\n\n${state.notes[id]}\n`).join("\n"));
+    if (ex) ex.onclick = () => download(V("ghi-chu-game-design.md", "game-design-notes.md"), Object.keys(state.notes).filter(L).map((id) => `## ${L(id).title}\n\n${state.notes[id]}\n`).join("\n"));
   }
 
   // ═════════ Sao lưu tiến độ ═════════
@@ -1258,7 +1263,7 @@
       if (!(await confirmBox("Nộp bài?", "Sau khi nộp, đồng hồ dừng và bạn chuyển sang tự chấm theo thang điểm.", "Nộp bài"))) return;
       s.answer = ta.value; s.submittedAt = Date.now(); save(); route(true);
     };
-    document.getElementById("exportTest").onclick = () => download(`bai-thu-${id}.md`, `# Bài thử: ${t.title}\n\n## Đề bài\n${t.brief}\n\n## Cần nộp\n${t.deliver.map((x) => "- " + x).join("\n")}\n\n## Bài làm\n${s.answer || ta.value}\n\n## Tự chấm\n${t.rubric.map((r, i) => `- ${r}: ${s.rub && s.rub[i] != null ? s.rub[i] + "/2" : "chưa chấm"}`).join("\n")}\n`);
+    document.getElementById("exportTest").onclick = () => download(V(`bai-thu-${id}.md`, `design-test-${id}.md`), `# ${V("Bài thử", "Design test")}: ${t.title}\n\n## ${V("Đề bài", "Brief")}\n${t.brief}\n\n## ${V("Cần nộp", "Deliverables")}\n${t.deliver.map((x) => "- " + x).join("\n")}\n\n## ${V("Bài làm", "Answer")}\n${s.answer || ta.value}\n\n## ${V("Tự chấm", "Self-grading")}\n${t.rubric.map((r, i) => `- ${r}: ${s.rub && s.rub[i] != null ? s.rub[i] + "/2" : V("chưa chấm", "not graded")}`).join("\n")}\n`);
     document.getElementById("resetTest").onclick = async () => {
       if (!(await confirmBox("Làm lại đề?", "Bài làm và điểm tự chấm của đề này sẽ bị xoá, đồng hồ tính lại từ đầu.", "Làm lại"))) return;
       delete state.tests[id]; save(); route(true);
@@ -1272,13 +1277,13 @@
 
   // ═════════ Mẫu tài liệu ═════════
   const TEMPLATES = [
-    ["gdd-mau.md", "Mẫu GDD", "Khung 12 phần cho Game Design Document, có quy ước phải / nên / có thể và lịch sử thay đổi.", "sk5"],
-    ["gpd-mau.md", "Mẫu GPD (pitch)", "Tài liệu pitch 1–3 trang: logline, fantasy, core loop, điểm khác biệt, phạm vi, rủi ro.", "sk3"],
-    ["dac-ta-co-che-mau.md", "Mẫu đặc tả cơ chế", "Khung 8 phần dùng trong Xưởng viết cơ chế.", "w2"],
-    ["case-study-mau.md", "Mẫu case study portfolio", "Bối cảnh → vấn đề → quá trình → quyết định và kết quả → bài học.", "cr1"],
-    ["ke-hoach-playtest-mau.md", "Mẫu kế hoạch playtest", "Câu hỏi nghiên cứu, nhiệm vụ, sự kiện cần ghi, câu phỏng vấn, tiêu chí thành công.", "l17"],
-    ["bang-can-bang-mau.csv", "Bảng cân bằng (cost curve)", "Mở bằng Excel / Google Sheets. Đổi trọng số ở dòng 2, cột Chênh tự tính.", "l10"]
-  ];
+    ["gdd-mau.md", "Mẫu GDD", "Khung 12 phần cho Game Design Document, có quy ước phải / nên / có thể và lịch sử thay đổi.", "sk5", "gdd-template.md", "GDD template", "A 12-section Game Design Document frame, with must / should / may conventions and a change history."],
+    ["gpd-mau.md", "Mẫu GPD (pitch)", "Tài liệu pitch 1–3 trang: logline, fantasy, core loop, điểm khác biệt, phạm vi, rủi ro.", "sk3", "gpd-template.md", "GPD (pitch) template", "A 1–3 page pitch document: logline, fantasy, core loop, hooks, scope, risks."],
+    ["dac-ta-co-che-mau.md", "Mẫu đặc tả cơ chế", "Khung 8 phần dùng trong Xưởng viết cơ chế.", "w2", "mechanic-spec-template.md", "Mechanic spec template", "The 8-part frame used in the Mechanics workshop."],
+    ["case-study-mau.md", "Mẫu case study portfolio", "Bối cảnh → vấn đề → quá trình → quyết định và kết quả → bài học.", "cr1", "case-study-template.md", "Portfolio case study template", "Context → problem → process → decision and result → lessons."],
+    ["ke-hoach-playtest-mau.md", "Mẫu kế hoạch playtest", "Câu hỏi nghiên cứu, nhiệm vụ, sự kiện cần ghi, câu phỏng vấn, tiêu chí thành công.", "l17", "playtest-plan-template.md", "Playtest plan template", "Research questions, tasks, events to record, interview questions, success criteria."],
+    ["bang-can-bang-mau.csv", "Bảng cân bằng (cost curve)", "Mở bằng Excel / Google Sheets. Đổi trọng số ở dòng 2, cột Chênh tự tính.", "l10", "balance-sheet-template.csv", "Balance sheet (cost curve)", "Open it in Excel / Google Sheets. Change the weights in row 2; the Diff column calculates itself."]
+  ].map(([f, n, d, lid, ef, en, ed]) => (window.GD_LANG === "en" ? ["en/" + ef, en, ed, lid] : [f, n, d, lid]));
   function pageTemplates() {
     return `<div class="wrap">
       <div class="eyebrow">Mẫu tài liệu</div>
@@ -1286,7 +1291,7 @@
       <p class="lead muted">File Markdown (.md) mở được bằng mọi trình soạn thảo, Notion, Obsidian, GitHub; file .csv mở bằng Excel hoặc Google Sheets.</p>
       <div class="grid section" style="margin-top:20px">${TEMPLATES.map(([f, n, d, lid]) => `
         <div class="card tpl-card"><span class="code-chip">${f.endsWith(".csv") ? "▦" : "¶"}</span><h4>${n}</h4><p>${d}</p>
-          <div class="btn-row" style="margin-top:8px">${EMBED || DESKTOP ? `<button class="btn sm" data-tpl-dl="${f}">Tải ${f.split(".").pop().toUpperCase()}</button>` : `<a class="btn sm" href="templates/${f}" download>Tải ${f.split(".").pop().toUpperCase()}</a>`}<button class="btn ghost sm" data-tpl="${f}">Xem & sao chép</button>${L(lid) ? `<a class="btn ghost sm" href="#/bai/${lid}">Bài liên quan</a>` : ""}</div></div>`).join("")}</div>
+          <div class="btn-row" style="margin-top:8px">${EMBED || DESKTOP ? `<button class="btn sm" data-tpl-dl="${f}">Tải ${f.split(".").pop().toUpperCase()}</button>` : `<a class="btn sm" href="templates/${f}" download="${f.split("/").pop()}">Tải ${f.split(".").pop().toUpperCase()}</a>`}<button class="btn ghost sm" data-tpl="${f}">Xem & sao chép</button>${L(lid) ? `<a class="btn ghost sm" href="#/bai/${lid}">Bài liên quan</a>` : ""}</div></div>`).join("")}</div>
     </div>`;
   }
   async function templateText(f) {
@@ -1303,7 +1308,7 @@
     });
     app.querySelectorAll("[data-tpl-dl]").forEach((b) => b.onclick = async () => {
       const f = b.dataset.tplDl;
-      try { const t = await templateText(f); download(f, f.endsWith(".csv") ? "﻿" + t : t, f.endsWith(".csv") ? "text/csv" : "text/markdown"); }
+      try { const t = await templateText(f); download(f.split("/").pop(), f.endsWith(".csv") ? "﻿" + t : t, f.endsWith(".csv") ? "text/csv" : "text/markdown"); }
       catch (e) { b.textContent = "Không đọc được mẫu"; }
     });
   }
@@ -1560,12 +1565,18 @@
     </div>`;
   }
   function pageGlossary() {
+    const EN = window.GD_LANG === "en", bi = G.glossaryBi || {};
+    const rows = (G.glossaryVi || glossary).map(([k, v]) => {
+      const b = bi[k] || [];
+      return { term: EN ? (b[2] || k) : k, vn: b[0] || "", def: EN ? (b[1] || v) : v, alt: EN ? v : (b[1] || "") };
+    }).sort((a, b) => a.term.localeCompare(b.term));
     return `<div class="wrap">
       <div class="eyebrow">Thuật ngữ</div>
       <h1>Từ điển Game Design</h1>
-      <p class="lead muted">${glossary.length} thuật ngữ thường gặp. Trong bài học, thuật ngữ có gạch chấm: rê chuột hoặc chạm vào để xem giải thích.</p>
-      <input class="filter" id="glossFilter" placeholder="Lọc thuật ngữ…">
-      <div class="gloss" id="glossList">${[...glossary].sort((a, b) => a[0].localeCompare(b[0])).map(([k, v]) => `<div data-k="${esc(norm(k + " " + v))}"><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join("")}</div>
+      <p class="lead muted">${rows.length} thuật ngữ thường gặp, tra được bằng cả tiếng Anh lẫn tiếng Việt. Trong bài học, thuật ngữ có gạch chấm: rê chuột hoặc chạm vào để xem giải thích.</p>
+      <input class="filter" id="glossFilter" placeholder="Gõ thuật ngữ tiếng Anh hoặc tiếng Việt…">
+      <p class="muted" id="glossEmpty" hidden>Không có thuật ngữ khớp. Thử gõ ngắn hơn hoặc gõ bằng ngôn ngữ còn lại.</p>
+      <div class="gloss" id="glossList">${rows.map((r) => `<div id="term-${esc(norm(r.term).replace(/[^a-z0-9]+/g, "-"))}" data-k="${esc(norm([r.term, r.vn, r.def, r.alt].join(" ")))}"><p class="gloss-term"><b>${esc(r.term)}</b>${r.vn ? `<em data-noi18n lang="vi">${esc(r.vn)}</em>` : ""}</p><p class="gloss-def"><span data-noi18n>${esc(r.def)}</span>${r.alt ? `<small data-noi18n lang="${EN ? "vi" : "en"}">${esc(r.alt)}</small>` : ""}</p></div>`).join("")}</div>
     </div>`;
   }
 
@@ -1600,7 +1611,7 @@
       case "so-do": html = pageMap(); nav = "map"; break;
       case "bai-lam":
         html = pageWork(); nav = "work";
-        bind = () => { document.getElementById("exportAll").onclick = () => download("so-thuc-hanh-game-design.md", ALL.filter((l) => practiceInfo(l.id).started).map((l) => workMarkdown(l.id)).join("\n---\n\n")); };
+        bind = () => { document.getElementById("exportAll").onclick = () => download(V("so-thuc-hanh-game-design.md", "game-design-practice-notebook.md"), ALL.filter((l) => practiceInfo(l.id).started).map((l) => workMarkdown(l.id)).join("\n---\n\n")); };
         break;
       case "on-tap": html = pageReview(); nav = "review"; bind = bindReview; break;
       case "sao-luu": html = pageBackup(); nav = "backup"; bind = bindBackup; break;
@@ -1611,9 +1622,17 @@
       case "nguon": html = pageSources(); nav = "sources"; break;
       case "thuat-ngu":
         html = pageGlossary(); nav = "glossary";
-        bind = () => document.getElementById("glossFilter").oninput = (e) => {
-          const q = norm(e.target.value.trim());
-          document.querySelectorAll("#glossList > div").forEach((d) => (d.hidden = q && !d.dataset.k.includes(q)));
+        bind = () => {
+          const f = document.getElementById("glossFilter");
+          f.oninput = () => {
+            const q = norm(f.value.trim());
+            let n = 0;
+            document.querySelectorAll("#glossList > div").forEach((d) => { d.hidden = !!q && !d.dataset.k.includes(q); if (!d.hidden) n++; });
+            document.getElementById("glossEmpty").hidden = n > 0;
+          };
+          const q0 = params.get("q");
+          if (q0) { f.value = q0; f.oninput(); }
+          if (anchor) { const el = document.getElementById(anchor); if (el) { el.classList.add("flash"); el.scrollIntoView({ block: "center" }); } }
         };
         break;
       default: html = pageNotFound();
@@ -1637,6 +1656,12 @@
 
   const root = document.documentElement;
   try { const th = localStorage.getItem("gd-theme"); if (th) root.dataset.theme = th; } catch (e) {}
+  const langBtn = document.getElementById("langBtn");
+  if (langBtn) {
+    langBtn.textContent = window.GD_LANG === "en" ? "VI" : "EN";
+    langBtn.title = window.GD_LANG === "en" ? "Chuyển sang tiếng Việt" : "Switch to English";
+    langBtn.onclick = () => window.setLang && window.setLang(window.GD_LANG === "en" ? "vi" : "en");
+  }
   document.getElementById("themeBtn").onclick = () => {
     const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
     root.dataset.theme = dark ? "light" : "dark";
@@ -1651,7 +1676,10 @@
     ...tracks.map((t) => ({ href: `#/chuyen-nganh/${t.id}`, title: t.name, sub: "Chuyên ngành", text: norm(t.name + " " + t.desc + " " + t.niches.map((n) => n.name + " " + n.desc).join(" ")) })),
     ...TESTS.map((t) => ({ href: `#/bai-thu/${t.id}`, title: t.title, sub: "Bài thử thiết kế · " + t.area, text: norm(t.title + " " + t.brief) })),
     ...TOOLS.map((t) => ({ href: "#/cong-cu", title: t.name, sub: "Công cụ · " + t.price, text: norm(t.name + " " + t.use) })),
-    ...glossary.map(([k, v]) => ({ href: "#/thuat-ngu", title: k, sub: "Thuật ngữ · " + v, text: norm(k + " " + v) }))
+    ...(G.glossaryVi || glossary).map(([k, v]) => {
+      const b = (G.glossaryBi || {})[k] || [], EN = window.GD_LANG === "en", term = EN ? (b[2] || k) : k, def = EN ? (b[1] || v) : v;
+      return { href: "#/thuat-ngu#term-" + norm(term).replace(/[^a-z0-9]+/g, "-"), title: term + (b[0] ? " · " + b[0] : ""), sub: "Thuật ngữ · " + def, text: norm([k, term, b[0] || "", v, b[1] || ""].join(" ")) };
+    })
   ];
   const textCache = {};
   function searchText(l) {

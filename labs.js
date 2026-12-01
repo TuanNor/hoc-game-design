@@ -129,11 +129,13 @@ window.GD = window.GD || {};
       }
     }
   };
+  if (window.GD_LANG === "en" && window.GD_EN && GD_EN.labs && window.gdMerge) window.gdMerge(GD.labs, GD_EN.labs);
 })();
 
 // ── Soát lỗi bài viết cơ chế: tìm từ mơ hồ, thiếu số, thiếu trường hợp biên ──
 (function () {
-  const VAGUE = ["nhanh", "chậm", "mạnh", "yếu", "nhiều", "ít", "một chút", "hơi", "khá", "rất", "hợp lý", "phù hợp", "mượt", "vui", "khoảng", "tầm", "vân vân", "v.v", "tuỳ", "tùy", "dễ", "khó", "lâu", "sớm", "muộn", "đủ", "cân bằng"];
+  const EN = typeof window !== "undefined" && window.GD_LANG === "en", t = (vi, en) => (EN ? en : vi);
+  const VAGUE = ["fast", "slow", "strong", "weak", "many", "few", "a bit", "slightly", "quite", "very", "reasonable", "appropriate", "smooth", "fun", "around", "etc", "roughly", "easy", "hard", "soon", "late", "enough", "balanced", "nhanh", "chậm", "mạnh", "yếu", "nhiều", "ít", "một chút", "hơi", "khá", "rất", "hợp lý", "phù hợp", "mượt", "vui", "khoảng", "tầm", "vân vân", "v.v", "tuỳ", "tùy", "dễ", "khó", "lâu", "sớm", "muộn", "đủ", "cân bằng"];
   const hasNum = (s) => /\d/.test(s);
   const lines = (s) => s.split(/\n+/).map((x) => x.trim()).filter(Boolean);
   const findVague = (line) => VAGUE.filter((w) => new RegExp("(^|[^\\p{L}])" + w.replace(".", "\\.") + "([^\\p{L}]|$)", "iu").test(line));
@@ -144,26 +146,26 @@ window.GD = window.GD || {};
     fields.forEach(([label], i) => {
       const text = (values[i] || "").trim(), name = label.split("(")[0].split(":")[0].trim();
       const L = lines(text);
-      if (!text) { out.push({ lv: "bad", msg: `Phần “${name}” chưa viết.` }); return; }
+      if (!text) { out.push({ lv: "bad", msg: t(`Phần “${name}” chưa viết.`, `Section “${name}” is empty.`) }); return; }
       totalLines += L.length;
       L.forEach((ln) => {
         if (hasNum(ln)) numbers++;
         const v = findVague(ln);
-        if (v.length && !hasNum(ln)) out.push({ lv: "warn", msg: `Từ mơ hồ “${v.join("”, “")}” không kèm con số`, at: ln });
-        if (ln.length > 220) out.push({ lv: "info", msg: "Dòng quá dài, nên tách thành nhiều luật", at: ln.slice(0, 90) + "…" });
+        if (v.length && !hasNum(ln)) out.push({ lv: "warn", msg: t(`Từ mơ hồ “${v.join("”, “")}” không kèm con số`, `Vague word “${v.join("”, “")}” without a number`), at: ln });
+        if (ln.length > 220) out.push({ lv: "info", msg: t("Dòng quá dài, nên tách thành nhiều luật", "Line too long; split it into several rules"), at: ln.slice(0, 90) + "…" });
       });
       const low = label.toLowerCase();
-      if (low.includes("tham số")) {
-        L.filter((ln) => !hasNum(ln)).forEach((ln) => out.push({ lv: "warn", msg: "Tham số chưa có giá trị", at: ln }));
-        if (L.length < 3) out.push({ lv: "warn", msg: `Bảng tham số mới có ${L.length} dòng; một cơ chế thường cần ít nhất 4–6 tham số.` });
+      if (low.includes("tham số") || low.includes("parameter")) {
+        L.filter((ln) => !hasNum(ln)).forEach((ln) => out.push({ lv: "warn", msg: t("Tham số chưa có giá trị", "Parameter has no value"), at: ln }));
+        if (L.length < 3) out.push({ lv: "warn", msg: t(`Bảng tham số mới có ${L.length} dòng; một cơ chế thường cần ít nhất 4–6 tham số.`, `The parameter table only has ${L.length} rows; a mechanic usually needs at least 4–6 parameters.`) });
       }
-      if (low.includes("luật chi tiết")) {
-        const weak = L.filter((ln) => !/(→|->|thì|nếu|khi)/i.test(ln));
-        if (weak.length) out.push({ lv: "info", msg: `${weak.length} luật chưa có dạng “điều kiện → kết quả” (thiếu “khi/nếu … thì/→”)` });
-        if (L.length < 3) out.push({ lv: "warn", msg: "Phần luật mới có dưới 3 luật." });
+      if (low.includes("luật chi tiết") || low.includes("detailed rules")) {
+        const weak = L.filter((ln) => !/(→|->|thì|nếu|khi|\bif\b|\bwhen\b|\bthen\b)/i.test(ln));
+        if (weak.length) out.push({ lv: "info", msg: t(`${weak.length} luật chưa có dạng “điều kiện → kết quả” (thiếu “khi/nếu … thì/→”)`, `${weak.length} rules aren't in “condition → result” form (missing “when/if … then/→”)`) });
+        if (L.length < 3) out.push({ lv: "warn", msg: t("Phần luật mới có dưới 3 luật.", "The rules section has fewer than 3 rules.") });
       }
-      if (low.includes("biên") && L.length < 3) out.push({ lv: "warn", msg: `Mới có ${L.length} trường hợp biên; nên có ít nhất 3–5.` });
-      if (low.includes("phản hồi") && !/(âm|tiếng|rung|hình|hiệu ứng|ui|giao diện|thanh|biểu tượng)/i.test(text)) out.push({ lv: "info", msg: "Phần phản hồi nên nêu rõ kênh: hình, âm thanh, rung, giao diện." });
+      if ((low.includes("biên") || low.includes("edge case")) && L.length < 3) out.push({ lv: "warn", msg: t(`Mới có ${L.length} trường hợp biên; nên có ít nhất 3–5.`, `Only ${L.length} edge cases; aim for at least 3–5.`) });
+      if ((low.includes("phản hồi") || low.includes("feedback")) && !/(âm|tiếng|rung|hình|hiệu ứng|ui|giao diện|thanh|biểu tượng|sound|audio|visual|rumble|vibration|effect|icon|bar|screen|hud)/i.test(text)) out.push({ lv: "info", msg: t("Phần phản hồi nên nêu rõ kênh: hình, âm thanh, rung, giao diện.", "The feedback section should name the channels: visuals, audio, rumble, UI.") });
     });
     return { issues: out, numbers, totalLines };
   };
