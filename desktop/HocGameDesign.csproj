@@ -33,7 +33,7 @@
   <ItemGroup>
     <EmbeddedResource Include="..\index.html;..\styles.css;..\app.js;..\labs.js;..\i18n.js" LogicalName="web/%(Filename)%(Extension)" />
     <EmbeddedResource Include="..\data\*.js" LogicalName="web/data/%(Filename)%(Extension)" />
-    <EmbeddedResource Include="..\data\en\*.js" LogicalName="web/data/en/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\data\en\*.js" LogicalName="web/data/en/%(Filename)%(Extension)" WithCulture="false" />
     <EmbeddedResource Include="..\templates\*" LogicalName="web/templates/%(Filename)%(Extension)" />
     <EmbeddedResource Include="..\templates\en\*" LogicalName="web/templates/en/%(Filename)%(Extension)" />
   </ItemGroup>
