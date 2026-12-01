@@ -1,0 +1,6 @@
+# Bản build: .exe đăng ở mục Releases, không đưa vào mã nguồn
+dist/
+desktop/bin/
+desktop/obj/
+# Cài đặt cá nhân của Claude Code
+.claude/settings.local.json

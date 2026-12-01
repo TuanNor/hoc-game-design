@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Học Game Design</title>
+  <meta name="description" content="Lộ trình học Game Design 5 giai đoạn, từ nền tảng chung tới chuyên môn theo từng ngành.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Mở menu">☰</button>
+    <a class="brand" href="#/"><span class="brand-mark">GD</span><span class="brand-name">Học Game Design</span></a>
+    <div class="search">
+      <input id="search" type="search" placeholder="Tìm bài học, chuyên ngành, thuật ngữ…" autocomplete="off">
+      <div class="search-results" id="searchResults" hidden></div>
+    </div>
+    <button class="icon-btn" id="themeBtn" aria-label="Đổi giao diện sáng/tối">◐</button>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" aria-label="Điều hướng"></nav>
+    <div class="scrim" id="scrim"></div>
+    <main id="app" tabindex="-1"></main>
+  </div>
+
+  <script src="data/site.js"></script>
+  <script src="data/lessons.js"></script>
+  <script src="data/tracks.js"></script>
+  <script src="data/practice.js"></script>
+  <script src="data/track-lessons-a.js"></script>
+  <script src="data/track-lessons-b.js"></script>
+  <script src="data/workshop.js"></script>
+  <script src="data/soft-skills.js"></script>
+  <script src="data/genres.js"></script>
+  <script src="data/career.js"></script>
+  <script src="data/references.js"></script>
+  <script src="data/diagrams.js"></script>
+  <script src="data/tools.js"></script>
+  <script src="labs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

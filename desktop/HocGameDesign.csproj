@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- App Windows "Học Game Design": cửa sổ WebView2 chạy web học tập, lưu tiến độ ra file trong Documents. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>HocGameDesign</AssemblyName>
+    <RootNamespace>HocGameDesign</RootNamespace>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <Product>Học Game Design</Product>
+    <AssemblyTitle>Học Game Design</AssemblyTitle>
+    <Version>1.0.0</Version>
+    <!-- Một file .exe chạy được ngay, không cần cài .NET -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>none</DebugType>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <PublishDocumentationFiles>false</PublishDocumentationFiles>
+    <PublishReferencesDocumentationFiles>false</PublishReferencesDocumentationFiles>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />
+  </ItemGroup>
+
+  <!-- Nhúng toàn bộ web vào file .exe; app phục vụ chúng qua địa chỉ nội bộ https://app.hocgame/ -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\index.html;..\styles.css;..\app.js;..\labs.js" LogicalName="web/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\data\*.js" LogicalName="web/data/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\templates\*" LogicalName="web/templates/%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>
