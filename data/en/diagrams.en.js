@@ -4,7 +4,7 @@ window.GD_EN = window.GD_EN || {};
 GD_EN.diagrams = {
   l02: { cap: "The core loop repeats in the middle; the meta loop wraps around it and gives reasons to come back." },
   l03: { cap: "Designers can only tune mechanics directly; players only feel the aesthetics." },
-  l04: { cap: "Flow: challenge rises with skill, in waves, staying in the zone between anxiety and boredom." },
+  ps5: { cap: "Flow: challenge rises with skill, in waves, staying in the zone between anxiety and boredom." },
   l07: { cap: "A positive loop (+) amplifies itself; a negative loop (−) pulls back towards balance." },
   l08: { cap: "Difficulty rises in waves: each peak is higher than the last, with rests in between." },
   l10: { cap: "Items above the cost curve are too strong; items below it are too weak." },

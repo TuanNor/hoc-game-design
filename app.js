@@ -299,8 +299,8 @@
 
   // ═════════ Luồng học 5 giai đoạn ═════════
   const STAGES = [
-    { n: 1, name: "Nền tảng chung", tag: "Ai cũng học", desc: "Game là gì, người chơi muốn gì, cách nhìn game như người làm game. Kết thúc bằng bài thi giai đoạn." },
-    { n: 2, name: "Kỹ năng thiết kế", tag: "Ai cũng học", desc: "Cơ chế, độ khó, viết tài liệu, cân bằng, màn chơi và UX. Kết thúc bằng bài thi giai đoạn." },
+    { n: 1, name: "Người chơi và trò chơi", tag: "Ai cũng học", desc: "Game là gì, và quan trọng hơn: người chơi nhìn, nhớ, muốn và cảm thấy thế nào. Mọi quy tắc thiết kế về sau đều dựa trên phần này. Kết thúc bằng bài thi giai đoạn." },
+    { n: 2, name: "Kỹ năng thiết kế", tag: "Ai cũng học", desc: "Prototype, phân tích, cơ chế, độ khó, viết tài liệu, cân bằng, màn chơi và UX. Kết thúc bằng bài thi giai đoạn." },
     { n: 3, name: "Chọn hướng đi", tag: "Rẽ nhánh", desc: "Làm trắc nghiệm 2 phút hoặc chọn trực tiếp một chuyên ngành." },
     { n: 4, name: "Chuyên môn ngành", tag: "Theo ngành", desc: "Phần A kiến thức nâng cao trọng tâm, phần B bài chuyên sâu riêng của ngành, rồi bài thi ngành." },
     { n: 5, name: "Thực chiến & portfolio", tag: "Dự án", desc: "Chọn ngách hẹp và làm các sản phẩm cho hồ sơ xin việc. Xong phần này là tốt nghiệp ngành." }
@@ -324,7 +324,7 @@
     return t ? trackIds(t) : [];
   }
   function examTitle(key) {
-    if (key === "stage-1") return "Bài thi Giai đoạn 1 · Nền tảng chung";
+    if (key === "stage-1") return "Bài thi Giai đoạn 1 · Người chơi và trò chơi";
     if (key === "stage-2") return "Bài thi Giai đoạn 2 · Kỹ năng thiết kế";
     const t = T(key.replace("track-", ""));
     return t ? `Bài thi tốt nghiệp · ${t.name}` : "Bài thi";
@@ -471,18 +471,12 @@
         <div class="me-track">${t ? `Hướng: <a href="#/chuyen-nganh/${t.id}">${esc(t.name)}</a>` : `<a href="#/chon-huong" class="me-cta">Chưa chọn hướng · Chọn ngay →</a>`}</div>
         <a href="#/sao-luu" class="me-sync ${sync.error ? "err" : ""}" id="syncStatus">${sync.mode === "cloud" ? "☁ " : sync.mode === "desktop" ? "💾 " : ""}${esc(sync.text)}</a>
       </div>
-      <div class="side-label">Học</div>
       <div class="side-nav">
-        ${link("#/", "home", "Trang chủ")}${link("#/lo-trinh", "path", "Lộ trình của tôi")}${link("#/chon-huong", "choose", "Chọn hướng đi")}
-        ${link("#/khoa-hoc", "catalog", "Tìm khóa học")}${link("#/chuyen-nganh", "tracks", "Chuyên ngành")}${link("#/so-do", "map", "Bản đồ ngành")}
+        ${link("#/", "home", "Trang chủ")}${link("#/lo-trinh", "path", "Lộ trình của tôi")}${link("#/chuyen-nganh", "tracks", "Chuyên ngành")}
       </div>
       <div class="side-label">Của tôi</div>
       <div class="side-nav">
         ${link("#/bai-lam", "work", "Bài làm của tôi")}${link("#/on-tap", "review", "Ôn tập & ghi chú", rd || "")}${link("#/sao-luu", "backup", "Sao lưu tiến độ")}
-      </div>
-      <div class="side-label">Nghề nghiệp</div>
-      <div class="side-nav">
-        ${link("#/di-lam", "career", "Chuẩn bị đi làm")}${link("#/cong-cu", "tools", "Công cụ thực hành")}${link("#/mau-tai-lieu", "templates", "Mẫu tài liệu")}${link("#/thuat-ngu", "glossary", "Thuật ngữ")}${link("#/nguon", "sources", "Nguồn & kiểm chứng")}
       </div>
       <div class="side-label">Các giai đoạn</div>
       <div class="side-stages">${STAGES.map((s) => {
@@ -498,13 +492,16 @@
           <summary><span class="dot">${statusIcon[st] || s.n}</span><span class="side-stage-name">${s.name}</span><small>${s.n === 3 ? (t ? "✓" : "") : `${info.done}/${info.total}`}</small></summary>
           <div class="side-stage-list">${inner}</div></details>`;
       }).join("")}</div>
-      <div class="side-label">Học song song</div>
+      <details class="side-ref" ${["catalog","map","career","tools","templates","glossary","sources"].includes(nav) || !!activeLane ? "open" : ""}><summary class="side-label">Tham khảo & mở rộng</summary>
+      <div class="side-nav">
+        ${link("#/khoa-hoc", "catalog", "Thư viện bài học")}${link("#/thuat-ngu", "glossary", "Thuật ngữ")}${link("#/di-lam", "career", "Chuẩn bị đi làm")}${link("#/cong-cu", "tools", "Công cụ thực hành")}${link("#/mau-tai-lieu", "templates", "Mẫu tài liệu")}${link("#/so-do", "map", "Bản đồ ngành")}${link("#/nguon", "sources", "Nguồn & kiểm chứng")}
+      </div>
       ${LANE_DEFS.map((d) => {
         const ids = laneIds(d), all = ids.every(isDone);
         return `<details class="side-stage ${all ? "st-done" : laneDue(d).length ? "st-current" : "st-todo"}" ${activeLane === d.id ? "open" : ""}>
           <summary><span class="dot">${all ? "✓" : d.icon}</span><span class="side-stage-name">${d.name}</span><small>${ids.filter(isDone).length}/${ids.length}</small></summary>
           <div class="side-stage-list">${sideLinks(ids, activeLesson)}</div></details>`;
-      }).join("")}`;
+      }).join("")}</details>`;
   }
   const sideLinks = (ids, active) => ids.map((id) => `<a href="#/bai/${id}" class="${isDone(id) ? "done" : ""} ${active === id ? "active" : ""}">${esc(L(id).title)}</a>`).join("");
 
@@ -521,15 +518,14 @@
       <section class="hero">
         <div class="hero-text">
           <div class="eyebrow">Lộ trình tự học Game Design</div>
-          <h1>Học theo 5 giai đoạn, rẽ nhánh theo chuyên ngành</h1>
-          <p class="lead">Ai cũng bắt đầu từ nền tảng chung. Sau đó bạn chọn một hướng, và lộ trình tự đổi theo ngành bạn chọn. Mỗi bài có lý thuyết đi kèm thực hành.</p>
+          <h1>Hiểu người chơi trước, rồi mới thiết kế</h1>
+          <p class="lead">Mọi quy tắc thiết kế đều đứng trên cách người chơi nhìn, nhớ, muốn và cảm thấy. Lộ trình bắt đầu từ tâm lý người chơi, đi tới kỹ năng thiết kế, rồi rẽ vào chuyên ngành bạn chọn.</p>
         </div>
         <a class="next-card" href="${stepHref(ns)}">
           <span class="next-label">${started ? "Bước tiếp theo của bạn" : "Bắt đầu từ đây"}</span>
           <b>${esc(stepTitle(ns))}</b>
           <small>${ns.type === "graduated" ? "Tiến độ các ngành được giữ nguyên" : `Giai đoạn ${sn} · ${STAGES[sn - 1].name}`}</small>
           <span class="btn">${ns.type === "lesson" ? (started ? "Học tiếp" : "Học bài đầu tiên") : ns.type === "exam" ? "Làm bài thi" : ns.type === "choose" ? "Làm trắc nghiệm" : ns.type === "graduated" ? "Chọn ngành tiếp theo" : "Mở"} →</span>
-          ${due ? `<span class="next-extra">Song song (${esc(due.d.name)}): <b>${esc(due.l.title)}</b></span>` : ""}
         </a>
       </section>
       ${!started && !welcomeSeen() ? `<div class="welcome" id="welcome">
@@ -541,9 +537,9 @@
       ${ns.type === "graduated" ? `<section class="section">${graduationBox(myTrack())}</section>` : ""}
 
       <section class="section">
-        <div class="section-head"><h2>Tìm khóa học theo mức độ</h2><a href="#/khoa-hoc">Mở thư viện ${ALL.length} khóa →</a></div>
-        <form class="home-search" id="homeSearch"><input type="search" id="homeQ" placeholder="Bạn muốn học gì? VD: cân bằng, boss, GDD, roguelike, phỏng vấn…" autocomplete="off"><button class="btn" type="submit">Tìm</button></form>
-        <div class="cat-levels">${LEVELS.map((lv) => `<a class="lvl-card" href="#/khoa-hoc?muc=${lv.id}" style="--lc:${lv.color}"><b>${lv.name}</b><small>${lv.desc}</small><span>${ALL.filter(lv.test).filter(isDone).length}/${ALL.filter(lv.test).length}</span></a>`).join("")}</div>
+        <div class="section-head"><h2>Trọng tâm: tâm lý người chơi</h2><a href="#/lo-trinh#stage-1">Mở giai đoạn 1 →</a></div>
+        <p class="muted">Sáu bài nền tảng giải thích <b>vì sao</b> các quy tắc thiết kế hoạt động. Mỗi bài có cơ chế tâm lý kèm nguồn nghiên cứu, case study từ game thật, hiểu lầm hay gặp và mặt tối cần tránh.</p>
+        <div class="grid psy-grid">${lessons.filter((l) => l.psych).map((l, i) => `<a class="card ${isDone(l.id) ? "is-done" : ""}" href="#/bai/${l.id}"><div class="card-top"><span class="code-chip">${isDone(l.id) ? "✓" : i + 1}</span><small class="muted">${l.time}</small></div><h4>${esc(l.title)}</h4><p>${esc(l.summary)}</p></a>`).join("")}</div>
       </section>
 
       <section class="section">
@@ -572,24 +568,7 @@
         : `<div class="cta-box"><div><h2 style="margin:0 0 4px">Chưa biết nên theo ngách nào?</h2><p class="muted" style="margin:0">6 câu hỏi, khoảng 2 phút. Kết quả gợi ý 3 chuyên ngành hợp với bạn.</p></div><a class="btn" href="#/chon-huong">Làm trắc nghiệm →</a></div>`}
       </section>
 
-      <section class="section">
-        <div class="section-head"><h2>Học song song</h2><a href="#/lo-trinh#lane-workshop">Xem tất cả →</a></div>
-        <p class="muted">Không thuộc giai đoạn nào; học khi tới mốc gợi ý hoặc sớm hơn nếu bạn muốn.</p>
-        <div class="grid">${LANE_DEFS.map((d) => { const n = laneIds(d).filter(isDone).length, du = laneDue(d); return `
-          <a class="card lane-card" href="${d.id === "career" ? "#/di-lam" : `#/lo-trinh#lane-${d.id}`}">
-            <div class="card-top"><span class="code-chip">${d.icon}</span>${du.length ? '<span class="pill pill-accent">Nên học bây giờ</span>' : n === d.list.length ? '<span class="pill pill-ok">✓ Xong</span>' : ""}</div>
-            <h4>${d.name}</h4><p>${d.desc}</p><small class="muted">${n}/${d.list.length} bài · gợi ý sau giai đoạn ${d.after}</small>${progressBar(n, d.list.length, "thin")}</a>`; }).join("")}</div>
-      </section>
-
-      <section class="section">
-        <h2>Cách học hiệu quả</h2>
-        <div class="grid">
-          <div class="card"><span class="code-chip">1</span><h4>Đi đúng thứ tự</h4><p>Nút “Hoàn thành & học tiếp” luôn đưa bạn tới bước đúng, kể cả bài thi cuối giai đoạn.</p></div>
-          <div class="card"><span class="code-chip">2</span><h4>Làm thực hành, nhờ góp ý</h4><p>Mỗi bài có bài làm tự lưu. Dùng nút nhờ AI hoặc người khác nhận xét trước khi tự chấm.</p></div>
-          <div class="card"><span class="code-chip">3</span><h4>Ôn lại theo lịch</h4><p>Bài đã học sẽ quay lại sau 1, 3, 9, 27 ngày để bạn nhớ lâu. Xem ở “Ôn tập & ghi chú”.</p></div>
-          <div class="card"><span class="code-chip">4</span><h4>Ra thành phẩm</h4><p>Giai đoạn 5 và trang Chuẩn bị đi làm giúp biến bài học thành portfolio và bài thử thiết kế.</p></div>
-        </div>
-      </section>
+      <p class="muted small">Phần mở rộng (xưởng viết cơ chế, thiết kế theo thể loại, kỹ năng nghề, chuẩn bị đi làm, công cụ, mẫu tài liệu) nằm trong mục <b>Tham khảo &amp; mở rộng</b> ở menu bên. Học khi bạn cần, không bắt buộc.</p>
 
       ${EXE_URL ? `<section class="section"><div class="cta-box"><div><h2 style="margin:0 0 4px">Dùng trên máy tính, không cần trình duyệt</h2><p class="muted" style="margin:0">App Windows (khoảng 47 MB), tiến độ lưu thẳng vào thư mục Documents trên máy bạn.</p></div><a class="btn" href="${EXE_URL}">Tải app Windows</a></div></section>` : ""}
 
@@ -613,7 +592,7 @@
         ${progressBar(r.filter(isDone).length, r.length)}
       </div>
       ${t && trackProgress(t).complete ? graduationBox(t) : ""}
-      ${due ? `<div class="note">Học song song nên làm bây giờ: <a href="#/bai/${due.l.id}"><b>${esc(due.l.title)}</b></a> (${esc(due.d.name)}, xem cuối trang).</div>` : ""}
+
       <div class="stages">${STAGES.map((s) => {
         const info = stageInfo(s.n), st = stageStatus(s.n);
         let body = "";
@@ -637,7 +616,8 @@
             ${body}
           </div></section>`;
       }).join("")}</div>
-      <div class="lanes-wrap"><div class="eyebrow" style="margin-top:20px">Học song song</div>${LANE_DEFS.map((d) => laneSection(d, true)).join("")}</div>
+      <details class="lanes-wrap optional-work" ${location.hash.includes("lane-") ? "open" : ""}><summary>Mở rộng (tuỳ chọn): xưởng viết cơ chế, thể loại, kỹ năng nghề, đi làm</summary>
+        <p class="muted small">Không bắt buộc để học tiếp. Học khi bạn cần một kỹ năng cụ thể, hoặc sau khi xong lộ trình chính.</p>${LANE_DEFS.map((d) => laneSection(d, true)).join("")}</details>
     </div>`;
   }
   function projectsBlock(t) {
@@ -673,7 +653,7 @@
     const part = l.track ? "Phần B · Chuyên sâu" : myTrack() && advIds(myTrack()).includes(id) ? "Phần A · Nâng cao trọng tâm" : "";
     const label = pos.kind === "optional" ? "Bài mở rộng" : `${part ? part + " · " : ""}Bài ${pos.i + 1}/${pos.ids.length}`;
     const crumbs = pos.kind === "lane"
-      ? `<a href="${pos.lane.id === "career" ? "#/di-lam" : `#/lo-trinh#lane-${pos.lane.id}`}">${pos.lane.name} (học song song)</a> › Bài ${pos.i + 1}/${pos.ids.length}`
+      ? `<a href="${pos.lane.id === "career" ? "#/di-lam" : `#/lo-trinh#lane-${pos.lane.id}`}">${pos.lane.name} (mở rộng)</a> › Bài ${pos.i + 1}/${pos.ids.length}`
       : pos.kind === "other"
         ? `<a href="#/chuyen-nganh/${pos.track.id}">${esc(pos.track.name)}</a> › Bài ${pos.i + 1}/${pos.ids.length}`
         : `<a href="#/lo-trinh">Lộ trình</a> › <a href="#/lo-trinh#stage-${pos.stage}">Giai đoạn ${pos.stage}: ${stage.name}</a> › ${label}`;
@@ -738,7 +718,7 @@
 
       <aside class="lesson-aside">
         <div class="aside-card">
-          <div class="flow-tag">${pos.kind === "lane" ? "Học song song" : pos.kind === "other" ? "Chuyên ngành khác" : `Giai đoạn ${pos.stage}`}</div>
+          <div class="flow-tag">${pos.kind === "lane" ? "Mở rộng" : pos.kind === "other" ? "Chuyên ngành khác" : `Giai đoạn ${pos.stage}`}</div>
           <b>${esc(asideTitle)}</b>
           ${pos.kind === "optional" ? "" : `${progressBar(pos.ids.filter(isDone).length, pos.ids.length, "thin")}<small class="muted">${pos.ids.filter(isDone).length}/${pos.ids.length} bài</small>`}
           <div class="aside-list">${pos.ids.map((x, i) => `<a href="#/bai/${x}" class="${x === id ? "active" : ""} ${isDone(x) ? "done" : ""}"><span>${isDone(x) ? "✓" : i + 1}</span>${esc(L(x).title)}</a>`).join("")}
@@ -1478,26 +1458,26 @@
           ${projectsBlock(t)}
         </div>
       </div>
-      <div class="section"><h2>Các ngách con</h2><div class="niche-list">${t.niches.map((n) => `<div class="niche"><b>${esc(n.name)}</b><span>${esc(n.desc)}</span></div>`).join("")}</div></div>
-      <div class="section two-col">
-        <div class="box"><h3>Công việc hằng ngày</h3>${ul(t.daily)}</div>
-        <div class="box"><h3>Kỹ năng cốt lõi</h3>${ul(t.skills)}</div>
-      </div>
-      <div class="section"><h2>Thang phát triển</h2><div class="ladder">${t.levels.map((lv, i) => `<div class="rung"><span class="rung-n">${i + 1}</span><h4>${lv.name}</h4>${ul(lv.items)}</div>`).join("")}</div></div>
-      <div class="section two-col">
-        <div class="box"><h3>Công cụ</h3><div class="choice-chips">${t.tools.map((x) => `<span class="pill">${esc(x)}</span>`).join("")}</div>
-          ${(() => { const tl = TOOLS.filter((x) => x.for.includes("track:" + t.id)); return tl.length ? `<p class="small" style="margin:10px 0 0">Tải và dùng thử: ${tl.map((x) => extLink(x, esc(x.name))).join(" · ")} · <a href="#/cong-cu">tất cả công cụ</a></p>` : ""; })()}</div>
-        <div class="box"><h3>Portfolio nên có</h3>${ul(t.portfolio)}</div>
-      </div>
-      <div class="box section"><h3>Sách và tài liệu tham khảo</h3>${ul(t.reads)}</div>
+      <details class="optional-work section"><summary>Về nghề này: công việc hằng ngày, kỹ năng, thang phát triển, công cụ, sách</summary>
+        <div class="two-col">
+          <div class="box"><h3>Công việc hằng ngày</h3>${ul(t.daily)}</div>
+          <div class="box"><h3>Kỹ năng cốt lõi</h3>${ul(t.skills)}</div>
+        </div>
+        <h3>Thang phát triển</h3><div class="ladder">${t.levels.map((lv, i) => `<div class="rung"><span class="rung-n">${i + 1}</span><h4>${lv.name}</h4>${ul(lv.items)}</div>`).join("")}</div>
+        <div class="two-col" style="margin-top:14px">
+          <div class="box"><h3>Công cụ</h3><div class="choice-chips">${t.tools.map((x) => `<span class="pill">${esc(x)}</span>`).join("")}</div>
+            ${(() => { const tl = TOOLS.filter((x) => x.for.includes("track:" + t.id)); return tl.length ? `<p class="small" style="margin:10px 0 0">Tải và dùng thử: ${tl.map((x) => extLink(x, esc(x.name))).join(" · ")} · <a href="#/cong-cu">tất cả công cụ</a></p>` : ""; })()}</div>
+          <div class="box"><h3>Sách và tài liệu tham khảo</h3>${ul(t.reads)}</div>
+        </div>
+      </details>
     </div>`;
   }
 
   // ═════════ Thư viện khóa học ═════════
   const coreTest = (fn) => (l) => !l.track && !l.lane && fn(l.tier);
   const LEVELS = [
-    { id: "co-ban", name: "Cơ bản", desc: "Nền tảng: game là gì, người chơi, prototype", color: "var(--t1)", test: coreTest((t) => t === 1) },
-    { id: "trung-cap", name: "Trung cấp", desc: "Cơ chế, tài liệu, cân bằng, màn chơi, UX", color: "var(--t2)", test: coreTest((t) => t === 2) },
+    { id: "co-ban", name: "Cơ bản", desc: "Game là gì và tâm lý người chơi", color: "var(--t1)", test: coreTest((t) => t === 1) },
+    { id: "trung-cap", name: "Trung cấp", desc: "Prototype, phân tích, cơ chế, tài liệu, cân bằng, màn chơi, UX", color: "var(--t2)", test: coreTest((t) => t === 2) },
     { id: "nang-cao", name: "Nâng cao", desc: "Hệ thống, kinh tế, game feel, live ops, dẫn dắt", color: "var(--t3)", test: coreTest((t) => t >= 3) },
     { id: "chuyen-nganh", name: "Chuyên ngành", desc: "Bài chuyên sâu riêng của 12 ngành", color: "var(--t4)", test: (l) => !!l.track },
     { id: "thuc-hanh", name: "Thực hành viết cơ chế", desc: "Xưởng 8 bài: nhảy, đỡ đòn, thể lực, chế tạo…", color: "var(--accent)", test: (l) => l.lane === "workshop" },
@@ -1647,7 +1627,7 @@
         bind = () => {
           const wok = document.getElementById("welcomeOk");
           if (wok) wok.onclick = () => { try { localStorage.setItem("gd-welcome-seen", "1"); } catch (e) {} document.getElementById("welcome").remove(); };
-          document.getElementById("homeSearch").onsubmit = (e) => { e.preventDefault(); const v = document.getElementById("homeQ").value.trim(); location.hash = "#/khoa-hoc" + (v ? "?q=" + encodeURIComponent(v) : ""); }; };
+          const hs = document.getElementById("homeSearch"); if (hs) hs.onsubmit = (e) => { e.preventDefault(); const v = document.getElementById("homeQ").value.trim(); location.hash = "#/khoa-hoc" + (v ? "?q=" + encodeURIComponent(v) : ""); }; };
         break;
       case "lo-trinh": html = pagePath(); nav = "path"; bind = () => bindProjects(); break;
       case "bai": html = pageLesson(p[1]); nav = "path"; active = L(p[1]) ? p[1] : null; bind = () => bindLesson(p[1]); break;

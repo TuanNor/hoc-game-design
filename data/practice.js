@@ -37,17 +37,6 @@ GD.practice = {
     fields: [["Cảm xúc đích", "", 1], ["Phương án 1: cơ chế → hành vi dự đoán", "", 3], ["Phương án 2: cơ chế → hành vi dự đoán", "", 3], ["Phương án 3: cơ chế → hành vi dự đoán", "", 3], ["Rủi ro: người chơi có thể lách thế nào?", "", 2]],
     check: ["Cơ chế viết thành luật cụ thể, không phải tính từ", "Mỗi phương án có hành vi dự đoán rõ ràng", "Có nhận diện ít nhất một rủi ro làm lệch cảm xúc"]
   },
-  l04: {
-    ex: { title: "Cây kỹ năng nuôi nhu cầu nào?", html: `
-<ul><li><b>Năng lực:</b> mỗi điểm kỹ năng làm nhân vật mạnh lên thấy rõ.</li>
-<li><b>Tự chủ:</b> nhiều nhánh, mỗi nhánh một lối chơi khác.</li>
-<li><b>Kết nối:</b> yếu, trừ khi các nhánh bổ trợ cho đồng đội.</li>
-<li><b>Kiểu người chơi:</b> Achiever (mở hết cây), Explorer (thử kết hợp lạ).</li></ul>
-<p>Đề xuất: thêm kỹ năng hỗ trợ đồng đội để nuôi nhu cầu Kết nối.</p>` },
-    steps: ["Chọn một game bạn thích", "Liệt kê 3 tính năng chính", "Ghi mỗi tính năng nuôi nhu cầu SDT nào và hợp kiểu người chơi nào", "Tìm nhu cầu bị bỏ trống và đề xuất một tính năng"],
-    fields: [["Game", "", 1], ["Tính năng 1 → nhu cầu SDT / kiểu người chơi", "", 2], ["Tính năng 2 → nhu cầu SDT / kiểu người chơi", "", 2], ["Tính năng 3 → nhu cầu SDT / kiểu người chơi", "", 2], ["Nhu cầu bị bỏ trống và đề xuất", "", 3]],
-    check: ["Giải thích được vì sao tính năng nuôi nhu cầu đó", "Không gán một tính năng cho mọi nhu cầu", "Đề xuất cụ thể, không chỉ “thêm nội dung”"]
-  },
   l05: {
     ex: { title: "Prototype giấy “Đột kích kho báu”", html: `
 <p><b>Câu hỏi:</b> chọn giữa “lấy thêm kho báu” và “rút lui an toàn” có căng không?</p>

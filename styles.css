@@ -692,3 +692,16 @@ abbr.term:hover::after, abbr.term:focus::after {
 .sample { margin-top: 6px; font-size: .88rem; }
 .sample > summary { cursor: pointer; color: var(--accent); font-weight: 600; }
 .sample-body { margin-top: 6px; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); line-height: 1.55; }
+
+/* Case study trong bài */
+.article .case { margin: 16px 0; padding: 12px 16px; border-left: 4px solid var(--accent); background: var(--surface-2); border-radius: 0 10px 10px 0; }
+.article .case > b { display: block; margin-bottom: 4px; }
+.article .case p { margin: 0; }
+
+/* Khối Tham khảo & mở rộng trong menu bên */
+.side-ref { margin-top: 8px; }
+.side-ref > summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; }
+.side-ref > summary::-webkit-details-marker { display: none; }
+.side-ref > summary::after { content: "▸"; font-size: .8rem; }
+.side-ref[open] > summary::after { content: "▾"; }
+.welcome a.btn:not(.ghost), .note a.btn:not(.ghost) { color: #fff; }

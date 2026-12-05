@@ -32,16 +32,6 @@ GD_EN.guided = {
       { q: "If monsters in a horror game are too easy to dodge, what is likely to happen?", o: ["Players get more scared", "Players run past everything and the emotion turns into boredom", "Nothing changes", "The game gets harder"], e: "Changing one small rule can change both behaviour and emotion. That's why dynamics must be verified by playtesting." }
     ]
   },
-  l04: {
-    ctx: "Example: an RPG with a branching skill tree. Every skill point makes the character visibly stronger; there are combat, stealth and team-support branches.",
-    qs: [
-      { q: "Many branches, each a different play style: which need does it feed?", o: ["Competence", "Autonomy", "Relatedness", "None"], e: "Real choice between play styles = a sense of autonomy." },
-      { q: "Every skill point makes the character visibly stronger: which need does it feed?", o: ["Competence", "Autonomy", "Relatedness", "Discovery"], e: "Seeing yourself improve = the need for competence." },
-      { q: "A skill that heals teammates feeds which need?", o: ["Competence", "Autonomy", "Relatedness", "Challenge"], e: "Helping others builds connection between players." },
-      { q: "A player who wants to unlock the whole skill tree is which player type (Bartle)?", o: ["Achiever", "Explorer", "Socializer", "Killer"], e: "Achievers like achievements, levels and complete collections. Remember it's only a hint; one person has several motivations." },
-      { q: "Players quit because it's “too easy, boring”. Following flow, how should you fix it?", o: ["Make it even easier", "Raise the challenge gradually with the player's skill", "Add more story", "Add more colours"], e: "Boredom means skill far exceeds challenge. Challenge must rise with skill, in waves." }
-    ]
-  },
   l05: {
     ctx: "Example: the paper prototype “Treasure Raid”. 20 cards (treasure 1–5 and traps). Flip 1 card per turn; a second trap of the same kind loses all the treasure you're holding; you can retreat at any time to keep your points.",
     qs: [

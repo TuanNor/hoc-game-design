@@ -91,36 +91,6 @@ GD.lessons = [
     ]
   },
   {
-    id: "l04", tier: 1, time: "30 phút",
-    title: "Người chơi: động lực và trạng thái flow",
-    summary: "Vì sao người ta chơi game: Bartle, thuyết tự quyết (SDT) và flow.",
-    goals: ["Biết 4 kiểu người chơi Bartle và giới hạn của nó", "Hiểu 3 nhu cầu tâm lý của SDT", "Giải thích flow bằng độ khó và kỹ năng"],
-    body: `
-<h3>Bốn kiểu người chơi (Bartle)</h3>
-<ul>
-<li><b>Achiever</b>: thích thành tích, cấp độ, sưu tầm.</li>
-<li><b>Explorer</b>: thích khám phá thế giới và bí mật của hệ thống.</li>
-<li><b>Socializer</b>: thích tương tác với người khác.</li>
-<li><b>Killer</b>: thích cạnh tranh, áp đảo người khác.</li>
-</ul>
-<p>Mô hình này ra đời cho game nhập vai trực tuyến dạng chữ, nên dùng như gợi ý chứ không phải chân lý. Một người có thể mang nhiều động lực cùng lúc.</p>
-<h3>Thuyết tự quyết (SDT): ba nhu cầu</h3>
-<ul>
-<li><b>Năng lực (Competence)</b>: cảm thấy mình giỏi lên.</li>
-<li><b>Tự chủ (Autonomy)</b>: cảm thấy mình được chọn.</li>
-<li><b>Kết nối (Relatedness)</b>: cảm thấy gắn với người khác hoặc nhân vật.</li>
-</ul>
-<h3>Flow</h3>
-<p>Flow là trạng thái đắm chìm khi thử thách vừa khớp với kỹ năng. Quá khó → lo âu. Quá dễ → chán. Game tốt tăng độ khó theo kỹ năng của người chơi, thường theo dạng sóng: căng – nghỉ – căng hơn.</p>
-<div class="callout">Hãy hỏi với mỗi tính năng: nó nuôi nhu cầu nào trong ba nhu cầu SDT?</div>`,
-    takeaways: ["Người chơi có nhiều động lực đan xen", "Năng lực – Tự chủ – Kết nối là ba nhu cầu gốc", "Flow = thử thách khớp kỹ năng, tăng dần theo sóng"],
-    exercise: "Lấy một game bạn thích. Liệt kê 3 tính năng, ghi mỗi tính năng phục vụ nhu cầu SDT nào và kiểu người chơi nào.",
-    quiz: [
-      { q: "Người chơi bỏ game vì “quá dễ, chán” là đang ở ngoài flow theo hướng nào?", o: ["Thử thách quá cao", "Thử thách quá thấp", "Thiếu kết nối", "Thiếu câu chuyện"], a: 1, e: "Kỹ năng vượt xa thử thách dẫn tới chán." },
-      { q: "Cho người chơi chọn nhiều cách giải một màn nuôi nhu cầu nào?", o: ["Năng lực", "Tự chủ", "Kết nối", "Không nhu cầu nào"], a: 1, e: "Có lựa chọn thật = cảm giác tự chủ." }
-    ]
-  },
-  {
     id: "l05", tier: 1, time: "35 phút",
     title: "Prototype giấy và buổi playtest đầu tiên",
     summary: "Thử ý tưởng trong 1 giờ bằng giấy, bút, xúc xắc trước khi viết một dòng code.",

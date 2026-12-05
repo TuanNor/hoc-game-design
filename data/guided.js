@@ -33,16 +33,6 @@ GD.guided = {
       { q: "Nếu quái trong game kinh dị quá dễ né, chuyện gì dễ xảy ra?", o: ["Người chơi sợ hơn", "Người chơi chạy qua hết, cảm xúc thành nhàm chán", "Không thay đổi gì", "Game khó hơn"], a: 1, e: "Đổi một luật nhỏ có thể đổi cả hành vi lẫn cảm xúc. Vì vậy dynamics phải kiểm chứng bằng chơi thử." }
     ]
   },
-  l04: {
-    ctx: "Ví dụ: một game nhập vai có cây kỹ năng nhiều nhánh. Mỗi điểm kỹ năng làm nhân vật mạnh lên thấy rõ; có nhánh chiến đấu, nhánh lén lút, nhánh hỗ trợ đồng đội.",
-    qs: [
-      { q: "Nhiều nhánh, mỗi nhánh một lối chơi khác: nuôi nhu cầu nào?", o: ["Năng lực", "Tự chủ", "Kết nối", "Không nhu cầu nào"], a: 1, e: "Có lựa chọn thật sự giữa các lối chơi = cảm giác được tự quyết." },
-      { q: "Mỗi điểm kỹ năng làm nhân vật mạnh lên thấy rõ: nuôi nhu cầu nào?", o: ["Năng lực", "Tự chủ", "Kết nối", "Khám phá"], a: 0, e: "Thấy mình giỏi lên = nhu cầu năng lực." },
-      { q: "Kỹ năng hồi máu cho đồng đội nuôi nhu cầu nào?", o: ["Năng lực", "Tự chủ", "Kết nối", "Thử thách"], a: 2, e: "Giúp người khác tạo gắn kết giữa người chơi." },
-      { q: "Người chơi muốn mở khoá toàn bộ cây kỹ năng là kiểu người chơi nào (theo Bartle)?", o: ["Achiever", "Explorer", "Socializer", "Killer"], a: 0, e: "Achiever thích thành tích, cấp độ, sưu tầm trọn bộ. Nhớ rằng đây chỉ là gợi ý; một người có nhiều động lực." },
-      { q: "Người chơi bỏ game vì “quá dễ, chán”. Theo flow, nên sửa thế nào?", o: ["Giảm độ khó thêm", "Tăng thử thách dần theo kỹ năng người chơi", "Thêm cốt truyện", "Thêm màu sắc"], a: 1, e: "Chán nghĩa là kỹ năng vượt xa thử thách. Thử thách phải tăng theo kỹ năng, dạng sóng." }
-    ]
-  },
   l05: {
     ctx: "Ví dụ: prototype giấy “Đột kích kho báu”. 20 lá bài (kho báu 1–5 và bẫy). Mỗi lượt lật 1 lá; gặp bẫy thứ hai cùng loại thì mất hết kho báu đang cầm; có thể rút lui bất cứ lúc nào để giữ điểm.",
     qs: [

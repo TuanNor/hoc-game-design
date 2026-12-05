@@ -6,7 +6,6 @@ GD.references = {
   l01: { play: ["Bất kỳ game bạn thích: chơi lại với sổ ghi chú"], read: ["The Art of Game Design – Jesse Schell (chương đầu về vai trò designer)", "Game Design Workshop – Tracy Fullerton"] },
   l02: { play: ["Stardew Valley (vòng nông trại)", "Hades (vòng một lượt + meta)", "Tetris (vòng giây thuần tuý)"], read: ["Rules of Play – Katie Salen & Eric Zimmerman", "Tìm: “core loop game design”"] },
   l03: { play: ["Journey (cảm xúc Gắn kết, Khám phá)", "Papers, Please (cơ chế tạo cảm xúc đạo đức)"], read: ["Bài báo “MDA: A Formal Approach to Game Design and Game Research” – Hunicke, LeBlanc, Zubek (2004)"] },
-  l04: { play: ["Celeste (độ khó và tuỳ chọn hỗ trợ)", "Animal Crossing: New Horizons (Kết nối, Tự chủ)"], read: ["Bài báo “Hearts, Clubs, Diamonds, Spades: Players Who Suit MUDs” – Richard Bartle (1996)", "Flow – Mihaly Csikszentmihalyi", "A Theory of Fun for Game Design – Raph Koster"] },
   l05: { play: ["Một board game đơn giản như Love Letter hoặc Codenames"], read: ["Game Design Workshop – Tracy Fullerton (các chương về prototype và playtest)"] },
   l06: { play: ["Chọn một game bạn đã phá đảo và chơi lại 30 phút đầu"], read: ["Kênh YouTube Game Maker's Toolkit – Mark Brown (tìm: “GMTK” + tên game)"] },
   l07: { play: ["Mario Kart (vật phẩm cho người đứng cuối)", "League of Legends hoặc Dota 2 (tiền thưởng hạ mạng)"], read: ["Game Mechanics: Advanced Game Design – Ernest Adams & Joris Dormans", "Công cụ Machinations (tìm: “Machinations game design”)"] },

@@ -5,7 +5,6 @@ GD_EN.references = {
   l01: { play: ["Any game you like: replay it with a notebook"], read: ["The Art of Game Design – Jesse Schell (the opening chapters on the designer's role)", "Game Design Workshop – Tracy Fullerton"] },
   l02: { play: ["Stardew Valley (the farming loop)", "Hades (run loop + meta)", "Tetris (a pure seconds loop)"], read: ["Rules of Play – Katie Salen & Eric Zimmerman", "Search: “core loop game design”"] },
   l03: { play: ["Journey (Fellowship and Discovery aesthetics)", "Papers, Please (mechanics creating moral emotion)"], read: ["Paper “MDA: A Formal Approach to Game Design and Game Research” – Hunicke, LeBlanc, Zubek (2004)"] },
-  l04: { play: ["Celeste (difficulty and assist options)", "Animal Crossing: New Horizons (Relatedness, Autonomy)"], read: ["Paper “Hearts, Clubs, Diamonds, Spades: Players Who Suit MUDs” – Richard Bartle (1996)", "Flow – Mihaly Csikszentmihalyi", "A Theory of Fun for Game Design – Raph Koster"] },
   l05: { play: ["A simple board game such as Love Letter or Codenames"], read: ["Game Design Workshop – Tracy Fullerton (the chapters on prototyping and playtesting)"] },
   l06: { play: ["Pick a game you've finished and replay the first 30 minutes"], read: ["The Game Maker's Toolkit YouTube channel – Mark Brown (search: “GMTK” + the game's name)"] },
   l07: { play: ["Mario Kart (items for whoever is in last place)", "League of Legends or Dota 2 (kill bounties)"], read: ["Game Mechanics: Advanced Game Design – Ernest Adams & Joris Dormans", "The Machinations tool (search: “Machinations game design”)"] },

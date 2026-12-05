@@ -65,5 +65,12 @@ GD.glossaryBi = {
   "Exploit": ["lợi dụng lỗ hổng", "A way of abusing a loophole in the rules to win easily."],
   "Data-driven": ["thiết kế theo dữ liệu", "Design that separates rules from data, so content is added through tables."],
   "GPD": ["tài liệu chào ý tưởng", "Game Pitch Document: a short document to get an idea approved."],
-  "Design test": ["bài thử thiết kế", "A design assignment studios give candidates during hiring."]
+  "Design test": ["bài thử thiết kế", "A design assignment studios give candidates during hiring."],
+  "SDT": ["thuyết tự quyết", "Self-Determination Theory: the three core needs of Competence, Autonomy and Relatedness."],
+  "Cognitive load": ["tải nhận thức", "How much processing working memory has to carry at once."],
+  "Overjustification": ["phần thưởng làm hỏng niềm vui", "External rewards reducing the intrinsic enjoyment of an activity."],
+  "Loss aversion": ["né mất mát", "Losing something feels heavier than gaining something of equal value."],
+  "Peak-end rule": ["quy tắc đỉnh – kết", "Experiences are remembered by their most intense moment and their ending."],
+  "Variable ratio": ["lịch thưởng tỉ lệ biến đổi", "A reward schedule paying out after an unpredictable number of actions."],
+  "Inattentional blindness": ["mù do không chú ý", "Failing to see something right in front of you while focused on something else."]
 };

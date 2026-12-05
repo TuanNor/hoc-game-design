@@ -62,7 +62,6 @@ GD_EN.sourceCatalog = {
 
 GD_EN.sourceInfo = {
   l03: { note: "The list of 8 aesthetics matches the original paper. The paper itself says the list isn't complete, and MDA has been criticised for focusing heavily on mechanics." },
-  l04: { note: "Bartle's model was built for text-based online role-playing games (MUDs), so use it as a hint, as the lesson says." },
   l10: { note: "The cost curve table and its weights are illustrative numbers; the sums have been recalculated." },
   l14: { note: "Recalculated: 1 − 0.99^69 ≈ 50%; 1 − 0.9^10 ≈ 65%; a 0.5% rate averages 200 tries; with pity at try 100 the average is ≈ 79 tries; after 600 tries ≈ 5% of people still don't have it." },
   l15: { note: "The three components of game feel follow Swink's definition: real-time control, simulated space, polish. The frame values are illustrative suggestions." },

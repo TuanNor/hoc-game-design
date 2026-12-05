@@ -80,7 +80,6 @@ GD.sourceInfo = {
   l01: { tags: ["nganh"], src: [S.schell, S.fullerton] },
   l02: { tags: ["goc", "nganh"], src: [S.rules, S.adams, S.schell] },
   l03: { tags: ["goc"], src: [S.mda], note: "Danh sách 8 loại cảm xúc khớp với bài báo gốc. Bài báo cũng tự nói danh sách này chưa đầy đủ, và MDA bị phê bình vì tập trung nhiều vào cơ chế." },
-  l04: { tags: ["goc"], src: [S.bartle, S.sdtGames, S.flow, S.koster], note: "Mô hình Bartle được xây cho game nhập vai trực tuyến dạng chữ (MUD), nên dùng như gợi ý, đúng như bài đã ghi." },
   l05: { tags: ["nganh"], src: [S.fullerton, S.schell] },
   l06: { tags: ["nganh"], src: [S.gmtk, S.schell] },
   l07: { tags: ["goc"], src: [S.adams, S.machinations] },

@@ -89,36 +89,6 @@ GD_EN.lessons = {
       { q: "Which layer can a designer change directly?", o: ["Aesthetics", "Dynamics", "Mechanics", "All three"], e: "Only rules and data are in the designer's hands; the other two are results." }
     ]
   },
-  l04: {
-    time: "30 min",
-    title: "Players: motivation and flow",
-    summary: "Why people play games: Bartle, self-determination theory (SDT) and flow.",
-    goals: ["Know Bartle's 4 player types and their limits", "Understand the 3 psychological needs of SDT", "Explain flow in terms of difficulty and skill"],
-    body: `
-<h3>Four player types (Bartle)</h3>
-<ul>
-<li><b>Achiever</b>: likes achievements, levels, collecting.</li>
-<li><b>Explorer</b>: likes discovering the world and the secrets of the system.</li>
-<li><b>Socializer</b>: likes interacting with other people.</li>
-<li><b>Killer</b>: likes competing and dominating others.</li>
-</ul>
-<p>This model was built for text-based online role-playing games (MUDs), so treat it as a hint, not a law. One person can have several motivations at once.</p>
-<h3>Self-determination theory (SDT): three needs</h3>
-<ul>
-<li><b>Competence</b>: feeling that you are getting better.</li>
-<li><b>Autonomy</b>: feeling that you get to choose.</li>
-<li><b>Relatedness</b>: feeling connected to other people or characters.</li>
-</ul>
-<h3>Flow</h3>
-<p>Flow is the state of deep immersion when the challenge matches the player's skill. Too hard → anxiety. Too easy → boredom. Good games raise difficulty along with skill, usually in waves: tense – rest – tenser.</p>
-<div class="callout">Ask of every feature: which of the three SDT needs does it feed?</div>`,
-    takeaways: ["Players have several overlapping motivations", "Competence – Autonomy – Relatedness are the three core needs", "Flow = challenge matching skill, rising in waves"],
-    exercise: "Take a game you like. List 3 features and note which SDT need and which player type each feature serves.",
-    quiz: [
-      { q: "A player quits because the game is “too easy, boring”. They have left flow in which direction?", o: ["Challenge too high", "Challenge too low", "Lack of relatedness", "Lack of story"], e: "When skill far exceeds challenge, boredom follows." },
-      { q: "Letting players choose between many ways to solve a level feeds which need?", o: ["Competence", "Autonomy", "Relatedness", "None"], e: "Real choice = a sense of autonomy." }
-    ]
-  },
   l05: {
     time: "35 min",
     title: "Paper prototypes and your first playtest",
