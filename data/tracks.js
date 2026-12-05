@@ -388,5 +388,12 @@ GD.glossary.push(
   ["Exploit", "Cách lợi dụng lỗ hổng luật để thắng dễ dàng."],
   ["Data-driven", "Thiết kế tách luật khỏi dữ liệu, thêm nội dung bằng bảng."],
   ["GPD", "Game Pitch Document: tài liệu ngắn để thuyết phục duyệt ý tưởng."],
-  ["Design test", "Bài thử thiết kế studio giao cho ứng viên khi tuyển dụng."]
+  ["Design test", "Bài thử thiết kế studio giao cho ứng viên khi tuyển dụng."],
+  ["SDT", "Self-Determination Theory: ba nhu cầu gốc Năng lực, Tự chủ, Gắn kết."],
+  ["Cognitive load", "Tải nhận thức: lượng xử lý trí nhớ làm việc phải gánh cùng lúc."],
+  ["Overjustification", "Phần thưởng bên ngoài làm giảm niềm vui tự thân của một việc."],
+  ["Loss aversion", "Né mất mát: mất một thứ cảm thấy nặng hơn được thứ cùng giá trị."],
+  ["Peak-end rule", "Quy tắc đỉnh – kết: trải nghiệm được nhớ theo khoảnh khắc mạnh nhất và đoạn kết."],
+  ["Variable ratio", "Lịch thưởng tỉ lệ biến đổi: thưởng sau số lần không đoán trước."],
+  ["Inattentional blindness", "Mù do không chú ý: không thấy thứ nằm ngay trước mắt khi đang tập trung việc khác."]
 );

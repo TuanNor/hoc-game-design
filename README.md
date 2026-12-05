@@ -16,6 +16,7 @@ Chuyển dữ liệu giữa các bản: trang **Sao lưu tiến độ** → tả
 ## Cấu trúc
 
 - `index.html`, `styles.css`, `app.js`, `labs.js`: giao diện và logic
+- `data/psychology*.js`: chương Tâm lý người chơi (6 bài, giai đoạn 1), thay bài động lực cũ
 - `data/`: nội dung bài học, chuyên ngành, xưởng, thể loại, kỹ năng nghề, đi làm, sơ đồ, tham khảo, công cụ
 - `templates/`: mẫu tài liệu tải về (`templates/en/`: bản tiếng Anh)
 - `i18n.js`, `data/en/`, `data/glossary-en.js`: chuyển ngôn ngữ VI/EN (nút trên thanh trên cùng). Nội dung tiếng Anh nằm trong `data/en/` và được trộn đè lên dữ liệu tiếng Việt; chữ giao diện dịch bằng từ điển `data/en/ui*.en.js`. Chạy `node tools/check-en.js` để tìm chữ tiếng Việt còn sót trong chế độ tiếng Anh. Tiến độ dùng chung cho cả hai ngôn ngữ.

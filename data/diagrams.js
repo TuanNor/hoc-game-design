@@ -26,7 +26,7 @@ window.GD = window.GD || {};
     arr(40, 150, 300, 150, "blue") + txt(170, 170, "Designer nhìn từ trái sang", "muted") +
     arr(560, 32, 300, 32, "accent") + txt(430, 24, "Người chơi cảm nhận từ phải sang", "muted"), "Sơ đồ MDA") };
 
-  D.l04 = { cap: "Flow: thử thách tăng theo kỹ năng, dạng sóng, nằm trong vùng giữa lo âu và chán.", svg: svg(280,
+  D.ps5 = { cap: "Flow: thử thách tăng theo kỹ năng, dạng sóng, nằm trong vùng giữa lo âu và chán.", svg: svg(280,
     axes(70, 20, 560, 240, "Kỹ năng người chơi", "Thử thách") +
     `<polygon class="dg-band" points="70,240 70,190 560,20 560,90"/>` + txt(430, 82, "Vùng flow", "strong") +
     txt(170, 70, "Lo âu\n(quá khó)", "muted") + txt(460, 210, "Chán\n(quá dễ)", "muted") +

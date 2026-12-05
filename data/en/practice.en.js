@@ -35,17 +35,6 @@ GD_EN.practice = {
     fields: [["Target emotion", ""], ["Option 1: mechanics → predicted behaviour", ""], ["Option 2: mechanics → predicted behaviour", ""], ["Option 3: mechanics → predicted behaviour", ""], ["Risk: how could players work around it?", ""]],
     check: ["Mechanics are written as concrete rules, not adjectives", "Each option has a clear predicted behaviour", "Identifies at least one risk that would derail the emotion"]
   },
-  l04: {
-    ex: { title: "Which needs does a skill tree feed?", html: `
-<ul><li><b>Competence:</b> every skill point makes the character visibly stronger.</li>
-<li><b>Autonomy:</b> many branches, each a different play style.</li>
-<li><b>Relatedness:</b> weak, unless branches support teammates.</li>
-<li><b>Player types:</b> Achievers (unlock the whole tree), Explorers (try odd combinations).</li></ul>
-<p>Proposal: add team-support skills to feed the need for Relatedness.</p>` },
-    steps: ["Pick a game you like", "List 3 main features", "Note which SDT need each feature feeds and which player type it suits", "Find a neglected need and propose a feature"],
-    fields: [["Game", ""], ["Feature 1 → SDT need / player type", ""], ["Feature 2 → SDT need / player type", ""], ["Feature 3 → SDT need / player type", ""], ["Neglected need and proposal", ""]],
-    check: ["Explains why the feature feeds that need", "Doesn't assign one feature to every need", "The proposal is concrete, not just “add more content”"]
-  },
   l05: {
     ex: { title: "Paper prototype “Treasure Raid”", html: `
 <p><b>Question:</b> is choosing between “grab more treasure” and “retreat safely” tense?</p>
