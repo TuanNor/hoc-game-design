@@ -705,3 +705,6 @@ abbr.term:hover::after, abbr.term:focus::after {
 .side-ref > summary::after { content: "▸"; font-size: .8rem; }
 .side-ref[open] > summary::after { content: "▾"; }
 .welcome a.btn:not(.ghost), .note a.btn:not(.ghost) { color: #fff; }
+
+/* Phần đào sâu cuối bài lý thuyết */
+.article .deep { margin-top: 28px; padding-top: 18px; border-top: 2px dashed var(--border); }

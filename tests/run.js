@@ -178,6 +178,18 @@ test("Mọi bài không có dẫn dắt đều có gợi ý và câu trả lời
   assert(!bad.length, bad.join(", "));
 });
 
+console.log("\nĐào sâu lộ trình chính");
+test("Mọi bài lộ trình chính (ngoài chương tâm lý) có phần đào sâu và câu hỏi về nó", () => {
+  const bad = G.lessons.filter((l) => !l.psych && (!l.body.includes('class="deep"') || l.quiz.length < 3));
+  assert(!bad.length, bad.map((l) => l.id).join(", "));
+});
+test("Bản tiếng Anh cũng có phần đào sâu", () => {
+  const en = { console, GD_FORCE_LANG: "en" }; en.window = en; vm.createContext(en);
+  scripts.forEach((s) => vm.runInContext(fs.readFileSync(path.join(ROOT, s), "utf8"), en, { filename: s }));
+  const bad = en.GD.lessons.filter((l) => !l.psych && (!l.body.includes('class="deep"') || l.quiz.length < 3));
+  assert(!bad.length, bad.map((l) => l.id).join(", "));
+});
+
 console.log("\nTiếng Anh");
 test("Chế độ tiếng Anh không còn chữ tiếng Việt trong dữ liệu", () => {
   const out = require("child_process").execFileSync(process.execPath, [path.join(ROOT, "tools", "check-en.js")], { encoding: "utf8" });
