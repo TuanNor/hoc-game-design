@@ -8,7 +8,7 @@ const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
   .forEach((s) => vm.runInContext(fs.readFileSync(path.join(ROOT, s), "utf8"), ctx, { filename: s }));
 const G = ctx.GD, VI = /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹàáèéìíòóùúýĐ]/i;
 // Tên riêng nước ngoài có dấu, không phải tiếng Việt
-const NAMES = /Drèze|Görlich|Über das Gedächtnis|Lukáš Poláček/g;
+const NAMES = /Drèze|Görlich|Über das Gedächtnis|Lukáš Poláček|Eyjólfur Guðmundsson/g;
 const SKIP = new Set(["glossaryVi", "glossaryBi"]);
 const only = process.argv[2];
 const hits = {};

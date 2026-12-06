@@ -189,6 +189,14 @@ test("Bản tiếng Anh cũng có phần đào sâu", () => {
   const bad = en.GD.lessons.filter((l) => !l.psych && (!l.body.includes('class="deep"') || l.quiz.length < 3));
   assert(!bad.length, bad.map((l) => l.id).join(", "));
 });
+test("Phần “Làm như người trong nghề” có ở cả hai ngôn ngữ", () => {
+  const en = { console, GD_FORCE_LANG: "en" }; en.window = en; vm.createContext(en);
+  scripts.forEach((s) => vm.runInContext(fs.readFileSync(path.join(ROOT, s), "utf8"), en, { filename: s }));
+  const vi = G.lessons.filter((l) => l.body.includes('class="craft"')).map((l) => l.id);
+  assert(vi.length > 0, "Chưa có bài nào có phần tay nghề");
+  const bad = vi.filter((id) => !en.GD.lessons.find((l) => l.id === id).body.includes('class="craft"'));
+  assert(!bad.length, "Thiếu bản tiếng Anh: " + bad.join(", "));
+});
 
 console.log("\nTiếng Anh");
 test("Chế độ tiếng Anh không còn chữ tiếng Việt trong dữ liệu", () => {
