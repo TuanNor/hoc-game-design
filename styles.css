@@ -708,3 +708,8 @@ abbr.term:hover::after, abbr.term:focus::after {
 
 /* Phần đào sâu cuối bài lý thuyết */
 .article .deep { margin-top: 28px; padding-top: 18px; border-top: 2px dashed var(--border); }
+
+/* Khối "Làm như người trong nghề" */
+.article .craft { margin-top: 30px; padding: 18px 20px 6px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.article .craft .craft-tag { display: inline-block; font-size: .75rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+.article .craft h3:first-of-type { margin-top: 4px; }
