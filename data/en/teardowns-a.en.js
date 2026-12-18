@@ -1,0 +1,598 @@
+// English content: game teardowns part A (t1 Dark Souls, t2 Portal, t3 Alien: Isolation),
+// with practice, field help and further reading.
+window.GD_EN = window.GD_EN || {};
+GD_EN.teardowns = GD_EN.teardowns || {};
+
+Object.assign(GD_EN.teardowns, {
+  // ───────────────────────── t1 · Dark Souls ─────────────────────────
+  t1: {
+    time: "60 min",
+    title: "Teardown: Dark Souls (2011) – a world that folds back and difficulty with meaning",
+    summary: "Everyone says Dark Souls is hard, but the difficulty is only the surface. This lesson takes apart 6 decisions that make the game: a world connected by shortcuts, bonfires as rest points, combat that demands commitment, environmental storytelling, messages between players, and difficulty as a theme.",
+    goals: [
+      "Explain 6 core decisions of Dark Souls with the pattern: decision → why it works → the cost",
+      "Link each decision to a player-psychology principle taught elsewhere in the app",
+      "Use the teardown note template to analyse another game, keeping what the developers said separate from what you inferred",
+      "Apply shortcuts and rest points to an area of your own game, with the run-back time calculated"
+    ],
+    body: `
+<h3>What this game is</h3>
+<p><b>Dark Souls</b> (FromSoftware, 2011, directed by Hidetaka Miyazaki) is a third-person action RPG: the player is a cursed immortal (Undead) travelling through a ruined kingdom called Lordran.</p>
+<p>Combat is slow and heavy, and every move costs stamina; when you die you drop all your souls (both currency and experience) where you fell, and you get exactly one chance to go back and pick them up.</p>
+
+<h3>How to read a teardown</h3>
+<p>A teardown is not a review or a feature list. Each item below is a <b>decision</b>: a choice the developers could perfectly well have made differently. For each decision, the lesson answers 3 questions:</p>
+<ol>
+<li><b>What is the decision?</b> Written so that someone who hasn't played can picture it.</li>
+<li><b>Why does it work?</b> Linked to a specific psychological or design principle, not just “because it's good”.</li>
+<li><b>What does it cost?</b> Every decision leaves some players behind, costs production effort, or carries risk. If you can't find the cost, you haven't understood the decision.</li>
+</ol>
+<p>The genre lesson “Action RPG and soulslike” already introduced this family's shared loop. Here we go deeper into <b>why</b> each choice in the original game works, and what it had to pay.</p>
+
+<h3>Decision 1: one continuous world that folds back on itself through shortcuts</h3>
+<ul>
+<li><b>Decision:</b> in the first half of the game, areas are stacked on top of each other in one continuous map, with no level-select screen and no on-screen map. Many doors and lifts only open from one side: players take a long loop, then unlock a way back to somewhere familiar. The famous example is the lift in the Undead Parish that drops straight down to Firelink Shrine, the place players left hours earlier.</li>
+<li><b>Why it works:</b> the moment of “oh, this connects back to there” is a reward that needs no item. With no map, players build one in their heads; what you work out yourself is remembered longer than what you are handed (lesson <i>Memory and learning</i>). A shortcut is also a <b>punishment reducer</b>: once opened, the route from the rest point to the hard part gets shorter, so the next death costs less time (lessons <i>Level design basics</i>, <i>Spatial language</i>).</li>
+<li><b>The cost:</b> enormously labour-intensive. Every area has to line up in height, sightlines and light paths; cutting or moving one area mid-production drags the whole chain with it. Many players feel the second half of the game (after warping between bonfires unlocks) has fewer connections and is looser than the first: a sign this approach is hard to sustain across a long game. Players with a poor sense of direction get lost and quit.</li>
+</ul>
+
+<h3>Decision 2: the bonfire is the only safe place, and safety has a price</h3>
+<ul>
+<li><b>Decision:</b> the bonfire is the only place that fully restores health, refills the Estus Flask (a healing flask with limited uses), and sets your respawn point. But resting at a bonfire <b>brings every ordinary enemy back to life</b>. Bonfires are sparse; fast travel between them only unlocks around the middle of the game.</li>
+<li><b>Why it works:</b> leaving a bonfire starts a “trip” with steadily draining resources, which creates a clear <b>tension and release</b> rhythm; finding a new bonfire is one of the strongest feelings of relief in the game (lesson <i>Emotion, tension and flow</i>). And every time you stand by the fire there is a real decision: rest (safe, but enemies return) or push on (carrying lots of souls you could lose). People fear losses more than they value equal gains (prospect theory, Kahneman &amp; Tversky 1979), so the more souls you carry the more careful you become: tension generated by your own pockets, with no music cue needed.</li>
+<li><b>The cost:</b> put a bonfire far from a boss and players must run the same stretch dozens of times; that is dead time that teaches nothing, and the most common reason people quit. Each distance between two bonfires has to be tuned individually; there is no general formula.</li>
+</ul>
+
+<h3>Decision 3: combat that demands commitment</h3>
+<ul>
+<li><b>Decision:</b> attacking, rolling, blocking and sprinting all cost stamina; the stamina bar refills quickly when you hold off. Once you press attack, the animation has to play nearly to the end before you can do anything else; you can't cancel it into a roll as in many action games. Enemies usually have warning motions (telegraphs) long enough to read.</li>
+<li><b>Why it works:</b> every button press is a commitment, so when you die you can usually point to your own mistake: “I got greedy for one more hit”. When the cause of failure is yours and fixable, people keep learning instead of giving up (lesson <i>Biases and perceived fairness</i>). A fight becomes a conversation: read the attack, dodge, punish, manage stamina. See also <i>Anatomy of an attack: frame data</i> and <i>Writing the Stamina mechanic</i>.</li>
+<li><b>The cost:</b> it feels heavy and slow, which doesn't suit players who love speed; newcomers find it “hard to control” for the first hour. Because the rules are so strict, a small flaw such as a camera stuck against a wall or a hitbox (the area where an attack connects) wider than the visual breaks the sense of fairness instantly: the tighter the rules, the more visible the flaws.</li>
+</ul>
+
+<h3>Decision 4: storytelling through the environment and item descriptions</h3>
+<ul>
+<li><b>Decision:</b> there are almost no explanatory cutscenes. The story lives in item descriptions, in the architecture, in where corpses and enemies are placed, and in a few cryptic lines from side characters. Many side characters have their own fates, which unfold whether or not the player pays attention.</li>
+<li><b>Why it works:</b> knowing a little and realising you are missing the rest is when curiosity peaks (the information gap, Loewenstein 1994). Players piece the fragments together themselves, so their interpretation feels like “theirs”; the community has been debating and building theories for years after release (lesson <i>Narrative design</i>, and the “iceberg” idea in <i>Openings and worldbuilding</i>).</li>
+<li><b>The cost:</b> most players don't grasp the story without looking it up; players who like a clear plot are left unsatisfied. Side quests are easy to miss or break with no notification at all. This style only works when the creators really have a full story behind it; vagueness because the thinking isn't finished is something players spot immediately.</li>
+</ul>
+
+<h3>Decision 5: playing together without meeting</h3>
+<ul>
+<li><b>Decision:</b> players can leave <b>messages</b> on the ground, assembled from preset phrases; see <b>bloodstains</b> where others just died and touch them to watch their last few seconds; and occasionally glimpse <b>faint phantoms</b> of other players passing by. You can also summon helpers, or have your world invaded by someone else.</li>
+<li><b>Why it works:</b> players feel they are not alone in the struggle; a bloodstain is a warning without words. Messages are hints written by the community itself, so the game doesn't need to cram in tutorials. Fixed phrases block abuse and spam, and cross language barriers because every reader sees the phrases in their own language. Deceptive messages (“treasure ahead” right at a cliff edge) became a shared joke across the whole community. Miyazaki has said in interviews that the idea came from being helped by strangers on a snowy road and parting before he could thank them. See the lesson <i>Multiplayer design, meta and community</i>.</li>
+<li><b>The cost:</b> it needs servers and long-term operation; deliberately wrong messages can frustrate newcomers. Being invaded annoys a group of players, so there must be ways to reduce it (playing offline, only being invadable in certain states).</li>
+</ul>
+
+<h3>Decision 6: difficulty is a theme, not a slider</h3>
+<ul>
+<li><b>Decision:</b> there are no difficulty levels to choose. The world is dying; the character is an immortal who can gradually lose their mind (“go hollow”); dying and reviving at a bonfire follows the world's own rules rather than being a “game over” screen outside the story.</li>
+<li><b>Why it works:</b> gameplay and story say the same thing: perseverance in a world that doesn't bend for you (lesson <i>MDA</i>: mechanics leading to the intended emotion). Overcoming something very hard gives the feeling of triumph after struggle that Lazzaro (2004) calls <i>fiero</i>. Everyone goes through the same difficulty, so the community shares one story to tell.</li>
+<li><b>The cost:</b> it turns away a large share of potential players; the debate about accessibility has lasted for years. The game softens the cost with <b>unnamed pressure valves</b>: summoning helpers, grinding extra levels, picking easy-to-use weapons and spells, going to other areas first. Difficulty is still flexible; it just isn't in the menu.</li>
+</ul>
+
+<h3>Summary table: decision → principle → related lesson</h3>
+<table><tr><th>Decision</th><th>Main principle</th><th>Lesson in the app</th></tr>
+<tr><td>World folding back through shortcuts</td><td>Self-driven discovery, mental map, reduced punishment</td><td>Memory and learning · Level design basics</td></tr>
+<tr><td>Bonfires with a price</td><td>Tension and release; losses loom larger than gains</td><td>Emotion, tension and flow</td></tr>
+<tr><td>Combat that demands commitment</td><td>Failure attributed to self and fixable → learning</td><td>Biases and perceived fairness · Frame data</td></tr>
+<tr><td>Environmental storytelling</td><td>The information gap creates curiosity</td><td>Narrative design · Openings</td></tr>
+<tr><td>Messages, bloodstains, phantoms</td><td>Not alone; hints written by the community</td><td>Multiplayer design, meta and community</td></tr>
+<tr><td>Difficulty as a theme</td><td>Gameplay matches story; triumph after struggle</td><td>MDA · Motivation</td></tr></table>
+
+<div class="deep">
+<h3>The psychology behind it: why die 50 times and still want to keep going</h3>
+<p><b>Failure that carries information.</b> Research on learned helplessness (Seligman &amp; Maier, 1967) shows that when outcomes don't depend on their actions, people (and animals) gradually stop trying. Dark Souls does the opposite: fixed rules, placed enemies, telegraphed attacks. Every death carries a piece of information: “this one has a third grab”, “there's an ambush behind the door”. Hard, yet with a sense of control, so players persist.</p>
+<p><b>Conditional loss.</b> Souls drop to the ground rather than vanishing at once; there is exactly one chance to recover them. Fear of loss (Kahneman &amp; Tversky, 1979) turns the run back to the bloodstain into the tensest part of the whole loop, and recovering them is a huge relief. If they were lost for good the moment you died, there would only be frustration; if nothing were lost, death would mean nothing.</p>
+<p><b>Triumph after struggle.</b> Lazzaro (2004) places <i>fiero</i>, the arms-in-the-air feeling after beating a tough challenge, in the “hard fun” group. It only happens when players believe they themselves got better, so the game must never “let a boss go easy” in an obvious way.</p>
+<p><b>Rare rest is precious.</b> People remember an experience by its emotional peak and its ending (peak and end, Redelmeier &amp; Kahneman 1996). A long, tense area that ends with a bonfire or a shortcut back home is remembered as a victory rather than as a string of deaths.</p>
+<div class="case"><b>Real example: the lift back to Firelink Shrine</b><p>The stretch from Firelink Shrine up through the Undead Burg to the Undead Parish takes first-time players dozens of minutes, with many deaths along the way. Stepping into the lift in the Parish and finding yourself lowered right into Firelink Shrine gives three things at once: a discovery reward (understanding the world's structure), a punishment reducer (the route to the hub is suddenly much shorter), and a satisfying ending for the whole stretch. One level design decision doing the work of three systems.</p></div>
+<h3>Common misreadings</h3>
+<ul>
+<li><b>“Dark Souls is good because it's hard.”</b> Hard but unfair only frustrates. The quality lies in difficulty that is <i>readable</i> and <i>learnable</i>.</li>
+<li><b>“Vague storytelling is deep.”</b> Deliberate vagueness needs a full story behind it. Without one, players just see fragments.</li>
+<li><b>“Removing the map is minimalism.”</b> It only works when every area has its own identity and landmarks visible from afar; otherwise removing the map just pushes work onto players.</li>
+<li><b>“Long run-backs make the game tenser.”</b> Tension must come from decisions, not from dead time.</li>
+<li><b>“Just add stamina and you get a soulslike.”</b> Stamina only matters when enemies have clear telegraphs and openings to punish; without those, stamina just slows the game down.</li>
+</ul>
+</div>
+
+<div class="craft"><div class="craft-tag">Work like a pro</div>
+<h3>How to tear down a game like this yourself</h3>
+<ol>
+<li><b>Play twice, in two roles.</b> On pass 1, play as an ordinary player and write one line about your feelings every 10 minutes (frustrated, tense, relieved, bored). On pass 2, play as a designer: stop at every strong feeling and ask “what on screen or in the rules caused this?”.</li>
+<li><b>Group into 4–6 decisions.</b> A real decision must have an alternative you can write down. “There are bonfires” is not yet a decision; “resting at a bonfire revives enemies, instead of keeping them dead” is.</li>
+<li><b>Fill in 3 boxes for each decision:</b> decision · why it works (name the principle) · the cost.</li>
+<li><b>Find the cost among people who dislike the game.</b> Read negative reviews: they often point straight at the cost of the strongest decisions.</li>
+<li><b>Cross-check developer sources.</b> Interviews, talks, art and design books. Keep two separate columns: “developers said” (with source and year) and “I inferred”. Never mix them.</li>
+<li><b>Write the transferable lesson:</b> the principle + the conditions under which it works. “Shortcuts opened from one side” work when the world is continuous and has rest points; in a game split into separate levels, the form has to change.</li>
+</ol>
+<p><b>Note template for one decision:</b></p>
+<pre>Game / version / hours played:
+Decision (1 sentence, with an alternative):
+  Chose: ...              Could have chosen: ...
+Feeling it creates (when and where I noted it):
+Why it works (principle + related lesson):
+The cost (which players are left behind, production cost, risk):
+What developers said (source, year) | What I inferred:
+Lesson to take away (principle + conditions):</pre>
+<h3>Common mistakes when tearing down</h3>
+<ul>
+<li>Listing features (“it has bonfires, it has messages”) instead of decisions and reasons.</li>
+<li>Only praising, never finding a cost.</li>
+<li>Writing your guesses as if the developers had said them.</li>
+<li>Copying a mechanic wholesale into a game of another genre without checking the conditions it needs.</li>
+</ul>
+</div>
+
+<h3>Lessons for your own game</h3>
+<p>Hypothetical game: <b>“Rusted Bell Tower”</b>, a dark action RPG. The “Foundry” area has a coal brazier (rest point) at the entrance and a boss at the end. First build: from the brazier to the boss door you pass 3 groups of enemies, a 95-second run if you dodge them all. In a test with 5 players, each died to the boss 6 times on average.</p>
+<table><tr><th>Option</th><th>Run-back time each time</th><th>× 6 deaths</th><th>Total dead time</th></tr>
+<tr><td>No shortcut</td><td>95 seconds</td><td>6 × 95</td><td>570 seconds = 9.5 minutes</td></tr>
+<tr><td>A shutter opened from the inside, linking the brazier to the corridor before the boss</td><td>20 seconds</td><td>6 × 20</td><td>120 seconds = 2 minutes</td></tr></table>
+<p>The shortcut cuts 450 seconds (7.5 minutes) of run-back for an average player, without making the boss any easier. The lesson sets a threshold for this game: <b>after the shortcut opens, a run-back takes no more than 30 seconds</b>; 20 seconds passes.</p>
+<ul>
+<li><b>Applying decisions 1–2:</b> the shutter only opens from the boss-corridor side, so players must clear the area once in full before being “rewarded” with the short route.</li>
+<li><b>Applying decision 5 to a single-player game:</b> replace player messages with “chalk marks left by earlier workers”, written by the designer and placed where testers died most often (taken from test data).</li>
+<li><b>Applying decision 6:</b> no difficulty levels, but design 3 pressure valves: a soldier you can ask for help before the boss, an easy ranged weapon, and a side area for gaining extra levels.</li>
+</ul>
+<h3>Checklist</h3>
+<ul>
+<li>Each decision has an alternative, a reason naming a principle, and at least one cost</li>
+<li>“Developers said (with source)” is kept separate from “I inferred”</li>
+<li>At least one measurable number (run-back time, number of deaths, distance between rest points)</li>
+<li>The lesson taken away has conditions for use, and doesn't copy the mechanic wholesale</li>
+</ul>`,
+    takeaways: [
+      "A teardown looks for decisions, reasons and costs, not a list of features",
+      "Shortcuts are both a discovery reward and a punishment reducer",
+      "Hard but fair means readable, learnable and attributable to your own mistakes",
+      "Dark Souls' difficulty is a theme of the story, with many unnamed pressure valves"
+    ],
+    exercise: "Pick an action or adventure game you have played for more than 5 hours. Find 3–4 decisions, write each one as decision → why it works → the cost, separate what the developers said from what you inferred, then write one lesson for your own game with conditions for use.",
+    quiz: [
+      { q: "In the lesson's teardown method, why doesn't “there are bonfires” count as a decision yet?", o: ["Because bonfires are just decoration", "Because no alternative is stated", "Because every game has save points", "Because bonfires aren't about rules"], e: "A real decision must have a writable alternative, e.g. “resting revives enemies” instead of “enemies stay dead”." },
+      { q: "Running back from the rest point to the boss takes 80 seconds; a shortcut cuts it to 25. The player dies 6 times at the boss. How much does the shortcut save?", o: ["330 seconds", "480 seconds", "150 seconds", "55 seconds"], e: "(80 − 25) × 6 = 55 × 6 = 330 seconds, i.e. 5.5 minutes of dead time, with the boss's difficulty unchanged." },
+      { q: "Why does combat that demands commitment make difficulty feel fair?", o: ["Because bosses have noticeably less health", "Because there are several difficulty levels", "Because players see the fault as theirs", "Because the animations look smoother and better"], e: "Once an attack is pressed it must play out, so players can usually point to their own mistake (greed), and fixable mistakes lead to learning rather than quitting." },
+      { q: "What is the real cost of telling the story through item descriptions and environment?", o: ["The game needs many cutscenes", "Side characters have no fates of their own", "The world looks less rich", "Many players don't grasp the story"], e: "Players who don't look things up often can't piece the story together; those who like a clear plot are left unsatisfied." }
+    ]
+  },
+
+  // ───────────────────────── t2 · Portal ─────────────────────────
+  t2: {
+    time: "60 min",
+    title: "Teardown: Portal (2007) – one mechanic, teaching without text, storytelling in silence",
+    summary: "Portal has a single portal gun and lasts a few hours, yet it is one of the most studied puzzle games. This lesson takes apart how it teaches through test chambers, deepens one mechanic, builds GLaDOS's story around a silent protagonist, changes through playtesting, and stays short.",
+    goals: [
+      "Analyse how Portal teaches its mechanic through a sequence of chambers: introduce, practise, combine, twist",
+      "Explain why deepening one mechanic gives more depth than adding many",
+      "Show how the game tells its story through voice and environment without taking away control",
+      "Build a chamber sequence for a puzzle game of your own, with target solve times and a fix threshold"
+    ],
+    body: `
+<h3>What this game is</h3>
+<p><b>Portal</b> (Valve, 2007, released in The Orange Box bundle) is a first-person puzzle game: the player is Chell, moving through about 20 test chambers (numbered 00 to 19) of the Aperture Science facility.</p>
+<p>The only tool is a portal gun: shoot two portals onto walls, walk into one and out of the other, keeping your falling momentum. Throughout, the artificial intelligence GLaDOS talks to the player over loudspeakers.</p>
+
+<h3>A short origin</h3>
+<p>Portal grew out of <i>Narbacher Drop</i>, a project by a group of students at DigiPen. Valve hired the whole group and had them make Portal with a small team. That condition is already a decision: a small team, a small scope, one idea done really well.</p>
+
+<h3>Decision 1: teach through test chambers, one idea per chamber</h3>
+<ul>
+<li><b>Decision:</b> the game is split into a sequence of short chambers. At first the player has no gun: portals are placed for them so they grasp “go in here, come out there”. Then they get a gun that fires one kind of portal, and only around the middle of the game a gun that fires both. Each chamber adds exactly one new idea (cubes, buttons, energy balls, turrets, “flinging” by keeping falling momentum), and later chambers combine ideas already learned.</li>
+<li><b>Why it works:</b> working memory only holds a few things at once (cognitive load, Sweller 1988). One new idea per chamber means players always know “what's new here”. Learning by doing, not by reading: players who come up with a solution themselves remember it longer than those who are shown (the generation effect, Slamecka &amp; Graf 1978). See the lessons <i>Memory and learning</i>, <i>UX in games: onboarding</i>, <i>Difficulty, learning curves and pacing</i>.</li>
+<li><b>The cost:</b> a chain of chambers easily becomes monotonous and the world looks artificial. Portal turns this cost into an advantage: the setting <i>is</i> a laboratory, so a “series of tests” structure makes sense within the story. Another game using this structure without an in-world reason will let players see the skeleton clearly.</li>
+</ul>
+
+<h3>Decision 2: one mechanic, deepened rather than added to</h3>
+<ul>
+<li><b>Decision:</b> players have just one tool. Everything else in the chambers (cubes, buttons, energy balls, turrets, whether a surface accepts portals) exists to <b>interact with portals</b>, not to add separate systems.</li>
+<li><b>Why it works:</b> depth comes from how many ways things affect each other, not from the number of buttons (lesson <i>Connected systems and emergent situations</i>). A single rule understood thoroughly, then used in an unexpected way, gives a much stronger “aha” than learning yet another rule. Players feel themselves clearly getting better: the need to feel competent (lesson <i>Motivation: why people play</i>).</li>
+<li><b>The cost:</b> variety is limited: one mechanic only yields new ideas for so long. The game has to stop before it runs dry (see decision 6). If the core mechanic isn't deep enough, this approach sinks the whole game; that is why the mechanic must be proven with a prototype before you bet on it.</li>
+</ul>
+
+<h3>Decision 3: story through a voice, a silent protagonist</h3>
+<ul>
+<li><b>Decision:</b> Chell never says a word. The story comes from GLaDOS's voice (performed by Ellen McLain, written chiefly by Erik Wolpaw with Chet Faliszek), heard while the player stays in control. At first the voice is cold, like an instruction machine; gradually cracks appear, there are suspicious promises about a reward at the end, and there are hidden corners behind the walls with scrawled writing from someone who was here before, showing the truth is quite different.</li>
+<li><b>Why it works:</b> no cutscene takes away control, so players are never pulled out of the experience (lesson <i>Narrative design: storytelling through gameplay</i>). The contradiction between <b>what you hear</b> (a confident, friendly voice) and <b>what you see</b> (hidden corners, warning scrawls) creates an information gap: players ask themselves “what's wrong here?”. The humour keeps the story worth listening to even for people who only want puzzles.</li>
+<li><b>The cost:</b> it depends very heavily on the quality of writing and voice acting; humour is hard to translate into other languages. Fast solvers can get ahead of the dialogue, so lines must be timed to playing speed, which takes a lot of trial and error.</li>
+</ul>
+
+<h3>Decision 4: attach emotion to a cube, then make the player give it up</h3>
+<ul>
+<li><b>Decision:</b> in a chamber near the end, players are given a cube printed with hearts (the Companion Cube), must carry it through the whole chamber, and GLaDOS talks about it as if it were a friend. At the end of the chamber, players must drop it into an incinerator to move on.</li>
+<li><b>Why it works:</b> what we have kept and cared for we value above its real worth (the endowment effect, Kahneman, Knetsch &amp; Thaler 1990; the IKEA effect). An inanimate cube becomes a character purely through time spent with it and dialogue. At the same time, it is a <b>disguised mechanic lesson</b>: dropping something into the incinerator is exactly the action players need in the final fight. One scene both tells a story and teaches.</li>
+<li><b>The cost:</b> if players don't get attached, the scene falls flat, so it must be short enough and funny enough not to feel like forced emotion. A scene that relies on emotion like this can only be known to work by watching real people play (see decision 5).</li>
+</ul>
+
+<h3>Decision 5: let playtesting decide the design</h3>
+<ul>
+<li><b>Decision:</b> Valve has a tradition of having outsiders play constantly and changing things based on what is observed; Ken Birdwell's 1999 article on how Half-Life was made describes this culture. Portal includes a <b>developer commentary</b> mode inside the game, in which team members describe many changes that came from watching testers get stuck, misunderstand or overlook things.</li>
+<li><b>Why it works:</b> developers know the solution, so they can't see what is confusing (the curse of knowledge). Observing behaviour is more reliable than asking opinions: people often can't correctly explain why they did something (Nisbett &amp; Wilson 1977). See the lessons <i>Methodical playtesting and reading data</i>, <i>Paper prototypes and your first playtest</i>.</li>
+<li><b>The cost:</b> it takes time and people, over many rounds. Polishing too closely to testers can sand away deliberately hard sections. Playtesting tells you <i>where</i> the problem is; the designer still has to decide <i>how</i> to fix it.</li>
+</ul>
+
+<h3>Decision 6: short on purpose, and breaking the pattern at the right moment</h3>
+<ul>
+<li><b>Decision:</b> the game lasts only a few hours. Once players are used to the rhythm “enter chamber, solve, take the lift”, the last chamber breaks the pattern: the player escapes the arranged path and ends up behind the scenes of the facility, where everything is raw and messy. The game ends with a confrontation with GLaDOS and an end-credits song (“Still Alive”, Jonathan Coulton).</li>
+<li><b>Why it works:</b> the game ends while the mechanic is still fresh, so the final impression is good (peak and end, Redelmeier &amp; Kahneman 1996). A pattern repeated long enough creates an expectation; breaking it is a strong surprise because the brain reacts strongly to what contradicts its predictions (prediction error, Schultz et al. 1997; lesson <i>Rewards, expectations and habits</i>).</li>
+<li><b>The cost:</b> “how many hours for my money” is questioned if it is sold alone at a high price. Valve reduced the risk by putting Portal in a multi-game bundle. For an indie team, short makes production sense, but pricing and marketing have to match.</li>
+</ul>
+
+<h3>Summary table: decision → principle → related lesson</h3>
+<table><tr><th>Decision</th><th>Main principle</th><th>Lesson in the app</th></tr>
+<tr><td>One idea per chamber</td><td>Cognitive load; what you work out you remember</td><td>Memory and learning · UX: onboarding</td></tr>
+<tr><td>One mechanic, deepened</td><td>Depth from interaction; feeling competent</td><td>Connected systems · Motivation</td></tr>
+<tr><td>GLaDOS speaks while the player plays</td><td>Never take away control; hearing differs from seeing</td><td>Narrative design</td></tr>
+<tr><td>Companion Cube</td><td>Endowment effect; a story scene that also teaches</td><td>Rewards, expectations · Narrative design</td></tr>
+<tr><td>Playtesting decides</td><td>Curse of knowledge; watch behaviour, don't ask opinions</td><td>Methodical playtesting</td></tr>
+<tr><td>Short, pattern broken at the end</td><td>Peak and end; prediction error</td><td>Emotion, tension · Rewards, expectations</td></tr></table>
+
+<div class="deep">
+<h3>The psychology behind it: why solving a puzzle feels so good</h3>
+<p><b>The “aha” moment.</b> A good puzzle is one players first see the wrong way, then suddenly see the right way. That flash of insight is strongest when players <i>already have all the pieces</i> from earlier chambers and just haven't put them together. So the careful teaching early on doesn't make puzzles easier; it makes the later “aha” fair.</p>
+<p><b>What you work out, you remember.</b> Slamecka &amp; Graf (1978) showed that information learners generate themselves is remembered better than information they read. Portal never says “put a portal on the floor to fling yourself far”; players discover it, and the rule stays with them until the last chamber.</p>
+<p><b>Few new ideas at a time.</b> Cognitive load (Sweller 1988) explains why an introduction chamber must be almost empty: only the new idea and familiar things. Cram two new ideas into one chamber and players don't know which one they are stuck on.</p>
+<p><b>The villain by your side.</b> GLaDOS is present for the whole journey, not just the final fight. Players have time to grow suspicious, then annoyed, then want to “get back at her”, so the final fight carries emotional weight even though its mechanics are very simple.</p>
+<div class="case"><b>Real example: the last chamber and the escape behind the scenes</b><p>After a long run of chambers with the same rhythm, the last chamber seems like one more test; then the moving platform carries the player towards the fire. Players must use the portal gun on their own to escape, and from here on there are no more clean test chambers: only pipes, maintenance passages and traces of someone who once hid here. The pattern carefully built over the whole game is exactly what gives the break its weight.</p></div>
+<h3>Common misreadings</h3>
+<ul>
+<li><b>“Portal is good because the portal gun is original.”</b> The idea is only the starting point; what makes the game is the teaching sequence and the rhythm of new ideas.</li>
+<li><b>“It's short because the budget ran out.”</b> Short is a choice: stop before the mechanic runs out of new ideas.</li>
+<li><b>“A silent protagonist has no emotion.”</b> Players fill the gap with their own feelings; the emotion lives in the relationship with GLaDOS.</li>
+<li><b>“Add humour and you get Portal.”</b> Portal's humour sits on top of a frightening truth; humour with nothing underneath is just jokes.</li>
+</ul>
+</div>
+
+<div class="craft"><div class="craft-tag">Work like a pro</div>
+<h3>How to tear down a puzzle game yourself</h3>
+<ol>
+<li><b>Build a “chamber table”.</b> For each chamber or puzzle: what the new idea is (if any), which old ideas are reused, what kind of chamber it is (introduce, practise, combine, twist), how long you took and where you got stuck.</li>
+<li><b>Count new ideas over time.</b> How many minutes per new idea? Where does the game stop adding ideas and only combine? This line shows the game's learning rhythm.</li>
+<li><b>Find the “aha” moments.</b> Mark the chambers where you had to stop and think and then it clicked. Ask: which earlier chamber gave you all the pieces for this solution?</li>
+<li><b>Listen to the story in parallel.</b> Note when the dialogue or environment changes tone, and where that lines up with puzzle progress.</li>
+<li><b>Cross-check developer sources.</b> For Portal, turn on developer commentary and note where the developers say they changed things after playtesting.</li>
+<li><b>Write the transferable lesson</b> with conditions: “one idea per chamber” works when there is a deep enough core mechanic and players get to try safely before being challenged.</li>
+</ol>
+<p><b>Chamber table template:</b></p>
+<pre>Chamber | New idea       | Old ideas reused | Type       | My time | Stuck where / "aha" where
+01      | placed portals | -                | introduce  | 1 min   | -
+02      | ...            | ...              | ...        | ...     | ...</pre>
+<h3>Common mistakes when tearing down a puzzle game</h3>
+<ul>
+<li>Only noting the solution, not why you thought wrong at first.</li>
+<li>Skipping the easy chambers, when the easy chambers are where the game teaches.</li>
+<li>Not timing anything, so the learning rhythm stays invisible.</li>
+</ul>
+</div>
+
+<h3>Lessons for your own game</h3>
+<p>Hypothetical game: <b>“Twin Mirror”</b>, a side-view puzzle game. Core mechanic: place a mirror on the ground, and the character swaps places with their reflection through it. Every secondary element acts on the mirror: light (no light, no reflection), heavy doors (the reflection stands on a button in your place), guards (if they see the reflection, they chase it).</p>
+<table><tr><th>Chamber</th><th>New idea</th><th>Type</th><th>Target solve time (median)</th></tr>
+<tr><td>1</td><td>Mirror already placed, swap across a gap</td><td>Introduce</td><td>1 min</td></tr>
+<tr><td>2</td><td>Place the mirror yourself</td><td>Introduce</td><td>1 min</td></tr>
+<tr><td>3</td><td>(none)</td><td>Practise</td><td>2 min</td></tr>
+<tr><td>4</td><td>Light: no light, no reflection</td><td>Introduce</td><td>2 min</td></tr>
+<tr><td>5</td><td>(none)</td><td>Combine: mirror + lamp</td><td>3 min</td></tr>
+<tr><td>6</td><td>Heavy door</td><td>Introduce</td><td>2 min</td></tr>
+<tr><td>7</td><td>(none)</td><td>Twist: leave the reflection on the button, take another door yourself</td><td>4 min</td></tr>
+<tr><td>8</td><td>Guards chase the reflection</td><td>Introduce</td><td>3 min</td></tr>
+<tr><td>9</td><td>(none)</td><td>Combine all three</td><td>5 min</td></tr>
+<tr><td>10</td><td>(none)</td><td>Twist: use the reflection as bait for guards</td><td>6 min</td></tr></table>
+<p>Total target time: 1 + 1 + 2 + 2 + 3 + 2 + 4 + 3 + 5 + 6 = <b>29 minutes</b> for the first chapter; 4 new ideas (placing the mirror, light, heavy doors, guards), no chamber with more than 1 new idea.</p>
+<p><b>Reading test data:</b> 6 players attempt chamber 7, with a median time of 11 minutes, 11 ÷ 4 = 2.75 times the target. The lesson sets a threshold: more than 2 times the target means a review. Observation shows 4 of 6 players never thought the reflection could stay behind on the button → chamber 6 didn't teach enough. Fix: in chamber 6, put a button right where the reflection appears, so players “accidentally” see the reflection hold a button once before they need to do it on purpose.</p>
+<h3>Checklist</h3>
+<ul>
+<li>At most 1 new idea per chamber; introduction chambers are almost impossible to fail</li>
+<li>Every new idea is practised at least once before being combined or twisted</li>
+<li>Every “twist” chamber has an earlier chamber that supplied all the pieces</li>
+<li>There are target solve times and a fix threshold (e.g. 2 times the target)</li>
+<li>The story gives a reason for the chamber structure, and there is a moment that breaks the pattern</li>
+</ul>`,
+    takeaways: [
+      "One new idea per chamber; try safely first, combine and twist later",
+      "Depth comes from interactions with one core mechanic, not from the number of mechanics",
+      "Tell the story while players stay in control; let words and images contradict to create suspicion",
+      "Playtesting shows where things break; being short on purpose and breaking the pattern at the right time make the final impression strong"
+    ],
+    exercise: "Pick a puzzle game you have played. Build a table for the first 10 chambers or puzzles (new idea, old ideas, chamber type, time, where you got stuck), find 3 design decisions as decision → why it works → the cost, then write one lesson for your own game with conditions for use.",
+    quiz: [
+      { q: "Why does Portal's chamber sequence add only about one new idea per chamber?", o: ["Because the team lacked time to build more", "So players know which idea they're stuck on", "Because hardware of the time couldn't run big rooms", "Because the story required it at every step"], e: "Working memory is limited; one new idea per chamber helps players focus and know exactly what they are learning." },
+      { q: "A chamber has a target solve time of 5 minutes; 6 testers have a median of 12 minutes. The review threshold is 2 times the target. Which conclusion is right?", o: ["Over the threshold, review it", "Under the threshold, keep it", "Exactly at the threshold, skip it", "Not enough data to compare"], e: "12 ÷ 5 = 2.4 times, over the 2× threshold (10 minutes). The next step is to see where testers get stuck, often because an earlier chamber didn't teach enough." },
+      { q: "Besides creating emotion, what else does dropping the Companion Cube into the incinerator do?", o: ["Unlocks a new weapon", "Lets the player save the game", "Teaches an action used in the finale", "Lowers the next chamber's difficulty"], e: "Dropping things into the incinerator is exactly the action needed in the final fight with GLaDOS: one scene both tells a story and teaches a mechanic." },
+      { q: "What does the “series of test chambers” structure cost, and how does Portal deal with it?", o: ["Memory; the game compresses images", "Story; the game drops its plot", "Getting lost; it adds a detailed map", "Monotony; the setting is a test lab"], e: "A chain of chambers easily looks artificial; Portal makes it believable because the world really is a testing facility, then breaks the pattern at the end." }
+    ]
+  },
+
+  // ───────────────────────── t3 · Alien: Isolation ─────────────────────────
+  t3: {
+    time: "60 min",
+    title: "Teardown: Alien: Isolation (2014) – an unkillable hunter and controlled fear",
+    summary: "One single monster that cannot be killed hunts the player for the whole game. This lesson takes apart the alien's two-layer AI, the controlled tension rhythm, the motion tracker as a tension tool, manual save stations and risk, and sound as both information and danger.",
+    goals: [
+      "Explain the two-layer AI: a “director” layer that knows where the player is and a “creature” layer that has to search",
+      "Analyse why the unkillable hunter, the motion tracker and save stations all create tension, and the cost of each",
+      "Link the decisions to the psychology of fear: uncertainty, fear of loss, tension and release",
+      "Design a tension meter with numbers for the hunter in a horror game of your own"
+    ],
+    body: `
+<h3>What this game is</h3>
+<p><b>Alien: Isolation</b> (Creative Assembly, published by SEGA, 2014) is a first-person survival horror game set 15 years after the film <i>Alien</i> (1979): the player is Amanda Ripley, trapped on the space station Sevastopol.</p>
+<p>For most of the game, the player is hunted by a single alien; it cannot be killed, so survival means hiding, distracting it and moving very quietly.</p>
+
+<h3>About sources</h3>
+<p>The description of how the AI works below relies mainly on Tommy Thompson's analysis (the AI and Games channel), “The Perfect Organism: The AI of Alien: Isolation”, compiled from what the development team has shared. The game's internal numbers have not been fully published; every number in this lesson belongs to the hypothetical game at the end.</p>
+
+<h3>Decision 1: two-layer AI, one layer knows, one has to search</h3>
+<ul>
+<li><b>Decision:</b> the alien's artificial intelligence (AI) is split into two tiers. The upper tier, called the <b>“director”</b>, always knows where the player is and from time to time sends the alien to an area nearby. The lower tier is the <b>creature</b> itself: it doesn't know the exact position and must search using its senses, that is, sight and hearing.</li>
+<li><b>Why it works:</b> with only the lower tier, the alien could wander far away and leave the player comfortable for tens of minutes; if it knew everything, the player would be caught without doing anything wrong, and feel “it's cheating”. Two tiers give both: the threat is <b>always near</b>, yet being found happens because you were <b>seen or heard</b>. It resembles Left 4 Dead's “AI director” idea (Booth, 2009), but instead of adjusting the number of zombies it adjusts the position of one hunter. See the lessons <i>Behaviour AI: state machines and behaviour trees</i>, <i>Staging encounters and intensity pacing</i>.</li>
+<li><b>The cost:</b> players don't see the director tier; they only see the alien “near me again”. If the director pushes it close too often, some players still feel hounded unreasonably. Balancing the two tiers takes many test rounds, and bugs are hard to explain to the team because the cause lies in how the tiers interact rather than in either one.</li>
+</ul>
+
+<h3>Decision 2: a tension rhythm with a release valve</h3>
+<ul>
+<li><b>Decision:</b> according to Thompson's analysis, the game tracks the player's stress level through signs such as how long the alien has been close and whether it can see the player. When this gets too high, the director pulls the alien away for a while (often into the air vents), gives the player time to breathe, then sends it back.</li>
+<li><b>Why it works:</b> nobody can stay scared continuously; prolonged tension makes people numb or makes them quit. With a release, the next tense stretch has weight (lesson <i>Emotion, tension and flow</i>). The sound of the alien crawling in the ceiling as it retreats keeps a little anxiety in the release.</li>
+<li><b>The cost:</b> experienced players can predict the rhythm and exploit the breaks. What counts as “too tense” differs from person to person; one number for everyone will be too light for some and too heavy for others.</li>
+</ul>
+
+<h3>Decision 3: an unkillable hunter that “learns”</h3>
+<ul>
+<li><b>Decision:</b> no weapon can kill the alien. The flamethrower only drives it away for a while and uses scarce fuel. According to Thompson, its behaviour tree (the decision diagram the AI uses to choose what to do) has many branches locked at first and unlocked gradually: for example, later on it learns to check lockers and under desks, places players are used to hiding.</li>
+<li><b>Why it works:</b> removing the “fight” option turns every encounter into a problem of dodging, hiding and luring. Players are never truly safe, yet always have a way to survive, so the helplessness here is <i>controlled</i> helplessness. Gradually unlocked behaviours make old tricks stop working, force players to adapt, and create the illusion that the alien is clever and learning about you.</li>
+<li><b>The cost:</b> inescapable tension over a long game easily turns into fatigue; many reviews felt the game was longer than it needed to be. The game has to insert alien-free sections (androids, hostile humans) to change the pace, but some players find those sections less engaging. “Learning” behaviour is hard to test because it depends on each player's history.</li>
+</ul>
+
+<h3>Decision 4: the motion tracker, information with a price</h3>
+<ul>
+<li><b>Decision:</b> the player has a handheld motion tracker: it shows dots indicating which direction something is moving in and how far away, but not whether it is above or below. Raising the tracker blurs the scene behind it; it also beeps, which a nearby alien can hear.</li>
+<li><b>Why it works:</b> information that is <b>present but incomplete</b> is the raw material of fear: the dot is closing in but there is nothing in front of you, which means it is in the ceiling or under the floor. Players fill in the gap with the worst-case scenario. Every use of the tracker is a trade-off: learn more about the alien but lose your view and maybe give away your position. See the lessons <i>HUD and in-combat feedback</i>, <i>Perception and attention</i>.</li>
+<li><b>The cost:</b> players may watch the tracker screen more than the world the art team worked so hard on; a horror game easily turns into a radar-reading game. The design has to keep the tracker's weaknesses (blurring, noise) so players don't use it constantly.</li>
+</ul>
+
+<h3>Decision 5: manual saving at stations, and saving itself is dangerous</h3>
+<ul>
+<li><b>Decision:</b> most progress is only saved when the player reaches a save station on the wall and uses it. Saving takes a few seconds of standing still, during which the alien can still appear. Stations are fairly far apart.</li>
+<li><b>Why it works:</b> every minute since the last save is “capital” you could lose, and people fear losses more than they value gains (Kahneman &amp; Tversky 1979), so the longer since you saved, the tenser it gets. Seeing a save station is a burst of relief, but the few seconds of waiting pull tension up one last time. Real consequences for death make the fear real; if the game autosaved every few seconds, the alien would just be an annoying obstacle.</li>
+<li><b>The cost:</b> losing 15–20 minutes of progress to one capture is a very common reason to quit. People with little time to play, or who are easily overwhelmed by stress, are shut out. This is a deliberate trade-off between the weight of fear and accessibility.</li>
+</ul>
+
+<h3>Decision 6: sound works both ways</h3>
+<ul>
+<li><b>Decision:</b> sound is both <b>information</b> for the player (the alien crawling in the vents, heavy footsteps, the shriek as it drops down) and <b>danger</b> the player creates (running is noisy, bumping into things, the tracker's beep). Players can also craft noisemakers to lure the alien elsewhere.</li>
+<li><b>Why it works:</b> players must listen intently, so every small noise gets noticed and can be frightening. Making noise yourself is a choice: run to reach the door in time, or walk slowly to stay safe. Luring with sound gives players an active way to change the situation without fighting. See the lesson <i>Perception and attention</i>.</li>
+<li><b>The cost:</b> the experience depends on audio equipment; with poor speakers or for deaf and hard-of-hearing players, much of the information is lost unless there are visual alternatives. Sound has to be mixed extremely carefully so important cues aren't drowned out by music.</li>
+</ul>
+
+<h3>Summary table: decision → principle → related lesson</h3>
+<table><tr><th>Decision</th><th>Main principle</th><th>Lesson in the app</th></tr>
+<tr><td>Two-layer AI</td><td>The threat is always near, yet being found is fair</td><td>Behaviour AI · Staging encounters</td></tr>
+<tr><td>Tension release valve</td><td>Tension and release; nobody can be scared continuously</td><td>Emotion, tension and flow</td></tr>
+<tr><td>Unkillable, behaviours unlocked over time</td><td>Controlled helplessness; preventing repeated tactics</td><td>Enemy sets · Biases and fairness</td></tr>
+<tr><td>Motion tracker</td><td>Missing information → imagining the worst; trading information for safety</td><td>HUD and feedback · Perception and attention</td></tr>
+<tr><td>Manual save stations</td><td>Fear of loss; real consequences make fear real</td><td>Rewards, expectations · Difficulty</td></tr>
+<tr><td>Two-way sound</td><td>Heightened attention; noise as a choice</td><td>Perception and attention</td></tr></table>
+
+<div class="deep">
+<h3>The psychology behind it: fear comes from waiting, not from being startled</h3>
+<p><b>Waiting is scarier than a jump.</b> A jump scare lasts a few seconds. Lasting fear comes from <i>uncertainty</i>: knowing there is a threat, not knowing where it is or when it will come. Every decision above targets uncertainty: the director keeps it close, the tracker gives incomplete information, sounds echoing from vents have no clear direction.</p>
+<p><b>Imagination does the designer's work.</b> When information is missing, people fill it in with the worst case. That is why the less clearly the alien appears, the scarier it is; every time it is on display too long, the fear drops a little.</p>
+<p><b>Relief makes the next scare stronger.</b> According to excitation transfer theory (Zillmann 1971), arousal left over from one emotion easily “flows” into the next. Right after a narrow escape, the body is still tense; a small noise at that moment is scarier than usual. The release valve doesn't erase tension; it reloads it for next time.</p>
+<p><b>Real consequences make real fear.</b> Losses loom larger than gains (Kahneman &amp; Tversky 1979): when one capture can take away 15 minutes of progress, the player's heart really pounds. But if too much is lost too often, fear turns into boredom and quitting (learned helplessness, Seligman &amp; Maier 1967).</p>
+<div class="case"><b>Real example: hiding in a locker</b><p>Players can hide in lockers. When the alien comes close and sniffs, players must lean back and hold their breath; hold it too long and the character starts to suffocate and loses health. A “safe” action still demands active input and has a time limit. And because the alien gradually learns to check lockers, even the most familiar hiding place is no longer certain: no position is safe forever.</p></div>
+<h3>Common misreadings</h3>
+<ul>
+<li><b>“The alien is clever because it knows where you are.”</b> The opposite: the creature doesn't know; only the director tier knows the general area. The fact that it has to search is what lets players hide.</li>
+<li><b>“Horror means lots of jump scares.”</b> Overused jump scares become familiar; lasting fear lies in waiting and uncertainty.</li>
+<li><b>“Unkillable = no tools.”</b> Players have plenty of tools (fire, noisemakers, lockers, vents); they just have no tool to <i>end</i> the threat.</li>
+<li><b>“Have the monster chase constantly and it'll be tense.”</b> Without release, players go numb and then get bored.</li>
+</ul>
+</div>
+
+<div class="craft"><div class="craft-tag">Work like a pro</div>
+<h3>How to tear down a horror game yourself</h3>
+<ol>
+<li><b>Draw a tension curve.</b> Play a 30-minute stretch and every 30 seconds note your fear level from 0 to 5, with what happened (a sound, a shadow, a chase, reaching a save point). Join the points into a graph: look for the peaks, the troughs and how long the releases last.</li>
+<li><b>Run experiments on the AI.</b> Change one thing at a time: stay still in a hiding spot for 2 minutes; run noisily down a corridor; use the same trick 5 times in a row. Note how the enemy reacts. This is the only way to guess the internal rules without the source code.</li>
+<li><b>List the player's tools</b> and the price of each (uses resources, makes noise, loses vision). In a good horror game, every tool has a price.</li>
+<li><b>Measure the consequences of failure:</b> how many minutes does a death cost? How far is the next save point?</li>
+<li><b>Cross-check sources:</b> talks, technical analyses, interviews. Mark clearly what you measured, what the source says, and what you are guessing.</li>
+<li><b>Write the transferable lesson</b> with conditions: “an unkillable hunter” needs maps with plenty of escape routes and hiding spots; in a straight, single-path corridor it just becomes certain death.</li>
+</ol>
+<p><b>AI experiment note template:</b></p>
+<pre>Test | What I did                     | Enemy reaction        | Repeats | Tentative conclusion
+1    | Stayed still in a locker 2 min | ...                   | 3       | ...
+2    | Ran down a long corridor       | ...                   | 3       | ...
+Sources checked (name, year):         What I measured | What the source says | What I guess</pre>
+<h3>Common mistakes when tearing down a horror game</h3>
+<ul>
+<li>Only retelling the scariest moments and not noting the releases, so the rhythm stays invisible.</li>
+<li>Drawing conclusions about the AI from a single try; behaviour has randomness, so repeat.</li>
+<li>Treating an outsider's analysis as the developers' own words.</li>
+</ul>
+</div>
+
+<h3>Lessons for your own game</h3>
+<p>Hypothetical game: <b>“Coal Well”</b>, first-person horror in an abandoned coal mine. The hunter is “the Digger”, unkillable, tunnelling through the walls. Use two-layer AI and a <b>tension meter</b> from 0 to 100 (numbers set by the lesson for illustration):</p>
+<table><tr><th>Situation</th><th>Increase / decrease</th></tr>
+<tr><td>The Digger within 10 m and can see the player</td><td>+4 per second</td></tr>
+<tr><td>Within 10 m, cannot see</td><td>+2 per second</td></tr>
+<tr><td>10–20 m away</td><td>+1 per second</td></tr>
+<tr><td>Further than 20 m</td><td>−2 per second</td></tr>
+<tr><td>Reaches 100</td><td>The director pulls the Digger into the walls for at least 60 seconds, meter back to 0</td></tr></table>
+<p><b>A sample sequence:</b> the player walks for 30 seconds while the Digger is 15 m away → +30. Hides behind a mine cart for 20 seconds while it is within 10 m without seeing → +40, total 70. Peeks out and is seen for 8 seconds → +32, total 102 → threshold reached, the Digger withdraws. Total time from 0 to withdrawal: 30 + 20 + 8 = <b>58 seconds</b>.</p>
+<p><b>Checking with playtests:</b> if many players are caught before the meter reaches 100, the threshold is too high or +4/second is too slow compared with the attack speed; if players say “it left right when I was about to be caught” too obviously, lower the rates and add digging sounds in the walls during the 60-second withdrawal so the release still holds some anxiety.</p>
+<ul>
+<li><b>Applying decision 4:</b> replace the tracker with a lantern whose flame leans towards the draught (where the Digger has just broken through); the information has direction only, no distance, and raising the lantern dazzles you.</li>
+<li><b>Applying decision 5:</b> save at the mine's old telephone stations, dialling takes 4 seconds; aim for 8–12 minutes of play between two stations, not 20, because the game is shorter and targets newer players.</li>
+</ul>
+<h3>Checklist</h3>
+<ul>
+<li>The hunter detects the player only through its senses, with a director tier keeping it close</li>
+<li>There is a release valve with a specific threshold and withdrawal time, and the release still holds a little anxiety</li>
+<li>Every player tool has a price</li>
+<li>The distance between save points is tuned to the game's length and target players</li>
+<li>Important audio information has a visual alternative</li>
+</ul>`,
+    takeaways: [
+      "Two-layer AI: the director keeps the threat close, the creature searches with its senses, so being found is fair",
+      "Lasting fear comes from uncertainty and waiting; the release valve reloads tension for next time",
+      "Every tool has a price: the tracker makes noise, saving means standing still, fire uses fuel",
+      "Real consequences make fear real, but losing too much makes players quit"
+    ],
+    exercise: "Pick a horror game you have played. Draw a tension curve for a 30-minute stretch (one point every 30 seconds), run at least 2 experiments on the enemy, find 3 decisions as decision → why it works → the cost, then write one lesson for your own game with conditions for use.",
+    quiz: [
+      { q: "In Alien: Isolation's two-layer AI, which layer knows exactly where the player is?", o: ["Only the creature layer", "Both layers know", "Only the director layer", "Neither layer knows"], e: "The director knows the position and sends the alien to a nearby area; the creature has to search by sight and hearing, so being found happens because the player gave themselves away." },
+      { q: "A tension meter rises +3/second when the hunter is close and +1/second at mid range. The player spends 25 seconds at mid range, then is close. How much longer until it reaches the threshold of 100?", o: ["25 seconds", "33 seconds", "75 seconds", "19 seconds"], e: "25 × 1 = 25; 75 left; 75 ÷ 3 = 25 more seconds." },
+      { q: "Why does making the player stand still for a few seconds at a save station make the game tenser?", o: ["Because players get a short rest", "Because even safety carries risk", "Because the game needs time to load", "Because save stations play louder music"], e: "Seeing a station is a relief, but the few seconds of saving pull tension up one last time: no moment is completely safe." },
+      { q: "What is the real cost of the motion tracker?", o: ["It makes the alien run faster than usual", "It removes all sound from the game", "It makes the player lose every weapon held", "Players watch radar more than the world"], e: "If the tracker is too strong, horror turns into radar reading; so it needs weaknesses such as blurring the scene and making noise." }
+    ]
+  }
+});
+
+// ───────────── Practice ─────────────
+GD_EN.practice = GD_EN.practice || {};
+GD_EN.practice.t1 = {
+  ex: { title: "Sample note: one decision in Dark Souls", html: `
+<p><b>Game:</b> Dark Souls (2011), original release, about 40 hours played.</p>
+<p><b>Decision:</b> chose “resting at a bonfire revives every ordinary enemy”; could have chosen “enemies you kill stay dead”.</p>
+<p><b>Feeling:</b> standing by the fire with lots of souls in my pocket, torn between resting and pushing on (noted in the Undead Burg, hour 2).</p>
+<p><b>Why it works:</b> every rest is a trade-off between safety and progress; losses looming larger than gains turn a full pocket of souls into a source of tension (lesson Emotion, tension and flow).</p>
+<p><b>The cost:</b> the run back to a boss fills up with enemies and easily becomes dead time; it has to be offset with shortcuts.</p>
+<p><b>Developers said | I inferred:</b> no direct source found yet | inferred from my own play and from negative reviews about run-backs.</p>
+<p><b>Lesson to take away:</b> rest points that revive enemies only work when shortcuts keep the run-back under about 30 seconds.</p>` },
+  steps: [
+    "Pick an action or adventure game you have played for more than 5 hours; write a 2-line description",
+    "Replay 30–60 minutes as a designer, stopping at every strong feeling to ask what caused it",
+    "Write 3–4 decisions, each with an alternative, a reason that names a principle, and a cost",
+    "Find at least one developer source; separate “developers said” from “I inferred”",
+    "Write one lesson for your own game, with conditions for use and one measurable number"
+  ],
+  fields: [
+    ["The game you chose and a 2-line description", "", 2],
+    ["3–4 decisions: decision (and alternative) → why it works → the cost", "", 8],
+    ["What the developers said (source, year) | What you inferred", "", 3],
+    ["Lesson for your own game (principle + conditions + number)", "", 3]
+  ],
+  check: [
+    "Every decision has a writable alternative",
+    "Every reason names a principle, not just “because it's good”",
+    "Every decision has at least one cost",
+    "What the developers said is kept separate from what you inferred",
+    "The lesson taken away has conditions for use"
+  ]
+};
+GD_EN.practice.t2 = {
+  ex: { title: "Sample chamber table: the first 5 chambers of “Twin Mirror”", html: `
+<table><tr><th>Chamber</th><th>New idea</th><th>Old ideas reused</th><th>Type</th><th>Target</th><th>Actual (median)</th></tr>
+<tr><td>1</td><td>Mirror already placed</td><td>-</td><td>Introduce</td><td>1 min</td><td>1 min</td></tr>
+<tr><td>2</td><td>Place the mirror yourself</td><td>Swapping</td><td>Introduce</td><td>1 min</td><td>2 min</td></tr>
+<tr><td>3</td><td>(none)</td><td>Placing the mirror</td><td>Practise</td><td>2 min</td><td>2 min</td></tr>
+<tr><td>4</td><td>Light</td><td>Placing the mirror</td><td>Introduce</td><td>2 min</td><td>3 min</td></tr>
+<tr><td>5</td><td>(none)</td><td>Mirror + light</td><td>Combine</td><td>3 min</td><td>7 min</td></tr></table>
+<p><b>Reading the table:</b> chamber 5 takes 7 ÷ 3 ≈ 2.3 times the target, over the 2× threshold → chamber 4 may not have shown clearly enough that “no light means no reflection”.</p>
+<p><b>Decision drawn out:</b> at most 1 new idea per chamber → because players know which idea they're stuck on → the cost: the first chapter is slow for skilled players.</p>` },
+  steps: [
+    "Pick a puzzle game you have played; write a 2-line description and the core mechanic",
+    "Build a table for the first 8–10 chambers: new idea, old ideas reused, chamber type, time, where you got stuck",
+    "Find 3 decisions as decision → why it works → the cost",
+    "Find one “aha” moment and point to which earlier chamber supplied all the pieces",
+    "Write one lesson for your own game with conditions for use"
+  ],
+  fields: [
+    ["The game you chose, its core mechanic in 1 sentence", "", 2],
+    ["Chamber table (chamber · new idea · old ideas · type · time · stuck where)", "", 7],
+    ["3 decisions: decision → why it works → the cost", "", 6],
+    ["Lesson for your own game (principle + conditions)", "", 3]
+  ],
+  check: [
+    "The chamber table states each chamber's new idea, including chambers with none",
+    "At least one “twist” chamber, with the chamber that taught it beforehand",
+    "Every decision has a cost",
+    "The lesson taken away has conditions for use"
+  ]
+};
+GD_EN.practice.t3 = {
+  ex: { title: "Sample note: a tension curve and an AI experiment", html: `
+<p><b>Stretch played:</b> the first 10 minutes of the medical wing in “Coal Well” (hypothetical game), noted every 30 seconds.</p>
+<table><tr><th>Time</th><th>Fear level (0–5)</th><th>Event</th></tr>
+<tr><td>0:00–2:00</td><td>1</td><td>Exploring, only the sound of dripping water</td></tr>
+<tr><td>2:30</td><td>3</td><td>Digging heard inside the wall</td></tr>
+<tr><td>3:00–4:30</td><td>4</td><td>Hiding behind a mine cart, the Digger passes</td></tr>
+<tr><td>5:00</td><td>5</td><td>Spotted, running</td></tr>
+<tr><td>5:30–7:00</td><td>2</td><td>The Digger withdraws, distant digging still audible</td></tr>
+<tr><td>7:30</td><td>1</td><td>Reach a telephone station, save</td></tr></table>
+<p><b>Experiment:</b> stayed still behind a mine cart for 2 minutes, repeated 3 times → 2 of 3 times the Digger passed without stopping → tentative conclusion: staying still behind cover is safe when it isn't looking straight at you.</p>
+<p><b>Decision drawn out:</b> withdraw the hunter after a tension peak → because release makes the next tension stronger → the cost: experienced players can predict the rhythm.</p>` },
+  steps: [
+    "Pick a horror game you have played; write a 2-line description",
+    "Play a 30-minute stretch, noting your fear level 0–5 every 30 seconds with events",
+    "Run at least 2 experiments on the enemy, repeating each 3 times",
+    "Find 3 decisions as decision → why it works → the cost",
+    "Write one lesson for your own game, with numbers (threshold, time, save distance)"
+  ],
+  fields: [
+    ["The game you chose and a 2-line description", "", 2],
+    ["Tension curve (time · fear level · event) and AI experiments", "", 7],
+    ["3 decisions: decision → why it works → the cost", "", 6],
+    ["Lesson for your own game (with numbers)", "", 3]
+  ],
+  check: [
+    "The tension curve has both peaks and releases",
+    "Each experiment is repeated at least 3 times, with a tentative conclusion",
+    "What you measured, what sources say and what you guess are kept apart",
+    "The lesson taken away has specific numbers"
+  ]
+};
+
+// ───────────── Field help ─────────────
+GD_EN.fieldHelp = GD_EN.fieldHelp || {};
+Object.assign(GD_EN.fieldHelp, {
+  t1: [
+    ["Which game, which genre, what does the player do most of the time?", "Hollow Knight: a 2D exploration platformer. The player travels through a ruined insect kingdom, fights with a nail, and on death leaves behind a shade holding their money."],
+    ["For each decision: what did the game choose, what could it have chosen? Why does it work (name the principle)? Who is left behind, or what does it cost?", "Chose: you must buy each area's map from a character; could have chosen: the map fills itself in.\nWhy: being lost at first makes finding the map a reward; self-driven discovery.\nCost: players with a poor sense of direction get frustrated and quit in the first area."],
+    ["Which developer sources did you find (interviews, talks, books)? What did you infer yourself?", "Source: no direct talk found yet.\nI inferred: buyable maps are meant to keep the feeling of being lost on the first visit to an area."],
+    ["Which principle do you take away? Under what conditions does it work? Which number measures it?", "Let players “unlock” an area's map themselves, but only when each area has clearly visible landmarks. Measure: 4 of 5 testers find the map seller within the first 10 minutes."]
+  ],
+  t2: [
+    ["Which game, and what is its core mechanic, in one sentence?", "Baba Is You: solve puzzles by pushing word blocks to rewrite the level's rules."],
+    ["What new idea does each chamber have? Which old ideas does it reuse? How long did you take, where did you get stuck?", "1 · push words to change rules · - · introduce · 1 min · -\n2 · (none) · pushing words · practise · 2 min · -\n3 · a new “win” rule · pushing words · introduce · 3 min · didn't think of changing what “you” are"],
+    ["For each decision: what did the game choose, why does it work, what does it cost?", "Rules shown as pushable objects → players can see and touch the rules and work out solutions themselves → cost: many levels are very hard, and mainstream players drop out partway."],
+    ["Which principle do you take away, and when does it apply?", "Show rules as objects in the level; it works when there are few rules and each one can be read on screen at a glance."]
+  ],
+  t3: [
+    ["Which game, and how does the player survive?", "Amnesia: The Dark Descent: first-person horror; no weapons, you survive by hiding and avoiding looking straight at monsters."],
+    ["Note your fear level every 30 seconds with events; what did you try on the enemy, how many times, what happened?", "0:00 · 1 · walking a corridor\n1:30 · 4 · footsteps heard\n3:00 · 2 · monster leaves\nExperiment: hide in a wardrobe when the monster enters, repeated 3 times → note how many times it leaves (e.g. 2/3) and a tentative conclusion."],
+    ["For each decision: what did the game choose, why does it work, what does it cost?", "No weapons → every encounter becomes hiding and running, high uncertainty → cost: players learn monsters leave after a while, and fear fades in the second half."],
+    ["What do you take away, with which specific numbers?", "The hunter withdraws once tension hits the threshold, resting at least 60 seconds; save points 8–12 minutes apart for a game aimed at newer players."]
+  ]
+});
+
+// ───────────── Further reading ─────────────
+GD_EN.references = GD_EN.references || {};
+GD_EN.references.t1 = {
+  play: ["Dark Souls (from Firelink Shrine up to the Undead Parish and the lift back; the soul-drop rule)", "Demon's Souls (the predecessor: messages, bloodstains, a different kind of rest point)", "Hollow Knight (a connected 2D world, maps you have to buy)", "Sekiro: Shadows Die Twice (combat commitment through deflecting)"],
+  read: ["Dark Souls: Design Works – FromSoftware (design art book)", "Why We Play Games: Four Keys to More Emotion Without Story – Nicole Lazzaro, 2004 (fiero, hard fun)", "Prospect Theory – Kahneman &amp; Tversky, 1979 (losses loom larger than gains)"]
+};
+GD_EN.references.t2 = {
+  play: ["Portal (turn on developer commentary on your second playthrough)", "Portal 2 (compare: new secondary mechanics, a longer story)", "The Talos Principle (first-person puzzles, story told through text)", "Baba Is You (one core idea, explored very deeply)"],
+  read: ["The Cabal: Valve's Design Process for Creating Half-Life – Ken Birdwell, 1999 (Valve's playtesting culture)", "Cognitive load during problem solving – John Sweller, 1988 (cognitive load)", "The generation effect – Slamecka &amp; Graf, 1978 (what you work out, you remember)"]
+};
+GD_EN.references.t3 = {
+  play: ["Alien: Isolation (watch for when the alien retreats into the vents and comes back)", "Amnesia: The Dark Descent (no weapons, hide and run)", "Left 4 Dead (an AI director adjusting the tension rhythm)", "Resident Evil 2 remake, 2019 (the stalking hunter Mr. X)"],
+  read: ["The Perfect Organism: The AI of Alien: Isolation – Tommy Thompson, AI and Games (analysis of the two-layer AI)", "The AI Systems of Left 4 Dead – Michael Booth, Valve, 2009 (the AI director)", "Excitation transfer – Dolf Zillmann, 1971 (relief makes the next scare stronger)"]
+};
+
+// ───────────── Sources ─────────────
+GD_EN.sourceCatalog = GD_EN.sourceCatalog || {};
+Object.assign(GD_EN.sourceCatalog, {
+  dsDesignWorks: { t: "Dark Souls: Design Works (design art book)" },
+  portalCommentary: { t: "Portal – developer commentary mode (built into the game)" }
+});
+GD_EN.sourceInfo = GD_EN.sourceInfo || {};
+Object.assign(GD_EN.sourceInfo, {
+  t1: { note: "The numbers in the “Rusted Bell Tower” example are set by the lesson for illustration. The story of where the message idea came from is retold from Miyazaki's interviews, not quoted word for word." },
+  t2: { note: "The numbers in the “Twin Mirror” example are set by the lesson for illustration." },
+  t3: { note: "How the AI works is described from a third-party analysis (AI and Games), not official technical documentation. The numbers in the “Coal Well” example are set by the lesson for illustration." }
+});
