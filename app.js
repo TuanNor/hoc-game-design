@@ -6,10 +6,13 @@
   // ═════════ Nhóm bài học song song (không thuộc 5 giai đoạn) ═════════
   const LANE_DEFS = [
     { id: "workshop", name: "Xưởng viết cơ chế", icon: "✎", after: 2, list: G.workshop || [], desc: "Thực hành viết đặc tả cơ chế, từ một câu cơ chế tới đặc tả hoàn chỉnh. Có công cụ soát lỗi bài viết." },
-    { id: "genre", name: "Thiết kế theo thể loại", icon: "◆", after: 2, list: G.genres || [], desc: "Vòng lặp, luật nền, cách tạo chiều sâu và lỗi hay gặp của roguelike, nhập vai, chiến thuật, mobile casual, board game, VR." },
+    { id: "genre", name: "Thiết kế theo thể loại", icon: "◆", after: 2, list: G.genres || [], desc: "Vòng lặp, luật nền, cách tạo chiều sâu và lỗi hay gặp của roguelike, nhập vai, chiến thuật, mobile casual, board game, VR, Action RPG và soulslike, giải đố, kinh dị." },
     { id: "soft", name: "Kỹ năng nghề", icon: "★", after: 1, list: G.softSkills || [], desc: "Git, giao tiếp, thuyết trình, viết GPD và GDD, dùng AI trong công việc." },
-    { id: "career", name: "Chuẩn bị đi làm", icon: "➚", after: 4, list: G.career || [], desc: "Portfolio, CV, phỏng vấn, tìm việc và cách làm bài thử thiết kế." }
+    { id: "career", name: "Chuẩn bị đi làm", icon: "➚", after: 4, list: G.career || [], desc: "Portfolio, CV, phỏng vấn, tìm việc và cách làm bài thử thiết kế." },
+    { id: "teardown", name: "Mổ xẻ game", icon: "◎", after: 2, list: G.teardowns || [], desc: "Mỗi bài một game nổi tiếng: quyết định thiết kế nào làm nên cái hay, vì sao, và bài học áp dụng cho game của bạn." },
+    { id: "capstone", name: "Dự án tổng kết", icon: "⚑", after: 4, list: G.capstones || [], desc: "Làm ra game thật: một trận đánh Action RPG, một chuỗi màn giải đố, một đoạn kinh dị ngắn. Có các mốc, bảng chấm và yêu cầu playtest." }
   ];
+  for (let i = LANE_DEFS.length - 1; i >= 0; i--) if (!LANE_DEFS[i].list.length) LANE_DEFS.splice(i, 1);
   LANE_DEFS.forEach((d) => d.list.forEach((l) => (l.lane = d.id)));
   const laneDef = (id) => LANE_DEFS.find((d) => d.id === id);
   const laneIds = (d) => d.list.map((l) => l.id);
@@ -306,15 +309,17 @@
     { n: 2, name: "Kỹ năng thiết kế", tag: "Ai cũng học", desc: "Prototype, phân tích, cơ chế, độ khó, viết tài liệu, cân bằng, màn chơi và UX. Kết thúc bằng bài thi giai đoạn." },
     { n: 3, name: "Chọn hướng đi", tag: "Rẽ nhánh", desc: "Làm trắc nghiệm 2 phút hoặc chọn trực tiếp một chuyên ngành." },
     { n: 4, name: "Chuyên môn ngành", tag: "Theo ngành", desc: "Phần A kiến thức nâng cao trọng tâm, phần B bài chuyên sâu riêng của ngành, rồi bài thi ngành." },
-    { n: 5, name: "Thực chiến & portfolio", tag: "Dự án", desc: "Chọn ngách hẹp và làm các sản phẩm cho hồ sơ xin việc. Xong phần này là tốt nghiệp ngành." }
+    { n: 5, name: "Thực chiến & portfolio", tag: "Dự án", desc: "Chọn ngách hẹp và làm các sản phẩm cho hồ sơ xin việc. Xong phần này là tốt nghiệp ngành." },
+    { n: 6, name: "Lên senior", tag: "Ai cũng học", desc: "Những gì phân biệt senior với junior: sản xuất và các mốc phát triển, ước lượng, làm việc với art, âm thanh và lập trình, thị trường, định giá, bản địa hoá và tư duy ra quyết định. Kết thúc bằng bài thi giai đoạn." }
   ];
+  if (!lessons.some((l) => l.tier === 5)) STAGES.pop();
   const byTier = (fn) => lessons.filter((l) => fn(l.tier)).map((l) => l.id);
   const advIds = (t) => t.lessons.filter((id) => L(id).tier >= 3);
   const deepIds = (t) => trackLessons.filter((x) => x.track === t.id).map((x) => x.id);
   const trackIds = (t) => [...advIds(t), ...deepIds(t)];
   const focusIds = () => (myTrack() ? trackIds(myTrack()) : []);
-  const optionalIds = () => (myTrack() ? byTier((t) => t >= 3).filter((id) => !focusIds().includes(id)) : []);
-  const stageLessons = (n) => n === 1 ? byTier((t) => t === 1) : n === 2 ? byTier((t) => t === 2) : n === 4 ? (myTrack() ? focusIds() : byTier((t) => t >= 3)) : [];
+  const optionalIds = () => (myTrack() ? byTier((t) => t >= 3 && t <= 4).filter((id) => !focusIds().includes(id)) : []);
+  const stageLessons = (n) => n === 1 ? byTier((t) => t === 1) : n === 2 ? byTier((t) => t === 2) : n === 4 ? (myTrack() ? focusIds() : byTier((t) => t >= 3 && t <= 4)) : n === 6 ? byTier((t) => t === 5) : [];
 
   // ═════════ Bài thi ═════════
   const EXAM_PASS = 0.7, EXAM_MAX = 12;
@@ -323,12 +328,14 @@
   function examPool(key) {
     if (key === "stage-1") return stageLessons(1);
     if (key === "stage-2") return stageLessons(2);
+    if (key === "stage-6") return stageLessons(6);
     const t = T(key.replace("track-", ""));
     return t ? trackIds(t) : [];
   }
   function examTitle(key) {
     if (key === "stage-1") return "Bài thi Giai đoạn 1 · Người chơi và trò chơi";
     if (key === "stage-2") return "Bài thi Giai đoạn 2 · Kỹ năng thiết kế";
+    if (key === "stage-6") return "Bài thi Giai đoạn 6 · Lên senior";
     const t = T(key.replace("track-", ""));
     return t ? `Bài thi tốt nghiệp · ${t.name}` : "Bài thi";
   }
@@ -355,7 +362,7 @@
     const ex = key ? examPassed(key) : false;
     return { done: d + (ex ? 1 : 0), total: ids.length + (key ? 1 : 0), complete: d === ids.length && ex && (n !== 4 || !!state.track), lessonsDone: d === ids.length, examKey: key };
   }
-  const currentStage = () => (STAGES.find((s) => !stageInfo(s.n).complete) || { n: 6 }).n;
+  const currentStage = () => (STAGES.find((s) => !stageInfo(s.n).complete) || { n: 7 }).n;
   const stageStatus = (n) => (stageInfo(n).complete ? "done" : n === currentStage() ? "current" : "todo");
 
   function nextStep() {
@@ -370,28 +377,31 @@
     if (id) return { type: "lesson", id };
     if (!examPassed(examKeyTrack(myTrack()))) return { type: "exam", key: examKeyTrack(myTrack()) };
     if (!stageInfo(5).complete) return { type: "projects" };
+    const s6 = first(stageLessons(6));
+    if (s6) return { type: "lesson", id: s6 };
+    if (stageLessons(6).length && !examPassed("stage-6")) return { type: "exam", key: "stage-6" };
     return { type: "graduated" };
   }
   const stepHref = (s) => ({ lesson: `#/bai/${s.id}`, exam: `#/thi/${s.key}`, choose: "#/chon-huong", projects: "#/lo-trinh#stage-5", graduated: "#/chon-huong" }[s.type]);
   const stepTitle = (s) => ({ lesson: s.id && L(s.id).title, exam: s.key && examTitle(s.key), choose: "Chọn hướng đi cho bạn", projects: "Làm dự án portfolio", graduated: `Đã tốt nghiệp ${myTrack() ? myTrack().name : ""}: chọn ngành tiếp theo` }[s.type]);
-  const stepStage = (s) => s.type === "lesson" ? lessonPos(s.id).stage : s.type === "exam" ? (s.key === "stage-1" ? 1 : s.key === "stage-2" ? 2 : 4) : s.type === "choose" ? 3 : 5;
+  const stepStage = (s) => s.type === "lesson" ? lessonPos(s.id).stage : s.type === "exam" ? (s.key === "stage-1" ? 1 : s.key === "stage-2" ? 2 : s.key === "stage-6" ? 6 : 4) : s.type === "choose" ? 3 : 5;
 
   function lessonPos(id) {
     const l = L(id);
     if (l.lane) { const d = laneDef(l.lane), ids = laneIds(d); return { stage: 0, kind: "lane", lane: d, ids, i: ids.indexOf(id) }; }
     if (l.track && l.track !== state.track) { const ids = trackIds(T(l.track)); return { stage: 4, kind: "other", track: T(l.track), ids, i: ids.indexOf(id) }; }
-    for (const n of [1, 2, 4]) {
+    for (const n of [1, 2, 4, 6]) {
       const ids = stageLessons(n);
       if (ids.includes(id)) return { stage: n, kind: "main", ids, i: ids.indexOf(id) };
     }
     const ids = optionalIds();
     return { stage: 4, kind: "optional", ids, i: ids.indexOf(id) };
   }
-  const sequence = () => [...stageLessons(1), ...stageLessons(2), ...stageLessons(4), ...optionalIds()];
+  const sequence = () => [...stageLessons(1), ...stageLessons(2), ...stageLessons(4), ...optionalIds(), ...stageLessons(6)];
   const seqFor = (id) => { const p = lessonPos(id); return p.kind === "lane" || p.kind === "other" ? p.ids : sequence(); };
   const laneDue = (d) => d.list.filter((l) => !isDone(l.id) && currentStage() > (l.after != null ? l.after : d.after));
   const anyDue = () => { for (const d of LANE_DEFS) { const x = laneDue(d); if (x.length) return { d, l: x[0] }; } return null; };
-  const required = () => [...stageLessons(1), ...stageLessons(2), ...focusIds()];
+  const required = () => [...stageLessons(1), ...stageLessons(2), ...focusIds(), ...stageLessons(6)];
   const pct = () => { const r = required(); return Math.round((r.filter(isDone).length / r.length) * 100); };
   const reviewDue = () => state.done.filter((id) => L(id) && state.review[id] && state.review[id].due <= Date.now());
 
@@ -490,7 +500,7 @@
         if (s.n === 3) inner = `<a href="#/chon-huong" class="${nav === "choose" ? "active" : ""}">${t ? "Đổi hướng" : "Làm trắc nghiệm chọn hướng"}</a>`;
         else if (s.n === 5) inner = `<a href="#/lo-trinh#stage-5">${t ? "Ngách & dự án portfolio" : "Cần chọn hướng trước"}</a>`;
         else if (s.n === 4 && t) inner = `<span class="side-sub">A · Nâng cao trọng tâm</span>${sideLinks(advIds(t), activeLesson)}<span class="side-sub">B · Chuyên sâu ngành</span>${sideLinks(deepIds(t), activeLesson)}${exLink(examKeyTrack(t))}`;
-        else inner = sideLinks(stageLessons(s.n), activeLesson) + (s.n <= 2 ? exLink("stage-" + s.n) : "");
+        else inner = sideLinks(stageLessons(s.n), activeLesson) + (s.n <= 2 || s.n === 6 ? exLink("stage-" + s.n) : "");
         return `<details class="side-stage st-${st}" ${open ? "open" : ""}>
           <summary><span class="dot">${statusIcon[st] || s.n}</span><span class="side-stage-name">${s.name}</span><small>${s.n === 3 ? (t ? "✓" : "") : `${info.done}/${info.total}`}</small></summary>
           <div class="side-stage-list">${inner}</div></details>`;
@@ -562,7 +572,7 @@
             </a>`;
           }).join("")}
         </div>
-        <p class="muted small" style="margin-top:12px">${cur <= 2 ? "Bạn có thể chọn hướng bất cứ lúc nào, không cần đợi học xong giai đoạn 2." : cur === 6 ? "Bạn đã hoàn thành toàn bộ lộ trình của ngành này. Hãy thử một ngành khác hoặc luyện bài thử thiết kế." : "Giai đoạn 4 và 5 thay đổi theo hướng bạn chọn."}</p>
+        <p class="muted small" style="margin-top:12px">${cur <= 2 ? "Bạn có thể chọn hướng bất cứ lúc nào, không cần đợi học xong giai đoạn 2." : cur === 7 ? "Bạn đã hoàn thành toàn bộ lộ trình của ngành này. Hãy thử một ngành khác hoặc luyện bài thử thiết kế." : "Giai đoạn 4 và 5 thay đổi theo hướng bạn chọn."}</p>
       </section>
 
       <section class="section">
@@ -599,7 +609,7 @@
       <div class="stages">${STAGES.map((s) => {
         const info = stageInfo(s.n), st = stageStatus(s.n);
         let body = "";
-        if (s.n <= 2) body = `<div class="rows">${rows(stageLessons(s.n))}${examRow("stage-" + s.n)}</div>`;
+        if (s.n <= 2 || s.n === 6) body = `<div class="rows">${rows(stageLessons(s.n))}${examRow("stage-" + s.n)}</div>`;
         if (s.n === 3) body = t
           ? `<div class="chosen"><span class="code-chip">${t.code}</span><div><b>${esc(t.name)}</b><small>${esc(t.tagline)}</small></div><a class="btn ghost sm" href="#/chon-huong">Đổi hướng</a></div>`
           : `<div class="btn-row"><a class="btn" href="#/chon-huong">Làm trắc nghiệm chọn hướng</a><a class="btn ghost" href="#/chuyen-nganh">Xem các chuyên ngành</a></div>`;
@@ -619,7 +629,7 @@
             ${body}
           </div></section>`;
       }).join("")}</div>
-      <details class="lanes-wrap optional-work" ${location.hash.includes("lane-") ? "open" : ""}><summary>Mở rộng (tuỳ chọn): xưởng viết cơ chế, thể loại, kỹ năng nghề, đi làm</summary>
+      <details class="lanes-wrap optional-work" ${location.hash.includes("lane-") ? "open" : ""}><summary>Mở rộng (tuỳ chọn): xưởng viết cơ chế, thể loại, mổ xẻ game, dự án tổng kết, kỹ năng nghề, đi làm</summary>
         <p class="muted small">Không bắt buộc để học tiếp. Học khi bạn cần một kỹ năng cụ thể, hoặc sau khi xong lộ trình chính.</p>${LANE_DEFS.map((d) => laneSection(d, true)).join("")}</details>
     </div>`;
   }
@@ -725,7 +735,7 @@
           <b>${esc(asideTitle)}</b>
           ${pos.kind === "optional" ? "" : `${progressBar(pos.ids.filter(isDone).length, pos.ids.length, "thin")}<small class="muted">${pos.ids.filter(isDone).length}/${pos.ids.length} bài</small>`}
           <div class="aside-list">${pos.ids.map((x, i) => `<a href="#/bai/${x}" class="${x === id ? "active" : ""} ${isDone(x) ? "done" : ""}"><span>${isDone(x) ? "✓" : i + 1}</span>${esc(L(x).title)}</a>`).join("")}
-          ${pos.kind === "main" && pos.stage <= 2 ? `<a href="#/thi/stage-${pos.stage}" class="${examPassed("stage-" + pos.stage) ? "done" : ""}"><span>${examPassed("stage-" + pos.stage) ? "✓" : "✎"}</span>Bài thi giai đoạn</a>` : ""}</div>
+          ${pos.kind === "main" && (pos.stage <= 2 || pos.stage === 6) ? `<a href="#/thi/stage-${pos.stage}" class="${examPassed("stage-" + pos.stage) ? "done" : ""}"><span>${examPassed("stage-" + pos.stage) ? "✓" : "✎"}</span>Bài thi giai đoạn</a>` : ""}</div>
         </div>
       </aside>
     </div>`;
@@ -1493,10 +1503,13 @@
   const LEVELS = [
     { id: "co-ban", name: "Cơ bản", desc: "Game là gì và tâm lý người chơi", color: "var(--t1)", test: coreTest((t) => t === 1) },
     { id: "trung-cap", name: "Trung cấp", desc: "Prototype, phân tích, cơ chế, tài liệu, cân bằng, màn chơi, UX", color: "var(--t2)", test: coreTest((t) => t === 2) },
-    { id: "nang-cao", name: "Nâng cao", desc: "Hệ thống, kinh tế, game feel, live ops, dẫn dắt", color: "var(--t3)", test: coreTest((t) => t >= 3) },
+    { id: "nang-cao", name: "Nâng cao", desc: "Hệ thống, kinh tế, game feel, live ops, dẫn dắt", color: "var(--t3)", test: coreTest((t) => t >= 3 && t <= 4) },
+    { id: "senior", name: "Lên senior", desc: "Sản xuất, làm việc với các bộ phận, thị trường, định giá, bản địa hoá", color: "var(--t5)", test: coreTest((t) => t === 5) },
     { id: "chuyen-nganh", name: "Chuyên ngành", desc: "Bài chuyên sâu riêng của 12 ngành", color: "var(--t4)", test: (l) => !!l.track },
     { id: "thuc-hanh", name: "Thực hành viết cơ chế", desc: "Xưởng 8 bài: nhảy, đỡ đòn, thể lực, chế tạo…", color: "var(--accent)", test: (l) => l.lane === "workshop" },
-    { id: "the-loai", name: "Theo thể loại", desc: "Roguelike, nhập vai, chiến thuật, mobile, board game, VR", color: "var(--t3)", test: (l) => l.lane === "genre" },
+    { id: "the-loai", name: "Theo thể loại", desc: "Roguelike, nhập vai, chiến thuật, mobile, board game, VR, Action RPG, giải đố, kinh dị", color: "var(--t3)", test: (l) => l.lane === "genre" },
+    { id: "mo-xe", name: "Mổ xẻ game", desc: "Phân tích sâu từng game nổi tiếng", color: "var(--t4)", test: (l) => l.lane === "teardown" },
+    { id: "du-an", name: "Dự án tổng kết", desc: "Làm ra game thật: ARPG, giải đố, kinh dị", color: "var(--accent)", test: (l) => l.lane === "capstone" },
     { id: "ky-nang", name: "Kỹ năng nghề", desc: "Git, giao tiếp, thuyết trình, GPD, GDD, AI", color: "var(--t2)", test: (l) => l.lane === "soft" },
     { id: "di-lam", name: "Chuẩn bị đi làm", desc: "Portfolio, CV, phỏng vấn, bài thử thiết kế", color: "var(--t1)", test: (l) => l.lane === "career" }
   ];

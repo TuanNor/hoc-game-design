@@ -8,7 +8,7 @@ window.GD_EN = window.GD_EN || {};
 GD.fixLog = [];
 GD.fixQ = function (kind, id, qi, vi, en) {
   const G = GD, E = GD_EN;
-  const lanes = [G.workshop, G.genres, G.softSkills, G.career].filter(Boolean).flat();
+  const lanes = [G.workshop, G.genres, G.softSkills, G.career, G.teardowns, G.capstones].filter(Boolean).flat();
   let q;
   if (kind === "guided") q = G.guided && G.guided[id] && G.guided[id].qs[qi];
   else {
@@ -31,7 +31,7 @@ GD.fixQ = function (kind, id, qi, vi, en) {
 // Sửa riêng một phương án (k là vị trí phương án, tính từ 0). Không được sửa đáp án đúng bằng hàm này.
 GD.fixOpt = function (kind, id, qi, k, vi, en) {
   const G = GD, E = GD_EN;
-  const lanes = [G.workshop, G.genres, G.softSkills, G.career].filter(Boolean).flat();
+  const lanes = [G.workshop, G.genres, G.softSkills, G.career, G.teardowns, G.capstones].filter(Boolean).flat();
   const q = kind === "guided" ? G.guided && G.guided[id] && G.guided[id].qs[qi]
     : ((G.lessons || []).find((x) => x.id === id) || (G.trackLessons || []).find((x) => x.id === id) || lanes.find((x) => x.id === id) || {}).quiz?.[qi];
   if (!q || k === q.a || k >= q.o.length) { G.fixLog.push("bỏ qua phương án " + kind + ":" + id + "#" + qi + "/" + k); return; }

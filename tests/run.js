@@ -22,7 +22,7 @@ const test = (name, fn) => {
 };
 const assert = (cond, msg) => { if (!cond) throw new Error(msg); };
 
-const lanes = [G.workshop, G.genres, G.softSkills, G.career];
+const lanes = [G.workshop, G.genres, G.softSkills, G.career, G.teardowns || [], G.capstones || []];
 const ALL = [...G.lessons, ...G.trackLessons, ...lanes.flat()];
 const ids = new Set(ALL.map((l) => l.id));
 
@@ -154,7 +154,7 @@ test("Mỗi app có đủ thông tin và link https", () => {
   assert(!bad.length, bad.map((t) => t.id).join(", "));
 });
 test("App chỉ gắn với bài, nhóm, ngành có thật", () => {
-  const laneIds = ["workshop", "genre", "soft", "career"], tids = new Set(G.tracks.map((t) => t.id));
+  const laneIds = ["workshop", "genre", "soft", "career", "teardown", "capstone"], tids = new Set(G.tracks.map((t) => t.id));
   const bad = G.tools.flatMap((t) => t.for.filter((f) => f.startsWith("lane:") ? !laneIds.includes(f.slice(5)) : f.startsWith("track:") ? !tids.has(f.slice(6)) : !ids.has(f)).map((f) => t.id + ":" + f));
   assert(!bad.length, bad.join(", "));
 });

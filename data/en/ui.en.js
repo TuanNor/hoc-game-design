@@ -89,7 +89,7 @@ GD_EN.ui = {
   "Xem tất cả →": "See all →",
   "Không thuộc giai đoạn nào; học khi tới mốc gợi ý hoặc sớm hơn nếu bạn muốn.": "Not part of any stage; take them when you reach the suggested point, or earlier if you like.",
   "Thực hành viết đặc tả cơ chế, từ một câu cơ chế tới đặc tả hoàn chỉnh. Có công cụ soát lỗi bài viết.": "Practise writing mechanic specs, from a one-sentence mechanic to a complete spec. Includes a writing checker.",
-  "Vòng lặp, luật nền, cách tạo chiều sâu và lỗi hay gặp của roguelike, nhập vai, chiến thuật, mobile casual, board game, VR.": "Loops, core rules, sources of depth and common mistakes of roguelikes, RPGs, strategy, casual mobile, board games and VR.",
+  "Vòng lặp, luật nền, cách tạo chiều sâu và lỗi hay gặp của roguelike, nhập vai, chiến thuật, mobile casual, board game, VR, Action RPG và soulslike, giải đố, kinh dị.": "Loops, core rules, sources of depth and common mistakes of roguelikes, RPGs, strategy, casual mobile, board games, VR, Action RPG and soulslike, puzzle and horror.",
   "Git, giao tiếp, thuyết trình, viết GPD và GDD, dùng AI trong công việc.": "Git, communication, presenting, writing GPDs and GDDs, using AI at work.",
   "Portfolio, CV, phỏng vấn, tìm việc và cách làm bài thử thiết kế.": "Portfolios, CVs, interviews, job hunting and how to do design tests.",
   "Cách học hiệu quả": "How to learn effectively",
