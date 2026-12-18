@@ -19,7 +19,8 @@ Object.assign(GD_EN.ui, {
   "Roguelike, nhập vai, chiến thuật, mobile, board game, VR, Action RPG, giải đố, kinh dị": "Roguelike, RPG, strategy, mobile, board games, VR, Action RPG, puzzle, horror",
   "Phân tích sâu từng game nổi tiếng": "In-depth analysis of well-known games",
   "Làm ra game thật: ARPG, giải đố, kinh dị": "Make real games: ARPG, puzzle, horror",
-  "Sau giai đoạn 6": "After stage 6"
+  "Sau giai đoạn 6": "After stage 6",
+  "Giai đoạn 6": "Stage 6", "Tầng 5": "Tier 5"
 });
 GD_EN.uiRe = GD_EN.uiRe || [];
 GD_EN.uiRe.push(["(.+) \\(mở rộng\\)", (m, s) => `${window.tr ? window.tr(s) : s} (extension)`]);
