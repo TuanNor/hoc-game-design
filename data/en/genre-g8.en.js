@@ -105,7 +105,7 @@ T: statue   X: pressure plate   D: door   P: player
 <li><b>Tension vs. thinking:</b> in horror, threat makes puzzles more gripping but also makes players think less well; puzzles under pressure should be easier.</li>
 </ul>
 </div>
-<div class="craft"><div class="craft-tag">Do it like a professional</div>
+<div class="craft"><div class="craft-tag">Work like a pro</div>
 <h3>Process for building a puzzle sequence</h3>
 <ol>
 <li><b>List the mechanic's rules</b>, then write an insight list: each line is one “the player thinks ___, but actually ___”. Merge or cut insights that are just variants of others.</li>

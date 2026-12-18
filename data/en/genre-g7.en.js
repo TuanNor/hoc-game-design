@@ -103,7 +103,7 @@ GD_EN.genres.g7 = {
 </ul>
 </div>
 
-<div class="craft"><div class="craft-tag">Work like a professional</div>
+<div class="craft"><div class="craft-tag">Work like a pro</div>
 <h3>Process: building one area and one boss</h3>
 <ol>
 <li><b>Lock the area's feeling</b> in one sentence (for example “suffocating, slow, afraid of blind corners”) and the new mechanic the area teaches.</li>

@@ -6,7 +6,7 @@
   // ═════════ Nhóm bài học song song (không thuộc 5 giai đoạn) ═════════
   const LANE_DEFS = [
     { id: "workshop", name: "Xưởng viết cơ chế", icon: "✎", after: 2, list: G.workshop || [], desc: "Thực hành viết đặc tả cơ chế, từ một câu cơ chế tới đặc tả hoàn chỉnh. Có công cụ soát lỗi bài viết." },
-    { id: "genre", name: "Thiết kế theo thể loại", icon: "◆", after: 2, list: G.genres || [], desc: "Vòng lặp, luật nền, cách tạo chiều sâu và lỗi hay gặp của roguelike, nhập vai, chiến thuật, mobile casual, board game, VR, Action RPG và soulslike, giải đố, kinh dị." },
+    { id: "genre", name: "Thiết kế theo thể loại", icon: "◆", after: 2, list: G.genres || [], desc: "31 họ thể loại, mỗi bài có bản đồ các ngách bên trong: vòng lặp, luật nền, cách tạo chiều sâu, mổ xẻ một game thật và lỗi hay gặp. Từ hành động, bắn súng, đối kháng, kinh dị, giải đố tới mô phỏng, chiến thuật, thẻ bài, MOBA, MMO, nhịp điệu và idle." },
     { id: "soft", name: "Kỹ năng nghề", icon: "★", after: 1, list: G.softSkills || [], desc: "Git, giao tiếp, thuyết trình, viết GPD và GDD, dùng AI trong công việc." },
     { id: "career", name: "Chuẩn bị đi làm", icon: "➚", after: 4, list: G.career || [], desc: "Portfolio, CV, phỏng vấn, tìm việc và cách làm bài thử thiết kế." },
     { id: "teardown", name: "Mổ xẻ game", icon: "◎", after: 2, list: G.teardowns || [], desc: "Mỗi bài một game nổi tiếng: quyết định thiết kế nào làm nên cái hay, vì sao, và bài học áp dụng cho game của bạn." },
@@ -1507,7 +1507,7 @@
     { id: "senior", name: "Lên senior", desc: "Sản xuất, làm việc với các bộ phận, thị trường, định giá, bản địa hoá", color: "var(--t5)", test: coreTest((t) => t === 5) },
     { id: "chuyen-nganh", name: "Chuyên ngành", desc: "Bài chuyên sâu riêng của 12 ngành", color: "var(--t4)", test: (l) => !!l.track },
     { id: "thuc-hanh", name: "Thực hành viết cơ chế", desc: "Xưởng 8 bài: nhảy, đỡ đòn, thể lực, chế tạo…", color: "var(--accent)", test: (l) => l.lane === "workshop" },
-    { id: "the-loai", name: "Theo thể loại", desc: "Roguelike, nhập vai, chiến thuật, mobile, board game, VR, Action RPG, giải đố, kinh dị", color: "var(--t3)", test: (l) => l.lane === "genre" },
+    { id: "the-loai", name: "Theo thể loại", desc: "31 họ thể loại và các ngách: hành động, bắn súng, kinh dị, giải đố, mô phỏng, chiến thuật, MOBA, MMO…", color: "var(--t3)", test: (l) => l.lane === "genre" },
     { id: "mo-xe", name: "Mổ xẻ game", desc: "Phân tích sâu từng game nổi tiếng", color: "var(--t4)", test: (l) => l.lane === "teardown" },
     { id: "du-an", name: "Dự án tổng kết", desc: "Làm ra game thật: ARPG, giải đố, kinh dị", color: "var(--accent)", test: (l) => l.lane === "capstone" },
     { id: "ky-nang", name: "Kỹ năng nghề", desc: "Git, giao tiếp, thuyết trình, GPD, GDD, AI", color: "var(--t2)", test: (l) => l.lane === "soft" },

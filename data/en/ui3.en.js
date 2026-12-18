@@ -16,7 +16,7 @@ Object.assign(GD_EN.ui, {
   "Làm ra game thật: một trận đánh Action RPG, một chuỗi màn giải đố, một đoạn kinh dị ngắn. Có các mốc, bảng chấm và yêu cầu playtest.": "Make real games: an Action RPG fight, a sequence of puzzle levels, a short horror section. With milestones, a scoring rubric and playtest requirements.",
   "Mở rộng (tuỳ chọn): xưởng viết cơ chế, thể loại, mổ xẻ game, dự án tổng kết, kỹ năng nghề, đi làm": "Extensions (optional): mechanics workshop, genres, game teardowns, capstone projects, professional skills, getting a job",
   "Sản xuất, làm việc với các bộ phận, thị trường, định giá, bản địa hoá": "Production, working across disciplines, market, pricing, localization",
-  "Roguelike, nhập vai, chiến thuật, mobile, board game, VR, Action RPG, giải đố, kinh dị": "Roguelike, RPG, strategy, mobile, board games, VR, Action RPG, puzzle, horror",
+  "31 họ thể loại và các ngách: hành động, bắn súng, kinh dị, giải đố, mô phỏng, chiến thuật, MOBA, MMO…": "31 genre families and their niches: action, shooters, horror, puzzle, simulation, strategy, MOBA, MMO…",
   "Phân tích sâu từng game nổi tiếng": "In-depth analysis of well-known games",
   "Làm ra game thật: ARPG, giải đố, kinh dị": "Make real games: ARPG, puzzle, horror",
   "Sau giai đoạn 6": "After stage 6",

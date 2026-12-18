@@ -96,7 +96,7 @@ window.GD_EN = window.GD_EN || {};
 <div class="case"><b>Teardown: Alien: Isolation (2014)</b><p>The whole game revolves around one monster you can't kill. According to the developers and published analyses, the creature has two layers of control: a “director” layer that always knows where the player is and quietly steers the creature towards that area, and the creature's own behaviour layer, which only knows what it hears and sees. So the creature is always nearby but doesn't cheat when it catches the player. When tension has built up long enough, the director sends the creature back into the vents so the player can breathe. The creature also unlocks new behaviours over time, such as searching the hiding places the player uses most. The craft lesson: a good stalker needs both “always close” and “knows when to back off”, and must be fair so players believe they were caught through their own mistake.</p></div>
 </div>
 
-<div class="craft"><div class="craft-tag">Do it like a professional</div>
+<div class="craft"><div class="craft-tag">Work like a pro</div>
 <h3>Process: designing a horror chapter</h3>
 <ol>
 <li><b>Choose the central fear:</b> being hunted, being abandoned, losing your mind, the body transforming, the familiar becoming strange. One chapter, one main fear.</li>
