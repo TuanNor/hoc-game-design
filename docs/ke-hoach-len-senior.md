@@ -31,3 +31,11 @@ Sản xuất và mốc phát triển · ước lượng và cắt phạm vi · r
 
 ## Tiến độ
 - [ ] Phần 1  - [ ] Phần 2  - [ ] Phần 3  - [ ] Phần 4  - [ ] Phần 5
+
+## Phần 1b · Thêm đủ các thể loại và ngách (Tuấn yêu cầu 2026-12-19)
+Mỗi bài một họ thể loại, có bảng các ngách bên trong (ngách → khác biệt cốt lõi → game tham chiếu):
+g10 Đi cảnh · g11 Metroidvania · g12 Bắn súng FPS/TPS · g13 Battle royale và extraction · g14 Đối kháng · g15 Chặt chém, beat 'em up
+g16 Lén lút · g17 Sinh tồn và chế tạo · g18 Thế giới mở và sandbox · g19 Mô phỏng quản lý (tycoon, xây thành phố, colony sim, nhà máy)
+g20 Đời sống, nông trại, cozy · g21 Đua xe và thể thao · g22 Nhịp điệu · g23 Phiêu lưu và kể chuyện · g24 MOBA và hero game
+g25 MMO và game dịch vụ · g26 Thẻ bài kỹ thuật số · g27 Chiến thuật theo lượt, thủ thành, auto battler
+g28 Idle và incremental · g29 Party, suy luận xã hội, co-op · g30 4X và đại chiến lược · g31 Shmup, bullet hell, bullet heaven
