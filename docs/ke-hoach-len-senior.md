@@ -30,7 +30,7 @@ Sản xuất và mốc phát triển · ước lượng và cắt phạm vi · r
 3 dự án (ARPG, giải đố, kinh dị): mục tiêu, các mốc, bảng chấm, yêu cầu playtest, những gì nộp vào portfolio.
 
 ## Tiến độ
-- [ ] Phần 1  - [ ] Phần 2  - [ ] Phần 3  - [ ] Phần 4  - [ ] Phần 5
+- [x] Phần 1  - [x] Phần 1b (22 thể loại)  - [x] Phần 2  - [x] Phần 3  - [x] Phần 4  - [x] Phần 5  (xong 2026-12-19)
 
 ## Phần 1b · Thêm đủ các thể loại và ngách (Tuấn yêu cầu 2026-12-19)
 Mỗi bài một họ thể loại, có bảng các ngách bên trong (ngách → khác biệt cốt lõi → game tham chiếu):
