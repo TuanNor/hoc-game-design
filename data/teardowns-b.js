@@ -183,7 +183,7 @@ KIỂM CHỨNG: phép thử khi chơi lại → kết quả
 <p><b>Thất bại có nghĩa.</b> Juul (2013): thất bại trong game hấp dẫn khi nó cho ta biết phải làm khác thế nào. Một cái chết tốn vài giây và cho một thông tin mới là một cái chết “đáng”.</p>
 <p><b>Năng lực và tự chủ.</b> Theo thuyết tự quyết (Ryan, Rigby &amp; Przybylski, 2006), cảm giác giỏi lên là một nhu cầu cốt lõi. Assist Mode tôn trọng quyền tự chủ: người chơi tự quyết mức hỗ trợ, không bị game đánh giá.</p>
 <p><b>Cơ thể hiểu trước đầu.</b> Swink (2008) gọi cảm giác điều khiển là “game feel”: sự hoà quyện giữa điều khiển theo thời gian thực, không gian mô phỏng và phần đánh bóng. Khi game feel tốt, người chơi cảm thấy nhân vật là phần nối dài của tay mình, nên chủ đề lo âu kể qua tay chạm sâu hơn kể qua chữ.</p>
-<div class="case"><b>Case study: mã điều khiển được công khai</b><p>Năm 2020, mã nguồn phần điều khiển nhân vật của Celeste được nhà phát triển đưa lên GitHub để mọi người học. Người làm game có thể đọc trực tiếp các hằng số và trạng thái (đứng, nhảy, lướt, bám tường…) thay vì đoán. Đây là ví dụ hiếm hoi khi một nhận định khi mổ xẻ có thể kiểm chứng bằng chính nguồn gốc.</p></div>
+<div class="case"><b>Case study: mã điều khiển được công khai</b><p>Năm 2018, mã nguồn phần điều khiển nhân vật của Celeste được nhà phát triển đưa lên GitHub để mọi người học. Người làm game có thể đọc trực tiếp các hằng số và trạng thái (đứng, nhảy, lướt, bám tường…) thay vì đoán. Đây là ví dụ hiếm hoi khi một nhận định khi mổ xẻ có thể kiểm chứng bằng chính nguồn gốc.</p></div>
 </div>
 
 <h3>Bài học mang về game của bạn: “Hành Lang Nín Thở” (game giả định)</h3>

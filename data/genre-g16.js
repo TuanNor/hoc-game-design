@@ -38,7 +38,7 @@ window.GD = window.GD || {};
 <p>Người chơi thấy giỏi nhất ở bước 4: kế hoạch hỏng mà vẫn thoát được. Vì vậy thất bại phải để lại đường lui.</p>
 
 <h3>Năm luật làm nên game lén lút</h3>
-<p><b>1. Người chơi phải đọc được lính đang biết gì.</b> Lính có ít nhất 3–4 mức báo động và mỗi mức có dấu hiệu riêng (tiếng nói, dáng đi, biểu tượng trên đầu). Metal Gear Solid có các mức như Báo động, Lẩn trốn, Cảnh giác: lính lần lượt đuổi, đi lục soát rồi tuần tra dày hơn một lúc.</p>
+<p><b>1. Người chơi phải đọc được lính đang biết gì.</b> Lính có ít nhất 3–4 mức báo động và mỗi mức có dấu hiệu riêng (tiếng nói, dáng đi, biểu tượng trên đầu). Metal Gear Solid 2 và 3 có các mức như Báo động, Lẩn trốn, Cảnh giác: lính lần lượt đuổi, đi lục soát rồi tuần tra dày hơn một lúc.</p>
 <table><tr><th>Mức</th><th>Lính làm gì</th><th>Lối ra</th></tr>
 <tr><td>Bình thường</td><td>Đi tuần đúng lộ trình</td><td>-</td></tr>
 <tr><td>Nghi ngờ</td><td>Dừng, quay lại nhìn, đi tới chỗ vừa thấy động</td><td>Không thấy gì thêm thì về như cũ</td></tr>

@@ -53,7 +53,7 @@ window.GD = window.GD || {};
 <ul>
 <li><b>Bộ nhớ nút bấm</b> (input buffer): game nhớ nút bấm trong vài khung (thường 3–8) và thực hiện ngay khi có thể. Không có nó, nối đòn đòi bấm đúng 1 khung (0,017 giây).</li>
 <li><b>Ưu tiên khi bấm cùng lúc:</b> luật rõ ràng nếu hai nút được bấm cùng một khung.</li>
-<li><b>Điều khiển đơn giản cho người mới:</b> Street Fighter 6 có kiểu điều khiển Hiện đại (Modern): một nút ra chiêu đặc biệt, đổi lại sát thương thấp hơn kiểu Cổ điển. Granblue Fantasy Versus cũng có nút chiêu tắt. Luật nghề: làm dễ cách bấm, không làm dễ quyết định.</li>
+<li><b>Điều khiển đơn giản cho người mới:</b> Street Fighter 6 có kiểu điều khiển Hiện đại (Modern): một nút ra chiêu đặc biệt, đổi lại chiêu ra bằng nút tắt đó gây ít sát thương hơn khi bấm theo kiểu Cổ điển. Granblue Fantasy Versus cũng có nút chiêu tắt. Luật nghề: làm dễ cách bấm, không làm dễ quyết định.</li>
 </ul>
 
 <h3>Luật 5: mạng rollback</h3>

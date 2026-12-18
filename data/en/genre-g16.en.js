@@ -35,7 +35,7 @@ Object.assign(GD_EN.genres, {
 <p>Players feel most skilled at step 4: the plan broke and they still got away. That is why failure must leave a way out.</p>
 
 <h3>Five rules that make stealth work</h3>
-<p><b>1. Players must be able to read what the guards know.</b> Guards have at least 3–4 alert levels, each with its own signs (voice lines, the way they walk, an icon above the head). Metal Gear Solid has phases such as Alert, Evasion and Caution: guards chase, then search, then patrol more densely for a while.</p>
+<p><b>1. Players must be able to read what the guards know.</b> Guards have at least 3–4 alert levels, each with its own signs (voice lines, the way they walk, an icon above the head). Metal Gear Solid 2 and 3 have phases such as Alert, Evasion and Caution: guards chase, then search, then patrol more densely for a while.</p>
 <table><tr><th>Level</th><th>What guards do</th><th>Way out</th></tr>
 <tr><td>Normal</td><td>Walk their set route</td><td>-</td></tr>
 <tr><td>Suspicious</td><td>Stop, turn to look, walk to where they saw movement</td><td>If nothing else is seen, return to normal</td></tr>

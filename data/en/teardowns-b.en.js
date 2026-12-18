@@ -179,7 +179,7 @@ CONFIDENCE: seen first-hand / retested / developer source / only a guess</pre>
 <p><b>Meaningful failure.</b> Juul (2013): failure in games is appealing when it tells us what to do differently. A death that costs a few seconds and gives new information is a death \"worth it\".</p>
 <p><b>Competence and autonomy.</b> Under self-determination theory (Ryan, Rigby &amp; Przybylski, 2006), feeling yourself improve is a core need. Assist Mode respects autonomy: players decide their own level of assistance and aren't judged by the game.</p>
 <p><b>The body understands before the head.</b> Swink (2008) calls the feeling of control \"game feel\": the blend of real-time control, simulated space and polish. When game feel is good, players feel the character as an extension of their hands, so a theme of anxiety told through the hands reaches deeper than one told through text.</p>
-<div class="case"><b>Case study: the control code made public</b><p>In 2020 the developers put the source code for Celeste's character controller on GitHub for people to learn from. Game makers can read the constants and states (standing, jumping, dashing, climbing...) directly instead of guessing. This is a rare example of a teardown claim that can be checked against the original source.</p></div>
+<div class="case"><b>Case study: the control code made public</b><p>In 2018 the developers put the source code for Celeste's character controller on GitHub for people to learn from. Game makers can read the constants and states (standing, jumping, dashing, climbing...) directly instead of guessing. This is a rare example of a teardown claim that can be checked against the original source.</p></div>
 </div>
 
 <h3>Lessons for your game: \"Breathless Corridor\" (hypothetical game)</h3>

@@ -50,7 +50,7 @@ Object.assign(GD_EN.genres, {
 <ul>
 <li><b>Input buffer</b>: the game remembers a button press for a few frames (often 3–8) and performs it as soon as possible. Without one, linking moves requires hitting exactly 1 frame (0.017 seconds).</li>
 <li><b>Priority on simultaneous presses:</b> a clear rule for when two buttons are pressed on the same frame.</li>
-<li><b>Simplified controls for newcomers:</b> Street Fighter 6 has a Modern control type: one button for special moves, in exchange for less damage than the Classic type. Granblue Fantasy Versus also has a shortcut skill button. The craft rule: make the inputs easier, not the decisions.</li>
+<li><b>Simplified controls for newcomers:</b> Street Fighter 6 has a Modern control type: one button for special moves, in exchange for specials done with that shortcut dealing less damage than with Classic inputs. Granblue Fantasy Versus also has a shortcut skill button. The craft rule: make the inputs easier, not the decisions.</li>
 </ul>
 
 <h3>Rule 5: rollback netcode</h3>
