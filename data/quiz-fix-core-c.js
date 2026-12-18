@@ -1,0 +1,37 @@
+// Sửa phương án trắc nghiệm: bài chính, đợt 3. Làm một phương án sai đủ thuyết phục, dài ngang đáp án đúng.
+(function (P) {
+  P("quiz", "l01", 0, 2, "Viết tài liệu thiết kế thật dài và chi tiết", "Writing long, highly detailed design documents");
+  P("quiz", "l01", 2, 0, "Designer chỉ thiết kế cho người chơi giỏi giống như chính mình", "The designer only designs for skilled players just like themselves");
+  P("quiz", "l02", 2, 3, "Vì điểm số cao tạo động lực khoe với bạn bè và phá kỷ lục của chính mình", "Because high scores push players to show off and beat their own records");
+  P("quiz", "l03", 2, 0, "Vì cơ chế được tự động cân bằng khác nhau cho từng người chơi", "Because mechanics are automatically balanced differently for each player");
+  P("quiz", "ps1", 0, 3, "Trí nhớ ngắn hạn đã đầy nên người chơi quên mất vị trí cánh cửa", "Short-term memory is full, so the player forgot where the door was");
+  P("quiz", "ps1", 2, 0, "Để mỗi lớp nhân vật có một phong cách vẽ riêng, dễ bán trang phục", "So each class has its own art style, making costumes easier to sell");
+  P("quiz", "ps2", 2, 0, "Để người chơi có thời gian quên bớt kỹ năng cũ trước khi học cái mới", "So players have time to forget the old skill before learning the new one");
+  P("quiz", "ps3", 1, 2, "Hiệu ứng tiến độ được tặng sẵn (endowed progress)", "The endowed progress effect (head-start on a goal)");
+  P("quiz", "ps3", 2, 0, "Vì bốn kiểu người chơi đã lỗi thời, không còn đúng với game hiện đại ngày nay", "Because the four player types are outdated and no longer fit today's games");
+  P("quiz", "ps5", 2, 3, "Giữ nguyên nhịp đánh để duy trì căng thẳng tới hết màn", "Keeps the same intensity to sustain tension until the end");
+  P("quiz", "ps6", 0, 3, "Vì nghỉ ngơi tạo thói quen quay lại hằng ngày, nên thấy dễ chịu", "Because resting builds a daily habit of returning, so it feels nicer");
+  P("quiz", "l05", 2, 0, "Vì người chơi muốn làm designer vui lòng nên chỉ khen điểm tốt", "Because players want to please the designer, so they only praise the good parts");
+  P("quiz", "l06", 2, 2, "Để đo thời gian người mới hoàn thành mỗi màn và so với thiết kế", "To time how long newcomers take per level and compare it with the design");
+  P("quiz", "l07", 1, 0, "Trận đấu hoà quá nhiều, khó phân thắng thua", "Too many draws, hard to decide who wins");
+  P("quiz", "l08", 1, 0, "Để chuẩn bị tinh thần cho một đỉnh khó tiếp theo cao hơn", "To prepare players mentally for an even harder next peak");
+  P("quiz", "l08", 2, 3, "Phần thưởng khi thắng màn đó có đủ lớn để đáng thử lại hay không", "Whether the reward for winning is big enough to be worth another try");
+  P("quiz", "l09", 0, 2, "Liệt kê các rủi ro kỹ thuật của tính năng cho lập trình viên", "Listing the feature's technical risks for programmers");
+  P("quiz", "l10", 2, 0, "Vì người chơi đã tốn nhiều giờ luyện tập để thành thạo món đó", "Because players spent many hours practising to master that item");
+  P("quiz", "l11", 2, 2, "Độ cao, khoảng cách, hướng nhìn, lối ra và ánh sáng", "Height, distance, sightlines, exits and lighting");
+  P("quiz", "l12", 1, 2, "Vì màu dễ lẫn với hiệu ứng phép trong trận", "Because colours blend with spell effects in battle");
+  P("quiz", "l23", 3, 3, "Khi việc khám phá được thưởng bằng vật phẩm hiếm", "When exploring is rewarded with rare items");
+  P("quiz", "l23", 4, 2, "Giai điệu chủ đề vang lên trọn vẹn, thật to và hoành tráng", "The full main theme plays, loud and grand");
+  P("quiz", "l13", 2, 3, "Vì người chơi đã quen tiêu đá quý hằng ngày nên không còn để ý giá trị", "Because players spend gems daily, they stop noticing what they're worth");
+  P("quiz", "l14", 2, 3, "Vì người dùng muốn nghe bài mới thường xuyên hơn bài đã thích từ trước", "Because users wanted new songs more often than old favourites");
+  P("quiz", "l15", 2, 0, "Vì âm thanh lớn làm người chơi tập trung hơn vào đòn đánh", "Because loud sound makes players focus more on the attack");
+  P("quiz", "l16", 2, 3, "Vì người chơi có thể quay lại xem nhiều lần, nên nhớ kỹ từng chi tiết", "Because players can revisit it many times and memorise every detail");
+  P("quiz", "l18", 0, 2, "Bản dựng chỉ có cơ chế cốt lõi chơi được, chưa có art và âm thanh", "A build with only the playable core mechanic, no art or sound yet");
+  P("quiz", "l18", 2, 3, "Thêm tính năng mới khi dự án đang chạy vì thấy đối thủ vừa ra mắt", "Adding features mid-project because a competitor just launched one");
+  P("quiz", "l19", 2, 2, "Vì giúp lead nhớ hướng đi của game khi đang bận nhiều dự án", "Because they help the lead remember the direction while juggling projects");
+  P("quiz", "l21", 0, 2, "Để người chơi mới không bị ghép với cao thủ trong những trận đầu tiên", "So newcomers aren't matched against experts in their first games");
+  P("quiz", "l21", 2, 3, "Vì sao cộng đồng nhỏ thường thân thiện và giúp đỡ nhau hơn cộng đồng lớn", "Why small communities tend to be friendlier and more helpful than large ones");
+  P("quiz", "l22", 0, 0, "Hiểu sâu nhiều thể loại game hơn và chơi nhiều game hơn", "Deeper knowledge of more genres and having played more games");
+  P("quiz", "l22", 1, 2, "Bản vẽ màn chơi, sơ đồ nhiệm vụ và kịch bản thoại", "Level maps, quest diagrams and dialogue scripts");
+  P("quiz", "l22", 2, 0, "Mọi người trong đội đều đồng ý và không phản đối quyết định của lead", "Everyone on the team agrees and never pushes back on the lead's decisions");
+})(GD.fixOpt);

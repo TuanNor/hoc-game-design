@@ -98,6 +98,7 @@ Object.assign(GD_EN.ui, {
   "Tự đánh giá phần tự làm": "Self-assess your own work",
   "Phần dẫn dắt được chấm tự động. Phần tự làm thêm (nếu có) tự đánh giá ngay trong khung tuỳ chọn ở trên.": "The guided part is graded automatically. Assess any extra practice yourself in the optional box above.",
   "Xem câu trả lời mẫu": "Show a sample answer",
+  "Câu trả lời mẫu sẽ mở khi bạn đã tự viết thử vào ô trên": "The sample answer unlocks once you have tried writing in the box above",
 
   // Quiz / exam
   "Chính xác.": "Correct.",

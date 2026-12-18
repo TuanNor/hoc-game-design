@@ -205,6 +205,9 @@
     return { filled, fields: pr.fields.length, checked, criteria: pr.check.length, started: filled > 0 || checked > 0, complete: checked === pr.check.length };
   }
   const GUIDED = G.guided || {};
+  // Mở câu trả lời mẫu khi ô đã có ít nhất 15 ký tự tự viết
+  const sampleOpen = (v) => (v || "").trim().length >= 15;
+  const SAMPLE_LOCKED = "Câu trả lời mẫu sẽ mở khi bạn đã tự viết thử vào ô trên";
   // Thứ tự lựa chọn xáo cố định theo bài + câu, để đáp án đúng không luôn nằm cùng một chỗ
   function shuffleOrder(n, seed) {
     let h = 2166136261; for (const ch of seed) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
@@ -692,7 +695,7 @@
         <section id="s-quiz" class="sec"><h2 class="sec-title"><span>6</span>Kiểm tra</h2>
           <div class="box" id="quiz">${l.quiz.map((q, qi) => `
             <div class="quiz-q" data-q="${qi}"><p>${qi + 1}. ${esc(q.q)}</p>
-              <div class="opts">${q.o.map((o, oi) => `<button class="opt" data-o="${oi}"><span class="opt-key">${"ABCD"[oi]}</span>${esc(o)}</button>`).join("")}</div>
+              <div class="opts">${shuffleOrder(q.o.length, "quiz:" + id + ":" + qi).map((oi, k) => `<button class="opt" data-o="${oi}"><span class="opt-key">${"ABCD"[k]}</span>${esc(q.o[oi])}</button>`).join("")}</div>
               <div class="explain" hidden></div></div>`).join("")}
             <div class="quiz-score" id="quizScore" hidden></div>
           </div></section>
@@ -755,7 +758,7 @@
             <div class="field"><label for="f-${i}"><span>${esc(label)}</span></label>
               ${h[0] ? `<p class="field-hint">${esc(h[0])}</p>` : ""}
               <textarea id="f-${i}" data-field="${i}" rows="${rows || 3}" placeholder="${esc(ph || "")}">${esc(w[i] || "")}</textarea>
-              ${h[1] ? `<details class="sample"><summary>Xem câu trả lời mẫu</summary><div class="sample-body">${esc(h[1]).replace(/\n/g, "<br>")}</div></details>` : ""}</div>`; }).join("")}
+              ${h[1] ? `<details class="sample ${sampleOpen(w[i]) ? "" : "locked"}" data-sample="${i}"><summary>${sampleOpen(w[i]) ? "Xem câu trả lời mẫu" : SAMPLE_LOCKED}</summary><div class="sample-body">${esc(h[1]).replace(/\n/g, "<br>")}</div></details>` : ""}</div>`; }).join("")}
           </div>
           <div class="work-bar"><span class="muted small" id="saveState">${pi.filled}/${pi.fields} ô đã viết</span>
             <button class="btn ghost sm" id="exportWork">Tải bài làm (.md)</button></div>
@@ -869,7 +872,19 @@
     if (pr.lab && labs[pr.lab]) labs[pr.lab].bind(document.getElementById("lab"));
     const saveState = document.getElementById("saveState");
     let timer;
+    // Câu trả lời mẫu chỉ mở sau khi người học đã tự viết thử vào ô
+    const syncSample = (i, val) => {
+      const d = app.querySelector(`details[data-sample="${i}"]`);
+      if (!d) return;
+      const open = sampleOpen(val);
+      if (open === !d.classList.contains("locked")) return;
+      d.classList.toggle("locked", !open);
+      if (!open) d.open = false;
+      d.querySelector("summary").textContent = open ? "Xem câu trả lời mẫu" : SAMPLE_LOCKED;
+    };
+    app.querySelectorAll("details[data-sample] > summary").forEach((s) => s.onclick = (e) => { if (s.parentElement.classList.contains("locked")) e.preventDefault(); });
     app.querySelectorAll("[data-field]").forEach((ta) => ta.oninput = () => {
+      syncSample(ta.dataset.field, ta.value);
       state.work[id] = Object.assign({}, state.work[id], { [ta.dataset.field]: ta.value });
       saveState.textContent = "Đang lưu…";
       clearTimeout(timer);

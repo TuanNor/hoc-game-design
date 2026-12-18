@@ -691,6 +691,7 @@ abbr.term:hover::after, abbr.term:focus::after {
 .field-hint::before { content: "💡 "; }
 .sample { margin-top: 6px; font-size: .88rem; }
 .sample > summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.sample.locked > summary { cursor: not-allowed; color: var(--muted); font-weight: 500; font-style: italic; }
 .sample-body { margin-top: 6px; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); line-height: 1.55; }
 
 /* Case study trong bài */
