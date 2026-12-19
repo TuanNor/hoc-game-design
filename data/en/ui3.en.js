@@ -24,3 +24,5 @@ Object.assign(GD_EN.ui, {
 });
 GD_EN.uiRe = GD_EN.uiRe || [];
 GD_EN.uiRe.push(["(.+) \\(mở rộng\\)", (m, s) => `${window.tr ? window.tr(s) : s} (extension)`]);
+Object.assign(GD_EN.ui, { "✎ Bài thi tốt nghiệp": "✎ Graduation exam", "Bài thi tốt nghiệp": "Graduation exam", "Lộ trình 6 giai đoạn": "The 6-stage path" });
+GD_EN.uiRe.push(["^Lộ trình (.+ Designer|.+ Director)$", "$1 path"]);

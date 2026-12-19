@@ -314,7 +314,7 @@
   ];
   if (!lessons.some((l) => l.tier === 5)) STAGES.pop();
   const byTier = (fn) => lessons.filter((l) => fn(l.tier)).map((l) => l.id);
-  const advIds = (t) => t.lessons.filter((id) => L(id).tier >= 3);
+  const advIds = (t) => [...t.lessons.filter((id) => L(id).tier >= 3), ...lessons.filter((l) => l.core && !t.lessons.includes(l.id)).map((l) => l.id)];
   const deepIds = (t) => trackLessons.filter((x) => x.track === t.id).map((x) => x.id);
   const trackIds = (t) => [...advIds(t), ...deepIds(t)];
   const focusIds = () => (myTrack() ? trackIds(myTrack()) : []);
@@ -599,7 +599,7 @@
     const rows = (ids) => ids.map((id) => lessonRow(id, ++num)).join("");
     return `<div class="wrap">
       <div class="eyebrow">Lộ trình của tôi</div>
-      <h1>${t ? `Lộ trình ${esc(t.name)}` : "Lộ trình 5 giai đoạn"}</h1>
+      <h1>${t ? `Lộ trình ${esc(t.name)}` : `Lộ trình ${STAGES.length} giai đoạn`}</h1>
       <div class="path-summary">
         <div><b>${r.filter(isDone).length}/${r.length}</b> bài bắt buộc đã xong${t ? "" : " (chưa tính bài theo ngành)"}</div>
         ${progressBar(r.filter(isDone).length, r.length)}
