@@ -151,7 +151,7 @@ Object.assign(GD_EN.lessons, {
   // ───────────────────────── m3 ─────────────────────────
   m3: {
     time: "60 min",
-    title: "Required teardown 3: design and business — Genshin Impact",
+    title: "Required teardown 4: design and business — Genshin Impact",
     summary: "Genshin Impact (miHoYo, now HoYoverse, 2020) is a free-to-play open-world action RPG that makes money through character gacha. This lesson tears it down at the business level: a pull system with published rates and pity, resin limiting progress, a version cadence of about 6 weeks, characters as products, a cross-platform launch, what makes players pay or leave, and the ethical questions of this model.",
     goals: [
       "Separate game design from business design and point out where they meet",

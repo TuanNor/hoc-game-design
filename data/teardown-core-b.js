@@ -152,7 +152,7 @@ window.GD = window.GD || {};
   // ───────────────────────── m3 ─────────────────────────
   if (!G.lessons.some((l) => l.id === "m3")) G.lessons.push({
     id: "m3", tier: 5, time: "60 phút",
-    title: "Mổ xẻ bắt buộc 3: thiết kế và kinh doanh — Genshin Impact",
+    title: "Mổ xẻ bắt buộc 4: thiết kế và kinh doanh — Genshin Impact",
     summary: "Genshin Impact (miHoYo, nay là HoYoverse, 2020) là game nhập vai hành động thế giới mở miễn phí, kiếm tiền bằng gacha nhân vật. Bài này mổ xẻ ở tầng kinh doanh: vòng rút có tỉ lệ công bố và cơ chế bảo hiểm, nhựa giới hạn tiến độ, lịch phiên bản khoảng 6 tuần, nhân vật như một sản phẩm, ra mắt đa nền tảng, điều gì làm người chơi trả tiền hay bỏ đi, và câu hỏi đạo đức của mô hình này.",
     goals: [
       "Tách được phần thiết kế game và phần thiết kế kinh doanh, và chỉ ra chỗ chúng chạm nhau",
