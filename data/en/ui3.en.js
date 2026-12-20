@@ -26,3 +26,4 @@ GD_EN.uiRe = GD_EN.uiRe || [];
 GD_EN.uiRe.push(["(.+) \\(mở rộng\\)", (m, s) => `${window.tr ? window.tr(s) : s} (extension)`]);
 Object.assign(GD_EN.ui, { "✎ Bài thi tốt nghiệp": "✎ Graduation exam", "Bài thi tốt nghiệp": "Graduation exam", "Lộ trình 6 giai đoạn": "The 6-stage path" });
 GD_EN.uiRe.push(["^Lộ trình (.+ Designer|.+ Director)$", "$1 path"]);
+GD_EN.uiRe.unshift(["› Phần A · Nâng cao trọng tâm · Bài (\\d+)\/(\\d+)", "› Part A · Core advanced · Lesson $1/$2"], ["› Phần B · Chuyên sâu · Bài (\\d+)\/(\\d+)", "› Part B · Specialisation · Lesson $1/$2"]);
