@@ -164,7 +164,7 @@ QUYẾT ĐỊNH: …   THAY VÌ: …   VÌ SAO HIỆU QUẢ: …   CÁI GIÁ: �
     body: `
 <h3>Game này là gì</h3>
 <p><b>Monument Valley</b> (ustwo games, London, 2014) là game giải đố trên điện thoại và máy tính bảng: người chơi dẫn công chúa Ida đi qua những công trình kiến trúc không thể có ngoài đời, lấy cảm hứng từ tranh của M. C. Escher. Người chơi chạm để Ida đi tới, xoay tay quay, kéo bệ trượt để đổi hình dạng công trình.</p>
-<p>Bản gốc có 10 chương, cả game chơi trong khoảng một tới hai giờ. Nhạc do Stafford Bawler viết; Ken Wong là nhà thiết kế chính (sau này anh lập studio Mountains và làm Florence).</p>
+<p>Bản gốc có 10 chương, cả game chơi trong khoảng một tới hai giờ. Nhạc chủ yếu do Stafford Bawler viết (cùng Obfusc và Grigori); Ken Wong là nhà thiết kế chính (sau này anh lập studio Mountains và làm Florence).</p>
 <p class="muted small">Kiến trúc bất khả (impossible geometry): hình vẽ trông hợp lý từ một góc nhìn nhưng không thể tồn tại trong không gian ba chiều, như tam giác Penrose.</p>
 
 <h3>Sáu quyết định thiết kế chính</h3>
@@ -204,7 +204,7 @@ QUYẾT ĐỊNH: …   THAY VÌ: …   VÌ SAO HIỆU QUẢ: …   CÁI GIÁ: �
 <h3>Quyết định 6: bán game theo cách trả tiền một lần</h3>
 <p><b>Quyết định.</b> Bản gốc bán trả tiền một lần, không quảng cáo, không bán đồ trong lúc chơi. Cuối 2014, ustwo ra bản mở rộng trả tiền Forgotten Shores với 8 chương mới. Monument Valley 2 ra năm 2017. Monument Valley 3 ra cuối năm 2024 và lúc ra mắt có mặt trên Netflix Games (dành cho người có thuê bao Netflix); hai phần đầu cũng được đưa lên dịch vụ này. Cách phân phối có thể đã đổi, hãy kiểm tra lại ở thời điểm bạn đọc.</p>
 <p><b>Vì sao hiệu quả.</b> Không có màn hình bán hàng nào chen vào trải nghiệm, nên cảm xúc của game được giữ trọn. Người chơi trả một lần và biết mình nhận gì. Dịch vụ thuê bao cho game một cách tới người chơi mà không cần họ quyết định mua từng game.</p>
-<p><b>Cái giá.</b> Khi Forgotten Shores ra với giá riêng, game nhận nhiều đánh giá một sao từ người chơi cho rằng chương mới phải được miễn phí; ustwo từng lên tiếng giải thích công khai. Trên cửa hàng ứng dụng, nơi người chơi quen với game miễn phí, mỗi lần trả tiền là một rào cản. Doanh thu trả một lần dồn vào lúc ra mắt rồi giảm dần, nên studio phải làm phần mới hoặc tìm kênh mới (thuê bao, máy tính) để sống tiếp.</p>
+<p><b>Cái giá.</b> Khi Forgotten Shores ra với giá riêng, game nhận nhiều đánh giá một sao từ người chơi cho rằng chương mới phải được miễn phí; ustwo từng lên tiếng công khai rằng việc này khiến đội buồn. Trên cửa hàng ứng dụng, nơi người chơi quen với game miễn phí, mỗi lần trả tiền là một rào cản. Doanh thu trả một lần dồn vào lúc ra mắt rồi giảm dần, nên studio phải làm phần mới hoặc tìm kênh mới (thuê bao, máy tính) để sống tiếp.</p>
 
 <h3>Điều riêng của mobile trong Monument Valley</h3>
 <table><tr><th>Đặc điểm mobile</th><th>Monument Valley xử lý thế nào</th><th>So sánh với game khác</th></tr>
@@ -286,7 +286,7 @@ QUYẾT ĐỊNH: …   THAY VÌ: …   VÌ SAO HIỆU QUẢ: …   CÁI GIÁ: �
 <tr><td>1</td><td>30</td><td>40 hộp</td><td>Thắng (còn 6 nước)</td><td>-</td><td>Không</td></tr>
 <tr><td>2</td><td>25</td><td>Phá cỏ</td><td>Thua, rồi thắng</td><td>3 ô cỏ</td><td>Thêm 5 nước</td></tr>
 <tr><td>3 (khó)</td><td>22</td><td>Hộp + cỏ</td><td>Thua 3 lần, thắng lần 4</td><td>1–4 mục tiêu</td><td>Thêm nước, vật phẩm</td></tr></table>
-<p><b>Sóng độ khó:</b> dễ – vừa – khó – dễ… Màn khó được báo trước bằng nhãn đỏ.</p>
+<p><b>Sóng độ khó:</b> dễ – vừa – khó – dễ… Màn khó được báo trước bằng nhãn riêng.</p>
 <p><b>Điểm bán hàng:</b> lúc hết nước, lúc hết mạng. <b>Cảm giác:</b> màn 2 thấy công bằng (thiếu thật ít); màn 3 lần thứ ba thấy bị ép.</p>
 <p><b>Quyết định:</b> lời mời thêm nước hiện ngay khi thua sát nút. <b>Thay vì:</b> chỉ bán trước màn. <b>Vì sao hiệu quả:</b> sợ mất phần đã làm. <b>Cái giá:</b> mất lòng tin nếu lặp quá dày. <b>Độ chắc:</b> thấy tận mắt; việc màn có cố ý chỉnh sát nút hay không: chỉ đoán.</p>` },
     steps: [

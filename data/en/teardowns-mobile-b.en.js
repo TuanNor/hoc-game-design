@@ -78,7 +78,7 @@ Object.assign(GD_EN.teardowns, {
 
 <div class="deep">
 <h3>The psychology underneath: why one thumb is enough</h3>
-<p><b>The thumb zone.</b> Steven Hoober (2013) observed how people hold phones in real life and found that most often use one hand and tap with the thumb. The area a thumb reaches comfortably is only part of the screen. Archero puts all of its controls in that area and never makes the thumb stretch to the top corners.</p>
+<p><b>The thumb zone.</b> Steven Hoober (2013) observed people using phones in real life more than 1,300 times and found that about half (49%) held the phone in one hand and tapped with the thumb. The area a thumb reaches comfortably is only part of the screen. Archero puts all of its controls in that area and never makes the thumb stretch to the top corners.</p>
 <p><b>Immediate competence.</b> According to self-determination theory (Ryan, Rigby &amp; Przybylski, 2006), feeling capable is a core need. The one-thumb rule makes newcomers feel skilled in the very first room; the skill picked on each level-up gives a feeling of growing stronger quickly within the same run.</p>
 <p><b>The closer the goal, the harder we try.</b> Kivetz, Urminsky &amp; Zheng (2006) showed that people increase effort when they see they are close to a goal. The chapter progress bar and the boss room ahead make players go for \"one more room\", especially when only a few rooms remain.</p>
 <p><b>Unfinished business.</b> The Zeigarnik effect (1927): unfinished tasks stay in the mind longer. A chapter you are stuck on, a piece of gear a few parts short of merging: these are unfinished business that pulls players back when energy is full again.</p>

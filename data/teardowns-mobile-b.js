@@ -82,7 +82,7 @@ GD.teardowns = GD.teardowns || [];
 
 <div class="deep">
 <h3>Tâm lý bên dưới: vì sao một ngón tay lại đủ</h3>
-<p><b>Vùng ngón cái.</b> Steven Hoober (2013) quan sát cách người ta cầm điện thoại ngoài đời và thấy phần lớn thường dùng một tay, chạm bằng ngón cái. Vùng ngón cái chạm thoải mái chỉ là một phần màn hình. Archero đặt toàn bộ điều khiển vào vùng đó, không bắt ngón tay với lên góc trên.</p>
+<p><b>Vùng ngón cái.</b> Steven Hoober (2013) quan sát hơn 1.300 lần người ta dùng điện thoại ngoài đời và thấy khoảng một nửa (49%) cầm máy bằng một tay, chạm bằng ngón cái. Vùng ngón cái chạm thoải mái chỉ là một phần màn hình. Archero đặt toàn bộ điều khiển vào vùng đó, không bắt ngón tay với lên góc trên.</p>
 <p><b>Năng lực ngay lập tức.</b> Theo thuyết tự quyết (Ryan, Rigby &amp; Przybylski, 2006), cảm giác mình giỏi là một nhu cầu cốt lõi. Luật một ngón tay cho người mới cảm giác giỏi ngay trong phòng đầu tiên; kỹ năng chọn được mỗi lần lên cấp cho cảm giác mạnh lên nhanh trong cùng một lượt.</p>
 <p><b>Càng gần đích càng cố.</b> Kivetz, Urminsky &amp; Zheng (2006) cho thấy người ta tăng nỗ lực khi thấy mình gần mục tiêu. Thanh tiến độ chương và phòng trùm phía trước làm người chơi “thêm một phòng nữa”, đặc biệt khi chỉ còn vài phòng.</p>
 <p><b>Việc dở dang.</b> Hiệu ứng Zeigarnik (1927): việc chưa xong ở lại trong đầu lâu hơn. Một chương đang kẹt, một món trang bị còn thiếu vài mảnh để ghép là việc dở dang kéo người chơi quay lại khi năng lượng hồi đầy.</p>

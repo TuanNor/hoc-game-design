@@ -160,7 +160,7 @@ CONFIDENCE: seen first-hand / retested / only a guess</pre>
     body: `
 <h3>What this game is</h3>
 <p><b>Monument Valley</b> (ustwo games, London, 2014) is a puzzle game for phones and tablets: the player guides Princess Ida through architecture that could not exist in real life, inspired by the art of M. C. Escher. The player taps to make Ida walk, turns cranks and drags sliding platforms to change the shape of the structure.</p>
-<p>The original has 10 chapters, and the whole game takes about one to two hours. The music was written by Stafford Bawler; Ken Wong was the lead designer (he later founded the studio Mountains and made Florence).</p>
+<p>The original has 10 chapters, and the whole game takes about one to two hours. The music was written mainly by Stafford Bawler (with Obfusc and Grigori); Ken Wong was the lead designer (he later founded the studio Mountains and made Florence).</p>
 <p class="muted small">Impossible geometry: a drawing that looks plausible from one angle but could not exist in three-dimensional space, like the Penrose triangle.</p>
 
 <h3>Six key design decisions</h3>
@@ -200,7 +200,7 @@ CONFIDENCE: seen first-hand / retested / only a guess</pre>
 <h3>Decision 6: selling the game as a one-time purchase</h3>
 <p><b>Decision.</b> The original was sold as a one-time purchase, with no ads and no in-game sales. In late 2014, ustwo released a paid expansion, Forgotten Shores, with 8 new chapters. Monument Valley 2 came out in 2017. Monument Valley 3 came out in late 2024 and at launch was available on Netflix Games (for Netflix subscribers); the first two games were also brought to that service. Distribution may have changed since; check again at the time you read this.</p>
 <p><b>Why it works.</b> No sales screen interrupts the experience, so the game's emotion stays intact. Players pay once and know what they get. A subscription service gives the game a way to reach players without them deciding to buy each game.</p>
-<p><b>Cost.</b> When Forgotten Shores came out at a separate price, the game got many one-star reviews from players who felt the new chapters should be free; ustwo publicly explained its position. On app stores, where players are used to free games, every payment is a barrier. Pay-once revenue peaks at launch and then declines, so the studio has to make new installments or find new channels (subscription, PC) to keep going.</p>
+<p><b>Cost.</b> When Forgotten Shores came out at a separate price, the game got many one-star reviews from players who felt the new chapters should be free; ustwo said publicly that this made the team sad. On app stores, where players are used to free games, every payment is a barrier. Pay-once revenue peaks at launch and then declines, so the studio has to make new installments or find new channels (subscription, PC) to keep going.</p>
 
 <h3>What is specific to mobile in Monument Valley</h3>
 <table><tr><th>Mobile trait</th><th>How Monument Valley handles it</th><th>Comparison with other games</th></tr>
@@ -284,7 +284,7 @@ Object.assign(GD_EN.practice, {
 <tr><td>1</td><td>30</td><td>40 boxes</td><td>Win (6 moves left)</td><td>-</td><td>None</td></tr>
 <tr><td>2</td><td>25</td><td>Break grass</td><td>Loss, then win</td><td>3 grass tiles</td><td>5 extra moves</td></tr>
 <tr><td>3 (hard)</td><td>22</td><td>Boxes + grass</td><td>Lost 3 times, won on the 4th</td><td>1-4 targets</td><td>Extra moves, boosters</td></tr></table>
-<p><b>Difficulty wave:</b> easy - medium - hard - easy... Hard levels are flagged with a red label.</p>
+<p><b>Difficulty wave:</b> easy - medium - hard - easy... Hard levels are flagged with a special label.</p>
 <p><b>Selling points:</b> when out of moves, when out of lives. <b>Feeling:</b> level 2 felt fair (really little was missing); level 3 on the third try felt pushy.</p>
 <p><b>Decision:</b> the extra-moves offer appears right after a narrow loss. <b>Instead of:</b> selling only before the level. <b>Why it works:</b> fear of losing work done. <b>Cost:</b> lost trust if repeated too often. <b>Confidence:</b> seen first-hand; whether levels are deliberately tuned to be close: only a guess.</p>` },
     steps: [
