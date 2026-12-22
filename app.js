@@ -9,7 +9,7 @@
     { id: "genre", name: "Thiết kế theo thể loại", icon: "◆", after: 2, list: G.genres || [], desc: "31 họ thể loại, mỗi bài có bản đồ các ngách bên trong: vòng lặp, luật nền, cách tạo chiều sâu, mổ xẻ một game thật và lỗi hay gặp. Từ hành động, bắn súng, đối kháng, kinh dị, giải đố tới mô phỏng, chiến thuật, thẻ bài, MOBA, MMO, nhịp điệu và idle." },
     { id: "soft", name: "Kỹ năng nghề", icon: "★", after: 1, list: G.softSkills || [], desc: "Git, giao tiếp, thuyết trình, viết GPD và GDD, dùng AI trong công việc." },
     { id: "career", name: "Chuẩn bị đi làm", icon: "➚", after: 4, list: G.career || [], desc: "Portfolio, CV, phỏng vấn, tìm việc và cách làm bài thử thiết kế." },
-    { id: "teardown", name: "Mổ xẻ game", icon: "◎", after: 2, list: G.teardowns || [], desc: "Mỗi bài một game nổi tiếng: quyết định thiết kế nào làm nên cái hay, vì sao, và bài học áp dụng cho game của bạn." },
+    { id: "teardown", name: "Mổ xẻ game", icon: "◎", after: 2, list: G.teardowns || [], desc: "Mỗi bài một game nổi tiếng: quyết định thiết kế nào làm nên cái hay, vì sao, và bài học áp dụng cho game của bạn. Hai bài cuối dạy cách tự đo và tự so sánh." },
     { id: "capstone", name: "Dự án tổng kết", icon: "⚑", after: 4, list: G.capstones || [], desc: "Làm ra game thật: một trận đánh Action RPG, một chuỗi màn giải đố, một đoạn kinh dị ngắn. Có các mốc, bảng chấm và yêu cầu playtest." }
   ];
   for (let i = LANE_DEFS.length - 1; i >= 0; i--) if (!LANE_DEFS[i].list.length) LANE_DEFS.splice(i, 1);

@@ -227,7 +227,10 @@ a.card:hover { transform: translateY(-2px); border-color: var(--accent); }
 .loop span:not(:last-child)::after { content: " →"; color: var(--accent); }
 .loop span:last-child::after { content: " ↺"; color: var(--accent); }
 .article table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: .9rem; display: block; overflow-x: auto; }
-.article th, .article td { border-bottom: 1px solid var(--border); padding: 8px 10px; text-align: left; white-space: nowrap; }
+.article th, .article td { border-bottom: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; min-width: 5.5em; }
+.article th:first-child, .article td:first-child { min-width: 3.5em; }
+.article tr:has(> :nth-child(5)) > :not(:first-child) { min-width: 9.5em; }
+.article pre { overflow-x: auto; max-width: 100%; padding: 12px 14px; border-radius: 10px; background: var(--surface-2); font-size: .84rem; line-height: 1.55; }
 .article th { color: var(--muted); font-weight: 600; }
 .article td.warn { color: var(--bad); font-weight: 700; }
 .box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; }

@@ -10,7 +10,7 @@ Object.assign(GD_EN.ui, {
   "Giai đoạn 6 · Ai cũng học": "Stage 6 · Everyone",
   "Mổ xẻ game": "Game teardowns",
   "◎ Mổ xẻ game": "◎ Game teardowns",
-  "Mỗi bài một game nổi tiếng: quyết định thiết kế nào làm nên cái hay, vì sao, và bài học áp dụng cho game của bạn.": "Each lesson takes one well-known game: which design decisions made it great, why, and what you can apply to your own game.",
+  "Mỗi bài một game nổi tiếng: quyết định thiết kế nào làm nên cái hay, vì sao, và bài học áp dụng cho game của bạn. Hai bài cuối dạy cách tự đo và tự so sánh.": "Each lesson takes one well-known game: which design decisions made it great, why, and what you can apply to your own game. The last two teach you to measure and compare games yourself.",
   "Dự án tổng kết": "Capstone projects",
   "⚑ Dự án tổng kết": "⚑ Capstone projects",
   "Làm ra game thật: một trận đánh Action RPG, một chuỗi màn giải đố, một đoạn kinh dị ngắn. Có các mốc, bảng chấm và yêu cầu playtest.": "Make real games: an Action RPG fight, a sequence of puzzle levels, a short horror section. With milestones, a scoring rubric and playtest requirements.",
